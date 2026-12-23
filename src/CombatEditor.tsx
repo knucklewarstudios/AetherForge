@@ -3,7 +3,7 @@ import { AlertCircle, Check, Info, Plus, Shield, Swords, Zap } from "lucide-reac
 import { deleteYamlValue, readYamlMapEntries, readYamlValue, updateYamlValue } from "./config/yaml-edit";
 import type { ImportedConfigFile } from "./config/engine";
 
-type Props = { file: ImportedConfigFile; onContentChange: (content: string) => void };
+type Props = { file: ImportedConfigFile; onContentChange: (content: string) => void; onBack: () => void };
 
 type NumericSetting = {
   path: string[];
@@ -71,7 +71,7 @@ function ToggleField({ label, description, checked, onChange }: { label: string;
   return <label className="combat-toggle"><span><strong>{label}</strong><small>{description}</small></span><input type="checkbox" checked={checked} onChange={(event) => onChange(event.currentTarget.checked)}/><i/></label>;
 }
 
-export default function CombatEditor({ file, onContentChange }: Props) {
+export default function CombatEditor({ file, onContentChange, onBack }: Props) {
   const content = file.content;
   const [saveError, setSaveError] = useState("");
   const [abilityId, setAbilityId] = useState("");
@@ -163,9 +163,9 @@ export default function CombatEditor({ file, onContentChange }: Props) {
           <div className="ability-field-grid">
             <label><span>Maximum range</span><input type="number" min="0.001" step="0.5" value={Number(fields["maximum-range"] ?? 10)} onChange={(e) => { if (Number.isFinite(e.currentTarget.valueAsNumber) && e.currentTarget.valueAsNumber > 0) update(["abilities", id, "maximum-range"], e.currentTarget.valueAsNumber); }}/></label>
             <label><span>Cooldown (ticks)</span><input type="number" min="0" step="1" value={Number(fields["cooldown-ticks"] ?? 0)} onChange={(e) => { if (Number.isInteger(e.currentTarget.valueAsNumber) && e.currentTarget.valueAsNumber >= 0) update(["abilities", id, "cooldown-ticks"], e.currentTarget.valueAsNumber); }}/></label>
-            <label><span>Resource type</span><select value={String(fields["resource-type"] ?? "MANA")} onChange={(e) => { update(["abilities", id, "resource-type"], e.currentTarget.value); if (e.currentTarget.value === "NONE") update(["abilities", id, "resource-cost"], 0); }}><option>NONE</option><option>MANA</option><option>STAMINA</option></select></label>
+            <label><span>Resource type</span><select value={String(fields["resource-type"] ?? "MANA")} onChange={(e) => { let next = updateYamlValue(content, ["abilities", id, "resource-type"], e.currentTarget.value); if (e.currentTarget.value === "NONE") next = updateYamlValue(next, ["abilities", id, "resource-cost"], 0); onContentChange(next); setSaveError(""); }}><option>NONE</option><option>MANA</option><option>STAMINA</option></select></label>
             <label><span>Resource cost</span><input type="number" min="0" step="0.5" value={Number(fields["resource-cost"] ?? 0)} onChange={(e) => { if (Number.isFinite(e.currentTarget.valueAsNumber) && e.currentTarget.valueAsNumber >= 0) update(["abilities", id, "resource-cost"], e.currentTarget.valueAsNumber); }}/></label>
-            <label><span>Targeting mode</span><select value={String(fields["targeting-mode"] ?? "MANUAL")} onChange={(e) => { if (e.currentTarget.value === "AREA") update(["abilities", id, "area-radius"], Number(fields["area-radius"] ?? 3)); else { try { onContentChange(deleteYamlValue(content, ["abilities", id, "area-radius"])); } catch (error) { setSaveError(error instanceof Error ? error.message : "Unable to update targeting mode."); } } update(["abilities", id, "targeting-mode"], e.currentTarget.value); }}><option>MANUAL</option><option>AUTO</option><option>AREA</option><option>SELF</option></select></label>
+            <label><span>Targeting mode</span><select value={String(fields["targeting-mode"] ?? "MANUAL")} onChange={(e) => { try { let next = content; if (e.currentTarget.value === "AREA") next = updateYamlValue(next, ["abilities", id, "area-radius"], Number(fields["area-radius"] ?? 3)); else next = deleteYamlValue(next, ["abilities", id, "area-radius"]); next = updateYamlValue(next, ["abilities", id, "targeting-mode"], e.currentTarget.value); onContentChange(next); setSaveError(""); } catch (error) { setSaveError(error instanceof Error ? error.message : "Unable to update targeting mode."); } }}><option>MANUAL</option><option>AUTO</option><option>AREA</option><option>SELF</option></select></label>
             {fields["targeting-mode"] === "AREA" && <label><span>Area radius</span><input type="number" min="0.001" step="0.5" value={Number(fields["area-radius"] ?? 1)} onChange={(e) => { if (Number.isFinite(e.currentTarget.valueAsNumber) && e.currentTarget.valueAsNumber > 0) update(["abilities", id, "area-radius"], e.currentTarget.valueAsNumber); }}/></label>}
           </div>
           <div className="ability-toggles">
