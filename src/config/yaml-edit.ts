@@ -15,12 +15,14 @@ export function readYamlMapEntries(content: string, path: YamlPath): Array<[stri
   if (!isMap(node)) return [];
   return node.items.flatMap((pair) => {
     if (!isScalar(pair.key)) return [];
-    return [[String(pair.key.value), pair.value?.toJSON() ?? null] as [string, unknown]];
+    const valueNode = pair.value as { toJSON?: () => unknown } | null | undefined;
+    const value = valueNode && typeof valueNode.toJSON === "function" ? valueNode.toJSON() : valueNode ?? null;
+    return [[String(pair.key.value), value] as [string, unknown]];
   });
 }
 
 function hasDuplicateAtPath(document: ReturnType<typeof parseDocument>, path: YamlPath): boolean {
-  let current = document.contents;
+  let current: unknown = document.contents;
   for (const segment of path) {
     if (!isMap(current)) return false;
     const matches = current.items.filter((pair) => isScalar(pair.key) && String(pair.key.value) === String(segment));
