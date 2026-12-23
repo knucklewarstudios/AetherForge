@@ -1,0 +1,130 @@
+import JSZip from "jszip";
+import { isMap, parseDocument } from "yaml";
+import { CONFIG_SECTIONS, getConfigSection } from "./registry";
+
+export type IssueSeverity = "error" | "warning" | "info";
+export type ValidationIssue = {
+  severity: IssueSeverity;
+  code: string;
+  message: string;
+  section?: string;
+};
+
+export type ConfigSectionSummary = {
+  key: string;
+  label: string;
+  category: string;
+  known: boolean;
+};
+
+export type ImportedConfigFile = {
+  path: string;
+  content: string;
+  sections: ConfigSectionSummary[];
+  issues: ValidationIssue[];
+  parseable: boolean;
+};
+
+const YAML_EXTENSIONS = /\.(yaml|yml)$/i;
+
+function inspectYaml(path: string, content: string): ImportedConfigFile {
+  const document = parseDocument(content, {
+    uniqueKeys: false,
+    prettyErrors: true,
+    strict: false,
+  });
+  const issues: ValidationIssue[] = document.errors.map((error) => ({
+    severity: "error",
+    code: "yaml-parse",
+    message: error.message,
+  }));
+
+  const sections: ConfigSectionSummary[] = [];
+  if (isMap(document.contents)) {
+    const seen = new Set<string>();
+    for (const pair of document.contents.items) {
+      const key = String(pair.key ?? "").trim();
+      if (!key) continue;
+      const definition = getConfigSection(key);
+      sections.push({
+        key,
+        label: definition?.label ?? key,
+        category: definition?.category ?? "Unrecognized settings",
+        known: Boolean(definition),
+      });
+      if (seen.has(key)) {
+        issues.push({
+          severity: "warning",
+          code: "duplicate-key",
+          section: key,
+          message: `The top-level "${key}" section appears more than once. Both entries are retained in the imported YAML.`,
+        });
+      }
+      seen.add(key);
+      if (!definition) {
+        issues.push({
+          severity: "info",
+          code: "unknown-section",
+          section: key,
+          message: `"${key}" is not in the current AetherForge section registry. It will be preserved unchanged.`,
+        });
+      }
+    }
+  } else if (document.contents !== null) {
+    issues.push({
+      severity: "error",
+      code: "root-not-map",
+      message: "The YAML document root must be a mapping of configuration sections.",
+    });
+  }
+
+  return { path, content, sections, issues, parseable: document.errors.length === 0 };
+}
+
+export async function importConfigurationFiles(files: File[]): Promise<ImportedConfigFile[]> {
+  const imported: ImportedConfigFile[] = [];
+  for (const file of files) {
+    if (/\.zip$/i.test(file.name)) {
+      const archive = await JSZip.loadAsync(file);
+      const entries = Object.values(archive.files)
+        .filter((entry) => !entry.dir && YAML_EXTENSIONS.test(entry.name))
+        .sort((a, b) => a.name.localeCompare(b.name));
+      for (const entry of entries) {
+        imported.push(inspectYaml(entry.name, await entry.async("string")));
+      }
+    } else if (YAML_EXTENSIONS.test(file.name)) {
+      imported.push(inspectYaml(file.name, await file.text()));
+    }
+  }
+  if (imported.length === 0) {
+    throw new Error("No .yml or .yaml configuration files were found in the selected files.");
+  }
+  return imported;
+}
+
+export function validateImportedFiles(files: ImportedConfigFile[]): ValidationIssue[] {
+  return files.flatMap((file) =>
+    file.issues.map((issue) => ({
+      ...issue,
+      message: `${file.path}: ${issue.message}`,
+    })),
+  );
+}
+
+export async function createConfigurationArchive(files: ImportedConfigFile[]): Promise<Blob> {
+  const archive = new JSZip();
+  for (const file of files) archive.file(file.path, file.content);
+  return archive.generateAsync({ type: "blob", compression: "DEFLATE" });
+}
+
+export function getKnownSectionCount(files: ImportedConfigFile[]): number {
+  return files.reduce((count, file) => count + file.sections.filter((section) => section.known).length, 0);
+}
+
+export function getUnknownSectionCount(files: ImportedConfigFile[]): number {
+  return files.reduce((count, file) => count + file.sections.filter((section) => !section.known).length, 0);
+}
+
+export function getRegistrySectionCount(): number {
+  return CONFIG_SECTIONS.length;
+}
