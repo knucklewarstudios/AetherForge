@@ -150,6 +150,8 @@ export default function ConfigurationWorkbench({ mode }: { mode: "import" | "exp
           </div>
         </section>
 
+        {selectedFile && <CombatEditor file={selectedFile} onContentChange={(content) => updateFileContent(selectedFile.path, content)} />}
+
         <section className="validation-panel">
           <div className="config-browser-heading"><div><div className="eyebrow">PRE-EXPORT CHECKS</div><h2>Validation report</h2></div><div className="validation-totals"><span>{errorCount} errors</span><span>{warningCount} warnings</span></div></div>
           {issues.length === 0 ? <div className="validation-clear"><CheckCircle2 size={18}/> No syntax errors, duplicate top-level keys, or unrecognized sections were detected.</div> :
