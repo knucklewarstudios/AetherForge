@@ -52,6 +52,11 @@ export function deleteYamlValue(content: string, path: YamlPath): string {
   const document = parseDocument(content, { uniqueKeys: false, prettyErrors: true, strict: false });
   if (document.errors.length > 0) throw new Error("This YAML file has syntax errors and cannot be edited yet.");
   const parentPath = path.slice(0, -1);
+  for (let index = 1; index < path.length; index += 1) {
+    if (hasDuplicateAtPath(document, path.slice(0, index))) {
+      throw new Error("This setting is nested under a duplicated YAML mapping. Resolve the duplicate manually before editing it.");
+    }
+  }
   const key = path[path.length - 1];
   const parent = document.getIn(parentPath, true);
   if (!isMap(parent)) return content;
