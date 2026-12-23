@@ -46,3 +46,21 @@ export function updateYamlValue(content: string, path: YamlPath, value: unknown)
   if (check.errors.length > 0) throw new Error("The updated YAML could not be validated. The original content was kept.");
   return output;
 }
+
+export function deleteYamlValue(content: string, path: YamlPath): string {
+  if (path.length === 0) throw new Error("A configuration setting path is required.");
+  const document = parseDocument(content, { uniqueKeys: false, prettyErrors: true, strict: false });
+  if (document.errors.length > 0) throw new Error("This YAML file has syntax errors and cannot be edited yet.");
+  const parentPath = path.slice(0, -1);
+  const key = path[path.length - 1];
+  const parent = document.getIn(parentPath, true);
+  if (!isMap(parent)) return content;
+  const matches = parent.items.filter((pair) => isScalar(pair.key) && String(pair.key.value) === String(key));
+  if (matches.length > 1) throw new Error("This setting is duplicated in the YAML file. Resolve the duplicate manually before editing it.");
+  if (matches.length === 0) return content;
+  parent.delete(key);
+  const output = document.toString({ lineWidth: 0 });
+  const check = parseDocument(output, { uniqueKeys: false, prettyErrors: true, strict: false });
+  if (check.errors.length > 0) throw new Error("The updated YAML could not be validated. The original content was kept.");
+  return output;
+}
