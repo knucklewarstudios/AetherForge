@@ -84,8 +84,10 @@ function validateAbilities(issues: ValidationIssue[], abilityEntries: Array<[str
     const mode = String(unwrap(values.get("targeting-mode")) ?? "MANUAL").toUpperCase();
     if (!["MANUAL", "AUTO", "AREA", "SELF"].includes(mode)) add(issues, `${path}.targeting-mode`, "must be MANUAL, AUTO, AREA, or SELF");
     const radius = unwrap(values.get("area-radius"));
-    if (mode === "AREA") checkNumber(issues, `${path}.area-radius`, radius, (n) => n > 0, "is required and must be greater than zero for AREA targeting");
-    else if (radius !== undefined) add(issues, `${path}.area-radius`, "is only valid when targeting-mode is AREA");
+    if (mode === "AREA") {
+      if (radius === undefined) add(issues, `${path}.area-radius`, "is required for AREA targeting");
+      else checkNumber(issues, `${path}.area-radius`, radius, (n) => n > 0, "must be greater than zero for AREA targeting");
+    } else if (radius !== undefined) add(issues, `${path}.area-radius`, "is only valid when targeting-mode is AREA");
   }
 }
 
