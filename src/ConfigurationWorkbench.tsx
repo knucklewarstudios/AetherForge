@@ -73,7 +73,11 @@ export default function ConfigurationWorkbench({ mode }: { mode: "import" | "exp
     }
   }
 
-  function updateFileContent(path: string, content: string) {\n    setFiles((current) => current.map((file) => file.path === path ? { ...file, content } : file));\n  }\n\n  function exportSingle(file: ImportedConfigFile) {
+  function updateFileContent(path: string, content: string) {
+    setFiles((current) => current.map((file) => file.path === path ? { ...file, content } : file));
+  }
+
+  function exportSingle(file: ImportedConfigFile) {
     downloadBlob(new Blob([file.content], { type: "application/yaml;charset=utf-8" }), file.path.split("/").pop() || "config.yml");
     setMessage(`Exported ${file.path} unchanged.`);
   }
