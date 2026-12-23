@@ -3,7 +3,7 @@ import { AlertCircle, Check, Info, Plus, Shield, Swords, Zap } from "lucide-reac
 import { deleteYamlValue, readYamlMapEntries, readYamlValue, updateYamlValue } from "./config/yaml-edit";
 import type { ImportedConfigFile } from "./config/engine";
 
-type Props = { file: ImportedConfigFile; onContentChange: (content: string) => void; onBack: () => void };
+type Props = { file: ImportedConfigFile; onContentChange: (content: string) => void };
 
 type NumericSetting = {
   path: string[];
@@ -71,7 +71,7 @@ function ToggleField({ label, description, checked, onChange }: { label: string;
   return <label className="combat-toggle"><span><strong>{label}</strong><small>{description}</small></span><input type="checkbox" checked={checked} onChange={(event) => onChange(event.currentTarget.checked)}/><i/></label>;
 }
 
-export default function CombatEditor({ file, onContentChange, onBack }: Props) {
+export default function CombatEditor({ file, onContentChange }: Props) {
   const content = file.content;
   const [saveError, setSaveError] = useState("");
   const [abilityId, setAbilityId] = useState("");
