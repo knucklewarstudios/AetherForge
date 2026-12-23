@@ -1,0 +1,48 @@
+import { isMap, isScalar, parseDocument } from "yaml";
+
+export type YamlPath = Array<string | number>;
+
+export function readYamlValue(content: string, path: YamlPath): unknown {
+  const document = parseDocument(content, { uniqueKeys: false, prettyErrors: true, strict: false });
+  if (document.errors.length > 0) throw new Error("This YAML file has syntax errors and cannot be edited yet.");
+  return document.getIn(path);
+}
+
+export function readYamlMapEntries(content: string, path: YamlPath): Array<[string, unknown]> {
+  const document = parseDocument(content, { uniqueKeys: false, prettyErrors: true, strict: false });
+  if (document.errors.length > 0) throw new Error("This YAML file has syntax errors and cannot be edited yet.");
+  const node = document.getIn(path, true);
+  if (!isMap(node)) return [];
+  return node.items.flatMap((pair) => {
+    if (!isScalar(pair.key)) return [];
+    return [[String(pair.key.value), pair.value?.toJSON() ?? null] as [string, unknown]];
+  });
+}
+
+function hasDuplicateAtPath(document: ReturnType<typeof parseDocument>, path: YamlPath): boolean {
+  let current = document.contents;
+  for (const segment of path) {
+    if (!isMap(current)) return false;
+    const matches = current.items.filter((pair) => isScalar(pair.key) && String(pair.key.value) === String(segment));
+    if (matches.length > 1) return true;
+    if (matches.length === 0) return false;
+    current = matches[0].value;
+  }
+  return false;
+}
+
+export function updateYamlValue(content: string, path: YamlPath, value: unknown): string {
+  if (path.length === 0) throw new Error("A configuration setting path is required.");
+  const document = parseDocument(content, { uniqueKeys: false, prettyErrors: true, strict: false });
+  if (document.errors.length > 0) throw new Error("This YAML file has syntax errors and cannot be edited yet.");
+  for (let index = 1; index <= path.length; index += 1) {
+    if (hasDuplicateAtPath(document, path.slice(0, index))) {
+      throw new Error("This setting is duplicated in the YAML file. Resolve the duplicate manually before editing it.");
+    }
+  }
+  document.setIn(path, value);
+  const output = document.toString({ lineWidth: 0 });
+  const check = parseDocument(output, { uniqueKeys: false, prettyErrors: true, strict: false });
+  if (check.errors.length > 0) throw new Error("The updated YAML could not be validated. The original content was kept.");
+  return output;
+}
