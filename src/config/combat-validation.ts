@@ -21,8 +21,7 @@ function entries(node: unknown): Array<[string, unknown]> {
   if (!isMap(node)) return [];
   return node.items.flatMap((pair) => {
     if (!isScalar(pair.key)) return [];
-    const value = pair.value;
-    return [[String(pair.key.value), value && "toJSON" in value && typeof value.toJSON === "function" ? value.toJSON() : null] as [string, unknown]];
+    return [[String(pair.key.value), pair.value] as [string, unknown]];
   });
 }
 
@@ -30,17 +29,21 @@ function add(issues: ValidationIssue[], path: string, message: string) {
   issues.push({ severity: "error", code: "combat-validation", section: path.split(".")[0], message: `${path}: ${message}` });
 }
 
+function unwrap(value: unknown): unknown {
+  return isScalar(value) ? value.value : value;
+}
+
 function finiteNumber(value: unknown): value is number {
-  return typeof value === "number" && Number.isFinite(value);
+  const unwrapped = unwrap(value);
+  return typeof unwrapped === "number" && Number.isFinite(unwrapped);
 }
 
 function checkBoolean(issues: ValidationIssue[], path: string, value: unknown) {
-  if (value !== undefined && typeof value !== "boolean") add(issues, path, "must be true or false");
+  const unwrapped = unwrap(value);\n  if (unwrapped !== undefined && typeof unwrapped !== "boolean") add(issues, path, "must be true or false");
 }
 
 function checkNumber(issues: ValidationIssue[], path: string, value: unknown, valid: (n: number) => boolean, rule: string) {
-  if (value === undefined) return;
-  if (!finiteNumber(value) || !valid(value)) add(issues, path, rule);
+  const unwrapped = unwrap(value);\n  if (unwrapped === undefined) return;\n  if (!finiteNumber(unwrapped) || !valid(unwrapped)) add(issues, path, rule);
 }
 
 function validateAbilities(issues: ValidationIssue[], abilityEntries: Array<[string, unknown]>) {
@@ -59,15 +62,15 @@ function validateAbilities(issues: ValidationIssue[], abilityEntries: Array<[str
     checkBoolean(issues, `${path}.allow-friendly-fire`, values.get("allow-friendly-fire"));
     checkBoolean(issues, `${path}.require-line-of-sight`, values.get("require-line-of-sight"));
     checkNumber(issues, `${path}.cooldown-ticks`, values.get("cooldown-ticks"), (n) => Number.isInteger(n) && n >= 0 && n <= Number.MAX_SAFE_INTEGER, "must be a non-negative whole number");
-    const resource = values.get("resource-type");
+    const resource = unwrap(values.get("resource-type"));
     if (resource !== undefined && !["NONE", "MANA", "STAMINA"].includes(String(resource).toUpperCase())) add(issues, `${path}.resource-type`, "must be NONE, MANA, or STAMINA");
-    const cost = values.get("resource-cost");
+    const cost = unwrap(values.get("resource-cost"));
     checkNumber(issues, `${path}.resource-cost`, cost, (n) => n >= 0, "must be a finite non-negative number");
     if (String(resource).toUpperCase() === "NONE" && cost !== 0) add(issues, `${path}.resource-cost`, "must be 0 when resource-type is NONE");
     checkNumber(issues, `${path}.critical-chance-bonus`, values.get("critical-chance-bonus"), (n) => n >= 0, "must be a finite non-negative number");
-    const mode = String(values.get("targeting-mode") ?? "MANUAL").toUpperCase();
+    const mode = String(unwrap(values.get("targeting-mode")) ?? "MANUAL").toUpperCase();
     if (!["MANUAL", "AUTO", "AREA", "SELF"].includes(mode)) add(issues, `${path}.targeting-mode`, "must be MANUAL, AUTO, AREA, or SELF");
-    const radius = values.get("area-radius");
+    const radius = unwrap(values.get("area-radius"));
     if (mode === "AREA") checkNumber(issues, `${path}.area-radius`, radius, (n) => n > 0, "is required and must be greater than zero for AREA targeting");
     else if (radius !== undefined) add(issues, `${path}.area-radius`, "is only valid when targeting-mode is AREA");
   }
@@ -113,7 +116,7 @@ export function validateCombatConfiguration(content: string): ValidationIssue[] 
       checkNumber(issues, "combat.resources.stamina-maximum", resourceValues.get("stamina-maximum"), (n) => n > 0, "must be finite and positive");
       checkNumber(issues, "combat.resources.mana-regeneration-per-second", resourceValues.get("mana-regeneration-per-second"), (n) => n >= 0, "must be finite and non-negative");
       checkNumber(issues, "combat.resources.stamina-regeneration-per-second", resourceValues.get("stamina-regeneration-per-second"), (n) => n >= 0, "must be finite and non-negative");
-      if (resourceValues.has("death-policy") && !["KEEP", "RESET", "EMPTY"].includes(String(resourceValues.get("death-policy")).toUpperCase())) add(issues, "combat.resources.death-policy", "must be KEEP, RESET, or EMPTY");
+      if (resourceValues.has("death-policy") && !["KEEP", "RESET", "EMPTY"].includes(String(unwrap(resourceValues.get("death-policy"))).toUpperCase())) add(issues, "combat.resources.death-policy", "must be KEEP, RESET, or EMPTY");
 
       const attributes = entries(values.get("attributes"));
       if (values.has("attributes") && !isMap(values.get("attributes"))) add(issues, "combat.attributes", "must be a configuration section");
