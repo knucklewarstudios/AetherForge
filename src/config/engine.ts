@@ -1,5 +1,5 @@
 import JSZip from "jszip";
-import { isMap, parseDocument } from "yaml";
+import { isMap, isScalar, parseDocument } from "yaml";
 import { CONFIG_SECTIONS, getConfigSection } from "./registry";
 
 export type IssueSeverity = "error" | "warning" | "info";
@@ -43,7 +43,7 @@ function inspectYaml(path: string, content: string): ImportedConfigFile {
   if (isMap(document.contents)) {
     const seen = new Set<string>();
     for (const pair of document.contents.items) {
-      const key = String(pair.key ?? "").trim();
+      const key = isScalar(pair.key) ? String(pair.key.value).trim() : "";
       if (!key) continue;
       const definition = getConfigSection(key);
       sections.push({
