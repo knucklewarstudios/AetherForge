@@ -10,6 +10,7 @@ import {
   type ValidationIssue,
 } from "./config/engine";
 import { AETHERIAM_CONFIG_SOURCE } from "./config/registry";
+import CombatEditor from "./CombatEditor";
 
 function downloadBlob(blob: Blob, filename: string) {
   const url = URL.createObjectURL(blob);
@@ -72,7 +73,7 @@ export default function ConfigurationWorkbench({ mode }: { mode: "import" | "exp
     }
   }
 
-  function exportSingle(file: ImportedConfigFile) {
+  function updateFileContent(path: string, content: string) {\n    setFiles((current) => current.map((file) => file.path === path ? { ...file, content } : file));\n  }\n\n  function exportSingle(file: ImportedConfigFile) {
     downloadBlob(new Blob([file.content], { type: "application/yaml;charset=utf-8" }), file.path.split("/").pop() || "config.yml");
     setMessage(`Exported ${file.path} unchanged.`);
   }
@@ -91,7 +92,7 @@ export default function ConfigurationWorkbench({ mode }: { mode: "import" | "exp
 
       <div className="config-source-note">
         <ShieldCheck size={17} />
-        <div><strong>Source-backed registry</strong><span>Section names are checked against {AETHERIAM_CONFIG_SOURCE.path} at revision {AETHERIAM_CONFIG_SOURCE.revision.slice(0, 7)}. Nested setting editors are not yet enabled.</span></div>
+        <div><strong>Source-backed registry</strong><span>Section names and the Combat Studio controls are checked against the maintained Aetheriam source at revision {AETHERIAM_CONFIG_SOURCE.revision.slice(0, 7)}.</span></div>
       </div>
 
       {mode === "import" && <section className="config-upload-panel">
