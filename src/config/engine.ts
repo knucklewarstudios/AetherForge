@@ -1,6 +1,7 @@
 import JSZip from "jszip";
 import { isMap, isScalar, parseDocument } from "yaml";
 import { CONFIG_SECTIONS, getConfigSection } from "./registry";
+import { validateCombatConfiguration } from "./combat-validation";
 
 export type IssueSeverity = "error" | "warning" | "info";
 export type ValidationIssue = {
