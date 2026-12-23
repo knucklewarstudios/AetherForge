@@ -78,7 +78,7 @@ function inspectYaml(path: string, content: string): ImportedConfigFile {
     });
   }
 
-  return { path, content, sections, issues, parseable: document.errors.length === 0 };
+  return { path, content, sections, issues, parseable: document.errors.length === 0 && (document.contents === null || isMap(document.contents)) };
 }
 
 export async function importConfigurationFiles(files: File[]): Promise<ImportedConfigFile[]> {
@@ -88,6 +88,7 @@ export async function importConfigurationFiles(files: File[]): Promise<ImportedC
       const archive = await JSZip.loadAsync(file);
       const entries = Object.values(archive.files)
         .filter((entry) => !entry.dir && YAML_EXTENSIONS.test(entry.name))
+        .filter((entry) => !entry.name.startsWith("/") && !entry.name.split(/[\\/]/).includes(".."))
         .sort((a, b) => a.name.localeCompare(b.name));
       for (const entry of entries) {
         imported.push(inspectYaml(entry.name, await entry.async("string")));
