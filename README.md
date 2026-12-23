@@ -20,3 +20,11 @@ The first milestone establishes the application shell, design system, dashboard,
 ## Status
 
 Early foundation — not yet connected to production Aetheriam schemas.
+
+## Configuration engine foundation
+
+The Import Center currently accepts individual `.yml` / `.yaml` files and ZIP archives containing YAML files. It inventories top-level configuration sections against the maintained Aetheriam configuration source, reports YAML syntax errors, flags repeated top-level keys, and identifies unrecognized sections without deleting them.
+
+The Export Center can download individual imported files or rebuild a ZIP package. This initial engine deliberately exports the original YAML text unchanged: it does not yet provide nested setting editors or rewrite values. That preserves comments, formatting, duplicate keys and unknown content while the version-aware nested schema is developed.
+
+The initial registry is sourced from `KnuckleWarStudios/Aetheriam/overlay/src/main/resources/config.yml` at revision `9d2a410f0a20d3fab5d9c94197df4602b9d59537`. It covers verified top-level section names only; it is not a complete nested schema. AetherForge remains a file-generation tool and does not connect to or apply changes to a running server.
