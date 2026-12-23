@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import {
   Activity, ArrowDownToLine, ArrowRight, BookOpen, Boxes, ChevronDown,
-  CircleHelp, Clock3, Command, Compass, FileCog, FileUp, FolderOpen,
+  CircleHelp, Clock3, Compass, FileCog, FileUp, FolderOpen,
   Gauge, Gem, Globe2, Hammer, LayoutDashboard, Search, Settings2,
   ShieldCheck, Sparkles, Swords, Users, WandSparkles, Workflow,
 } from "lucide-react";
@@ -30,7 +30,7 @@ const systems = [
 function App() {
   const [section, setSection] = useState<Section>("Overview");
   const [query, setQuery] = useState("");
-  const [projectName, setProjectName] = useState("My Aetheriam World");
+  const projectName = "My Aetheriam World";
   const [showProjectMenu, setShowProjectMenu] = useState(false);
 
   const filteredSystems = useMemo(
