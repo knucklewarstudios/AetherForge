@@ -34,6 +34,8 @@ export const CONFIG_SECTIONS: ConfigSection[] = [
   { key: "database", label: "Database", description: "Persistence configuration", category: "Engine Settings" },
   { key: "combat", label: "Combat", description: "Combat rules and behavior", category: "Combat & Abilities" },
   { key: "equipment", label: "Equipment", description: "Equipment and item systems", category: "Equipment" },
+  { key: "abilities", label: "Abilities", description: "Opt-in ability definitions and targeting policies", category: "Combat & Abilities" },
+  { key: "skill-trees", label: "Skill Trees", description: "Ability unlock trees and prerequisites", category: "Combat & Abilities" },
   { key: "status-effects", label: "Status Effects", description: "Status effect definitions", category: "Combat & Abilities" },
   { key: "quests", label: "Quests", description: "Quest definitions and objectives", category: "Quests & Story" },
   { key: "achievements", label: "Achievements", description: "Achievement definitions and rewards", category: "Quests & Story" },
