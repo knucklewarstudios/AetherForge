@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { AlertCircle, Check, Info, Plus, Shield, Swords, Zap } from "lucide-react";
-import { readYamlMapEntries, readYamlValue, updateYamlValue } from "./config/yaml-edit";
+import { deleteYamlValue, readYamlMapEntries, readYamlValue, updateYamlValue } from "./config/yaml-edit";
 import type { ImportedConfigFile } from "./config/engine";
 
 type Props = { file: ImportedConfigFile; onContentChange: (content: string) => void };
@@ -161,12 +161,12 @@ export default function CombatEditor({ file, onContentChange }: Props) {
         return <div className="ability-card" key={id}>
           <div className="ability-card-title"><strong>{id}</strong><span>{String(fields["targeting-mode"] ?? "MANUAL")} targeting</span></div>
           <div className="ability-field-grid">
-            <label><span>Maximum range</span><input type="number" min="0.001" step="0.5" value={Number(fields["maximum-range"] ?? 10)} onChange={(e) => update(["abilities", id, "maximum-range"], e.currentTarget.valueAsNumber)}/></label>
-            <label><span>Cooldown (ticks)</span><input type="number" min="0" step="1" value={Number(fields["cooldown-ticks"] ?? 0)} onChange={(e) => update(["abilities", id, "cooldown-ticks"], e.currentTarget.valueAsNumber)}/></label>
-            <label><span>Resource type</span><select value={String(fields["resource-type"] ?? "MANA")} onChange={(e) => update(["abilities", id, "resource-type"], e.currentTarget.value)}><option>NONE</option><option>MANA</option><option>STAMINA</option></select></label>
-            <label><span>Resource cost</span><input type="number" min="0" step="0.5" value={Number(fields["resource-cost"] ?? 0)} onChange={(e) => update(["abilities", id, "resource-cost"], e.currentTarget.valueAsNumber)}/></label>
-            <label><span>Targeting mode</span><select value={String(fields["targeting-mode"] ?? "MANUAL")} onChange={(e) => update(["abilities", id, "targeting-mode"], e.currentTarget.value)}><option>MANUAL</option><option>AUTO</option><option>AREA</option><option>SELF</option></select></label>
-            {fields["targeting-mode"] === "AREA" && <label><span>Area radius</span><input type="number" min="0.001" step="0.5" value={Number(fields["area-radius"] ?? 1)} onChange={(e) => update(["abilities", id, "area-radius"], e.currentTarget.valueAsNumber)}/></label>}
+            <label><span>Maximum range</span><input type="number" min="0.001" step="0.5" value={Number(fields["maximum-range"] ?? 10)} onChange={(e) => { if (Number.isFinite(e.currentTarget.valueAsNumber) && e.currentTarget.valueAsNumber > 0) update(["abilities", id, "maximum-range"], e.currentTarget.valueAsNumber); }}/></label>
+            <label><span>Cooldown (ticks)</span><input type="number" min="0" step="1" value={Number(fields["cooldown-ticks"] ?? 0)} onChange={(e) => { if (Number.isInteger(e.currentTarget.valueAsNumber) && e.currentTarget.valueAsNumber >= 0) update(["abilities", id, "cooldown-ticks"], e.currentTarget.valueAsNumber); }}/></label>
+            <label><span>Resource type</span><select value={String(fields["resource-type"] ?? "MANA")} onChange={(e) => { update(["abilities", id, "resource-type"], e.currentTarget.value); if (e.currentTarget.value === "NONE") update(["abilities", id, "resource-cost"], 0); }}><option>NONE</option><option>MANA</option><option>STAMINA</option></select></label>
+            <label><span>Resource cost</span><input type="number" min="0" step="0.5" value={Number(fields["resource-cost"] ?? 0)} onChange={(e) => { if (Number.isFinite(e.currentTarget.valueAsNumber) && e.currentTarget.valueAsNumber >= 0) update(["abilities", id, "resource-cost"], e.currentTarget.valueAsNumber); }}/></label>
+            <label><span>Targeting mode</span><select value={String(fields["targeting-mode"] ?? "MANUAL")} onChange={(e) => { if (e.currentTarget.value === "AREA") update(["abilities", id, "area-radius"], Number(fields["area-radius"] ?? 3)); else { try { onContentChange(deleteYamlValue(content, ["abilities", id, "area-radius"])); } catch (error) { setSaveError(error instanceof Error ? error.message : "Unable to update targeting mode."); } } update(["abilities", id, "targeting-mode"], e.currentTarget.value); }}><option>MANUAL</option><option>AUTO</option><option>AREA</option><option>SELF</option></select></label>
+            {fields["targeting-mode"] === "AREA" && <label><span>Area radius</span><input type="number" min="0.001" step="0.5" value={Number(fields["area-radius"] ?? 1)} onChange={(e) => { if (Number.isFinite(e.currentTarget.valueAsNumber) && e.currentTarget.valueAsNumber > 0) update(["abilities", id, "area-radius"], e.currentTarget.valueAsNumber); }}/></label>}
           </div>
           <div className="ability-toggles">
             <ToggleField label="Allow friendly fire" description="May affect friendly entities." checked={fields["allow-friendly-fire"] === true} onChange={(value) => update(["abilities", id, "allow-friendly-fire"], value)}/>
@@ -174,7 +174,7 @@ export default function CombatEditor({ file, onContentChange }: Props) {
           </div>
           <button className="ability-remove" onClick={() => {
             try {
-              const next = updateYamlValue(content, ["abilities", id], null);
+              const next = deleteYamlValue(content, ["abilities", id]);
               onContentChange(next);
             } catch (error) { setSaveError(error instanceof Error ? error.message : "Unable to remove ability."); }
           }}>Remove ability</button>
