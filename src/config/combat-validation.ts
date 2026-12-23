@@ -39,11 +39,14 @@ function finiteNumber(value: unknown): value is number {
 }
 
 function checkBoolean(issues: ValidationIssue[], path: string, value: unknown) {
-  const unwrapped = unwrap(value);\n  if (unwrapped !== undefined && typeof unwrapped !== "boolean") add(issues, path, "must be true or false");
+  const unwrapped = unwrap(value);
+  if (unwrapped !== undefined && typeof unwrapped !== "boolean") add(issues, path, "must be true or false");
 }
 
 function checkNumber(issues: ValidationIssue[], path: string, value: unknown, valid: (n: number) => boolean, rule: string) {
-  const unwrapped = unwrap(value);\n  if (unwrapped === undefined) return;\n  if (!finiteNumber(unwrapped) || !valid(unwrapped)) add(issues, path, rule);
+  const unwrapped = unwrap(value);
+  if (unwrapped === undefined) return;
+  if (!finiteNumber(unwrapped) || !valid(unwrapped)) add(issues, path, rule);
 }
 
 function validateAbilities(issues: ValidationIssue[], abilityEntries: Array<[string, unknown]>) {
