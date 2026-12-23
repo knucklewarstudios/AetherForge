@@ -105,12 +105,16 @@ export async function importConfigurationFiles(files: File[]): Promise<ImportedC
 }
 
 export function validateImportedFiles(files: ImportedConfigFile[]): ValidationIssue[] {
-  return files.flatMap((file) =>
-    file.issues.map((issue) => ({
+  return files.flatMap((file) => {
+    const findings = [
+      ...file.issues,
+      ...(file.parseable ? validateCombatConfiguration(file.content) : []),
+    ];
+    return findings.map((issue) => ({
       ...issue,
       message: `${file.path}: ${issue.message}`,
-    })),
-  );
+    }));
+  });
 }
 
 export async function createConfigurationArchive(files: ImportedConfigFile[]): Promise<Blob> {
