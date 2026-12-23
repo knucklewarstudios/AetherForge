@@ -29,6 +29,16 @@ function add(issues: ValidationIssue[], path: string, message: string) {
   issues.push({ severity: "error", code: "combat-validation", section: path.split(".")[0], message: `${path}: ${message}` });
 }
 
+function normalizedValues(fields: Array<[string, unknown]>, path: string, issues: ValidationIssue[]): Map<string, unknown> {
+  const values = new Map<string, unknown>();
+  for (const [key, value] of fields) {
+    const normalized = key.toLowerCase();
+    if (values.has(normalized)) add(issues, `${path}.${normalized}`, "is duplicated (setting names are case-insensitive)");
+    values.set(normalized, value);
+  }
+  return values;
+}
+
 function unwrap(value: unknown): unknown {
   return isScalar(value) ? value.value : value;
 }
@@ -58,9 +68,9 @@ function validateAbilities(issues: ValidationIssue[], abilityEntries: Array<[str
       add(issues, path, "must be a configuration section");
       continue;
     }
-    const values = new Map(fields);
+    const values = normalizedValues(fields, path, issues);
     for (const key of ABILITY_REQUIRED) if (!values.has(key)) add(issues, `${path}.${key}`, "is required");
-    for (const [key] of fields) if (!ABILITY_REQUIRED.has(key) && !ABILITY_OPTIONAL.has(key)) add(issues, `${path}.${key}`, "is not a supported ability setting");
+    for (const [key] of fields) if (!ABILITY_REQUIRED.has(key.toLowerCase()) && !ABILITY_OPTIONAL.has(key.toLowerCase())) add(issues, `${path}.${key}`, "is not a supported ability setting");
     checkNumber(issues, `${path}.maximum-range`, values.get("maximum-range"), (n) => n > 0, "must be a finite number greater than zero");
     checkBoolean(issues, `${path}.allow-friendly-fire`, values.get("allow-friendly-fire"));
     checkBoolean(issues, `${path}.require-line-of-sight`, values.get("require-line-of-sight"));
@@ -94,8 +104,8 @@ export function validateCombatConfiguration(content: string): ValidationIssue[] 
     if (!isMap(document.getIn(["combat"], true))) add(issues, "combat", "must be a configuration section");
     else {
       const fields = entries(combat);
-      const values = new Map(fields);
-      for (const [key] of fields) if (!COMBAT_KEYS.has(key)) add(issues, `combat.${key}`, "is not a supported combat setting");
+      const values = normalizedValues(fields, "combat", issues);
+      for (const [key] of fields) if (!COMBAT_KEYS.has(key.toLowerCase())) add(issues, `combat.${key}`, "is not a supported combat setting");
       for (const key of ["enabled", "critical-before-mitigation", "true-damage-ignores-resistance"]) checkBoolean(issues, `combat.${key}`, values.get(key));
       checkNumber(issues, "combat.critical-chance", values.get("critical-chance"), (n) => n >= 0 && n < 1, "must be in [0, 1)");
       checkNumber(issues, "combat.critical-multiplier", values.get("critical-multiplier"), (n) => n >= 1, "must be at least 1");
@@ -123,7 +133,8 @@ export function validateCombatConfiguration(content: string): ValidationIssue[] 
 
       const attributes = entries(values.get("attributes"));
       if (values.has("attributes") && !isMap(values.get("attributes"))) add(issues, "combat.attributes", "must be a configuration section");
-      for (const [key, value] of attributes) {
+      const attributeValues = normalizedValues(attributes, "combat.attributes", issues);
+      for (const [key, value] of attributeValues) {
         if (!ATTRIBUTE_KEYS.has(key)) add(issues, `combat.attributes.${key}`, "is not a supported attribute scaling setting");
         checkNumber(issues, `combat.attributes.${key}`, value, (n) => n >= 0, "must be finite and non-negative");
       }
