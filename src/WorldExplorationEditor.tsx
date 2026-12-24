@@ -17,8 +17,8 @@ function countRoot(content: string, key: string): number {
 function Field({ label, hint, children }: { label: string; hint?: string; children: React.ReactNode }) {
   return <label className="exploration-field"><span>{label}{hint && <small>{hint}</small>}</span>{children}</label>;
 }
-function NumberField({ label, value, onCommit, min, max, hint }: { label: string; value: number; onCommit: (value: number) => void; min: number; max: number; hint?: string }) {
-  return <Field label={label} hint={hint}><input type="number" min={min} max={max} step="1" defaultValue={value} onBlur={(event) => { const next = event.currentTarget.valueAsNumber; if (Number.isSafeInteger(next) && next >= min && next <= max) onCommit(next); }}/></Field>;
+function NumberField({ label, value, onCommit, min, max, hint, step = 1 }: { label: string; value: number; onCommit: (value: number) => void; min: number; max: number; hint?: string; step?: number }) {
+  return <Field label={label} hint={hint}><input type="number" min={min} max={max} step={step} defaultValue={value} onBlur={(event) => { const next = event.currentTarget.valueAsNumber; if (Number.isFinite(next) && (step !== 1 || Number.isSafeInteger(next)) && next >= min && next <= max) onCommit(next); }}/></Field>;
 }
 
 export default function WorldExplorationEditor({ file, onContentChange }: Props) {
@@ -83,9 +83,9 @@ export default function WorldExplorationEditor({ file, onContentChange }: Props)
             <div className="exploration-scaling">
               <label><input type="checkbox" checked={scaling.enabled === true} onChange={(event) => update(["exploration", "regions", id, "enemy-scaling", "enabled"], event.currentTarget.checked)}/><span><strong>Enable local enemy scaling</strong><small>Scales damage around the recommended character level; it does not impose an entry requirement.</small></span></label>
               <div className="exploration-field-grid">
-                <NumberField label="Damage per level difference" value={Number(scaling["damage-per-level-difference"] ?? 0.02)} min={0} max={1} onCommit={(value) => update(["exploration", "regions", id, "enemy-scaling", "damage-per-level-difference"], value)}/>
-                <NumberField label="Minimum damage multiplier" value={Number(scaling["minimum-damage-multiplier"] ?? 0.5)} min={0.01} max={10} onCommit={(value) => update(["exploration", "regions", id, "enemy-scaling", "minimum-damage-multiplier"], value)}/>
-                <NumberField label="Maximum damage multiplier" value={Number(scaling["maximum-damage-multiplier"] ?? 2)} min={0.01} max={10} onCommit={(value) => update(["exploration", "regions", id, "enemy-scaling", "maximum-damage-multiplier"], value)}/>
+                <NumberField label="Damage per level difference" value={Number(scaling["damage-per-level-difference"] ?? 0.02)} min={0} max={1} step={0.01} onCommit={(value) => update(["exploration", "regions", id, "enemy-scaling", "damage-per-level-difference"], value)}/>
+                <NumberField label="Minimum damage multiplier" value={Number(scaling["minimum-damage-multiplier"] ?? 0.5)} min={0.01} max={10} step={0.01} onCommit={(value) => update(["exploration", "regions", id, "enemy-scaling", "minimum-damage-multiplier"], value)}/>
+                <NumberField label="Maximum damage multiplier" value={Number(scaling["maximum-damage-multiplier"] ?? 2)} min={0.01} max={10} step={0.01} onCommit={(value) => update(["exploration", "regions", id, "enemy-scaling", "maximum-damage-multiplier"], value)}/>
               </div>
             </div>
           </article>;
