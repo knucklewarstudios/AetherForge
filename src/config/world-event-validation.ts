@@ -72,6 +72,7 @@ export function validateWorldEventConfiguration(content: string): ValidationIssu
   const regionMap = mapping(exploration.regions) ? exploration.regions : {};
   const regionIds = new Set(Object.keys(regionMap).map((key) => key.toLowerCase()));
   const currencies = new Set(sectionEntries(fullConfig, "economy").flatMap(([key, value]) => key === "currencies" && mapping(value) ? Object.keys(value).map((id) => id.toLowerCase()) : []));
+  currencies.add("gold"); // EconomyConfiguration always registers the compatibility gold currency.
   const normalizedIds = new Set<string>();
   for (const [id, raw] of Object.entries(root.definitions)) {
     const path = "world-events.definitions." + id;
