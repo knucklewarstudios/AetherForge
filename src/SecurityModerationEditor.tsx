@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { AlertTriangle, CheckCircle2, Info, LockKeyhole, ShieldAlert, ShieldCheck } from "lucide-react";
+import { AlertTriangle, Info, LockKeyhole, ShieldAlert, ShieldCheck } from "lucide-react";
 import { parseDocument } from "yaml";
 import type { ImportedConfigFile } from "./config/engine";
 import { validateModerationSecurityDescriptor } from "./config/security-moderation-validation";
