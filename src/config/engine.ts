@@ -1,6 +1,7 @@
 import JSZip from "jszip";
 import { isMap, isScalar, parseDocument } from "yaml";
 import { CONFIG_SECTIONS, getConfigSection } from "./registry";
+import { normalizeConfigPath, assertUniqueConfigPaths } from "./import-integrity";
 import { validateCombatConfiguration } from "./combat-validation";
 import { validateEquipmentConfiguration } from "./equipment-validation";
 import { validateQuestStoryConfiguration } from "./quest-story-validation";
@@ -111,18 +112,20 @@ export async function importConfigurationFiles(files: File[]): Promise<ImportedC
       const archive = await JSZip.loadAsync(file);
       const entries = Object.values(archive.files)
         .filter((entry) => !entry.dir && YAML_EXTENSIONS.test(entry.name))
-        .filter((entry) => !entry.name.startsWith("/") && !entry.name.split(/[\\/]/).includes(".."))
         .sort((a, b) => a.name.localeCompare(b.name));
       for (const entry of entries) {
-        imported.push(inspectYaml(entry.name, await entry.async("string")));
+        const path = normalizeConfigPath(entry.name);
+        imported.push(inspectYaml(path, await entry.async("string")));
       }
     } else if (YAML_EXTENSIONS.test(file.name)) {
-      imported.push(inspectYaml(file.name, await file.text()));
+      const path = normalizeConfigPath(file.name);
+      imported.push(inspectYaml(path, await file.text()));
     }
   }
   if (imported.length === 0) {
     throw new Error("No .yml or .yaml configuration files were found in the selected files.");
   }
+  assertUniqueConfigPaths(imported.map((file) => file.path));
   return imported;
 }
 
@@ -164,8 +167,9 @@ export function validateImportedFiles(files: ImportedConfigFile[]): ValidationIs
 }
 
 export async function createConfigurationArchive(files: ImportedConfigFile[]): Promise<Blob> {
+  assertUniqueConfigPaths(files.map((file) => file.path));
   const archive = new JSZip();
-  for (const file of files) archive.file(file.path, file.content);
+  for (const file of files) archive.file(normalizeConfigPath(file.path), file.content);
   return archive.generateAsync({ type: "blob", compression: "DEFLATE" });
 }
 

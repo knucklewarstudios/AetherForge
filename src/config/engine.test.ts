@@ -30,6 +30,13 @@ describe("configuration import engine", () => {
     expect(file.content).toBe(source);
   });
 
+  it("rejects two imported files that would overwrite the same package path", async () => {
+    await expect(importConfigurationFiles([
+      yamlFile("combat: {}\n", "config.yml"),
+      yamlFile("quests: {}\n", "CONFIG.yml"),
+    ])).rejects.toThrow(/Duplicate configuration path/);
+  });
+
   it("reports malformed YAML while retaining the original text", async () => {
     const source = "combat:\n  enabled: [true, false\n";
     const [file] = await importConfigurationFiles([yamlFile(source)]);
@@ -52,6 +59,16 @@ describe("configuration import engine", () => {
     const exported = await createConfigurationArchive([file]);
     const reopened = await JSZip.loadAsync(await exported.arrayBuffer());
     expect(await reopened.file(file.path)?.async("string")).toBe(source);
+  });
+
+  it("rejects an unsafe path when exporting a manually constructed workspace", async () => {
+    await expect(createConfigurationArchive([{
+      path: "../config.yml",
+      content: "combat: {}\n",
+      sections: [],
+      issues: [],
+      parseable: true,
+    }])).rejects.toThrow(/Unsafe configuration path/);
   });
 
   it("aggregates validation findings with the originating file path", async () => {
