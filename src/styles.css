@@ -197,3 +197,10 @@
 .player-systems-studio-heading h2{font:600 19px 'Space Grotesk',sans-serif;margin:3px 0 5px;color:#f0edf8}
 .player-systems-studio-heading p{margin:0;color:var(--muted);font-size:11px;line-height:1.55}
 .player-systems-studio>.ecology-editor{margin-top:8px}
+
+.quest-story-studio{display:flex;flex-direction:column;gap:8px;margin-top:24px}
+.quest-story-studio-heading{display:flex;align-items:flex-start;gap:12px;padding:17px 20px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(135deg,rgba(167,139,250,.13),rgba(255,255,255,.012))}
+.quest-story-studio-icon{width:40px;height:40px;display:grid;place-items:center;flex:none;border-radius:11px;background:#a78bfa20;color:#c3adff}
+.quest-story-studio-heading h2{font:600 19px 'Space Grotesk',sans-serif;margin:3px 0 5px;color:#f0edf8}
+.quest-story-studio-heading p{margin:0;color:var(--muted);font-size:11px;line-height:1.55}
+.quest-story-studio>.quest-story-editor,.quest-story-studio>.ecology-editor{margin-top:8px}
