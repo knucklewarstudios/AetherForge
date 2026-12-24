@@ -18,7 +18,7 @@ function collectDuplicatePaths(node: unknown, path: string, duplicates: string[]
   if (isMap(node)) {
     const seen = new Set<string>();
     for (const pair of node.items) {
-      const key = isScalar(pair.key) ? String(pair.key.value) : "";
+      const key = isScalar(pair.key) ? String(pair.key) : "";
       if (key && seen.has(key)) duplicates.push(path ? `${path}.${key}` : key);
       if (key) seen.add(key);
       collectDuplicatePaths(pair.value, path && key ? `${path}.${key}` : key || path, duplicates);
@@ -68,7 +68,7 @@ function validateStory(story: unknown, categoriesById: Map<string, string>, issu
   const orders = new Set<number>();
   const addOrder = (entry: Mapping, path: string) => {
     const value = entry["chronology-order"];
-    if (!integer(value, 0, 1_000_000_000) || orders.has(value)) issues.push({ severity: "error", code: "story-order", section: "story", message: `${path}.chronology-order must be a unique integer from 0 to 1,000,000,000 across chapters, side stories, and lore.` });
+    if (typeof value !== "number" || !integer(value, 0, 1_000_000_000) || orders.has(value)) issues.push({ severity: "error", code: "story-order", section: "story", message: `${path}.chronology-order must be a unique integer from 0 to 1,000,000,000 across chapters, side stories, and lore.` });
     else orders.add(value);
   };
   const chapters = mapping(story.chapters) ? story.chapters : {};
