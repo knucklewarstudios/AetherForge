@@ -36,7 +36,6 @@ export default function CharacterDevelopmentEditor({ file, onContentChange }: Pr
   const statusDefinitions = entries(content, ["status-effects", "definitions"]);
   const periodicEntries = entries(content, ["status-effects", "periodic"]);
   const abilities = entries(content, ["abilities"]);
-  const abilityIds = new Set(abilities.map(([id]) => id));
 
   function update(path: Array<string | number>, value: unknown) {
     try { onContentChange(updateYamlValue(content, path, value)); setError(""); }
@@ -100,7 +99,7 @@ export default function CharacterDevelopmentEditor({ file, onContentChange }: Pr
       <section className="ecology-panel">
         <div className="ecology-panel-heading"><div><h3>Skill trees</h3><p>Each node unlocks one configured ability at a required character level and may depend on other nodes in the same tree.</p></div></div>
         <AddRow value={treeId} onChange={setTreeId} onAdd={addTree} placeholder="arcane-path" label="skill tree"/>
-        {treeEntries.map(([id, raw]) => {
+        {treeEntries.map(([id]) => {
           const nodes = entries(content, ["skill-trees", id]);
           return <div className="ability-card" key={id}>
             <div className="ability-card-title"><strong>{id}</strong><button className="ability-remove" onClick={() => remove(["skill-trees", id])}><Trash2 size={13}/> Remove tree</button></div>
