@@ -55,7 +55,14 @@ describe("world event configuration validation", () => {
     expect(validateWorldEventConfiguration(invalid).some((issue) => issue.code === "world-event-currency-reference")).toBe(true);
   });
   it("preserves but locks duplicate world-event roots and nested keys", () => {
-    expect(validateWorldEventConfiguration("world-events: { definitions: {} }\\nworld-events: { definitions: {} }\\n")[0]?.code).toBe("world-events-duplicate-root");
-    expect(validateWorldEventConfiguration("world-events:\\n  definitions:\\n    sample-event:\\n      title: First\\n      title: Second\\n")[0]?.code).toBe("world-events-duplicate-nested");
+    expect(validateWorldEventConfiguration(`world-events: { definitions: {} }
+world-events: { definitions: {} }
+`)[0]?.code).toBe("world-events-duplicate-root");
+    expect(validateWorldEventConfiguration(`world-events:
+  definitions:
+    sample-event:
+      title: First
+      title: Second
+`)[0]?.code).toBe("world-events-duplicate-nested");
   });
 });
