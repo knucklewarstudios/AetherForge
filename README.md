@@ -71,3 +71,18 @@ The editor and validator are based on the maintained Aetheriam configuration and
 Recommended level is guidance only and does not restrict region entry. Discovery rewards are persisted once per player and region. event-schedule is displayed as informational text; it does not schedule world events. World events are a separate configuration/runtime system and are not edited by this initial World Systems milestone. Local scaling is opt-in and uses the configured damage-per-level difference and multiplier bounds.
 
 Duplicate exploration roots or duplicate mappings inside the section are reported and block editing rather than being silently collapsed. Unknown fields remain preserved. AetherForge generates configuration files only; it does not modify player discovery records or apply changes to a live server.
+
+## World Systems Studio — Regional World Events
+
+The World Systems Studio edits `world-events.definitions` using the maintained Aetheriam event configuration and runtime classes. Each definition links to an existing `exploration.regions` entry and supports a title/description, `SCHEDULED`, `DYNAMIC`, or `BOTH` trigger, living non-player target entity, dynamic kill threshold, schedule interval, active duration, shared objective count, XP/currency reward pools, and regional aftermath duration/message.
+
+Source references in Aetheriam:
+- `overlay/src/main/resources/config.yml` (`world-events` example definition)
+- `worldevent.WorldEventConfiguration` and `WorldEventDefinition` (accepted fields and startup constraints)
+- `worldevent.WorldEventRules` (trigger, schedule, lifecycle, and contribution-weighted reward rules)
+- `worldevent.WorldEventService`, `WorldEventRepository`, and `WorldEventListener` (regional kill tracking, durable participant contributions, lifecycle, and reward delivery)
+- `Aetheriam.java` (configured-region and currency resolution, service initialization, and listener registration)
+
+Scheduled and BOTH triggers require an interval of at least 60 seconds. Event duration is 1–604,800 seconds; aftermath and schedule intervals are bounded to 0–604,800 seconds (the scheduled minimum still applies). Trigger and objective counts are 1–10,000. Reward pools are 0–1,000,000,000. Currency IDs must exist in the imported economy configuration. Target entity strings are passed to Bukkit's `EntityType` parser by Aetheriam; player and unknown entity types are rejected by the engine.
+
+The editor detects duplicate YAML mappings and blocks editing rather than choosing a value. Unknown settings are preserved by AetherForge, while unsupported keys inside an event definition are flagged because the current Aetheriam loader rejects them. AetherForge generates configuration files only; it does not start events, modify participant records, or apply settings to a running server.
