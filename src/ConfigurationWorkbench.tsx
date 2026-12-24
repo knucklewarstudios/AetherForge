@@ -13,22 +13,22 @@ import { AETHERIAM_CONFIG_SOURCE } from "./config/registry";
 import CombatEditor from "./CombatEditor";
 import EquipmentEditor from "./EquipmentEditor";
 import QuestStoryEditor from "./QuestStoryEditor";
-import WorldExplorationEditor from "./WorldExplorationEditor";
-import MobNameplateRuntimeStudio from "./MobNameplateRuntimeStudio";
-import WorldEventsEditor from "./WorldEventsEditor";
-import EnvironmentalEcologyEditor from "./EnvironmentalEcologyEditor";
+import WorldSystemsStudio from "./WorldSystemsStudio";
+
+
+
 import EconomyEditor from "./EconomyEditor";
 import AchievementEditor from "./AchievementEditor";
 import DeathRecoveryEditor from "./DeathRecoveryEditor";
 import CompanionEditor from "./CompanionEditor";
 import IdentityEditor from "./IdentityEditor";
-import WorldEnvironmentEditor from "./WorldEnvironmentEditor";
+
 import SocialCommunityEditor from "./SocialCommunityEditor";
 import DatabasePersistenceEditor from "./DatabasePersistenceEditor";
 import ProfessionsCraftingEditor from "./ProfessionsCraftingEditor";
 import MountEditor from "./MountEditor";
 import NpcEditor from "./NpcEditor";
-import DungeonsEditor from "./DungeonsEditor";
+
 import PlayerExperienceEditor from "./PlayerExperienceEditor";
 import CharacterDevelopmentEditor from "./CharacterDevelopmentEditor";
 import PresentationEditor from "./PresentationEditor";
@@ -121,7 +121,7 @@ export default function ConfigurationWorkbench({ mode }: { mode: "import" | "exp
 
       <div className="config-source-note">
         <ShieldCheck size={17} />
-        <div><strong>Source-backed registry</strong><span>Section inventory and all available Studios are checked against the maintained Aetheriam source at revision {AETHERIAM_CONFIG_SOURCE.revision.slice(0, 7)}. Current editors cover Combat & Abilities, Equipment, Quests & Story, World Systems, Economy, Achievements, Death & Recovery, Companions, Identity, Social & Community, Database & Persistence, Professions & Crafting, Mounts, NPCs & Dialogue, Dungeons & Instances, Player Experience, Character Development, Presentation, Engine & Administration, Integration & Compatibility, and Security & Moderation.</span>
+        <div><strong>Source-backed registry</strong><span>Section inventory and all available Studios are checked against the maintained Aetheriam source at revision {AETHERIAM_CONFIG_SOURCE.revision.slice(0, 7)}. AetherForge is organized into six Studios: Combat & Abilities, Equipment, Quests & Story, World Systems, Economy, and Player Systems. Related settings are grouped inside these Studios rather than exposed as separate categories.</span>
         </div>
       </div>
 
@@ -177,7 +177,7 @@ export default function ConfigurationWorkbench({ mode }: { mode: "import" | "exp
           </div>
         </section>
 
-        {selectedFile && <><CombatEditor file={selectedFile} onContentChange={(content) => updateFileContent(selectedFile.path, content)} /><EquipmentEditor file={selectedFile} onContentChange={(content) => updateFileContent(selectedFile.path, content)} /><QuestStoryEditor file={selectedFile} onContentChange={(content) => updateFileContent(selectedFile.path, content)} /><WorldExplorationEditor file={selectedFile} onContentChange={(content) => updateFileContent(selectedFile.path, content)} /><MobNameplateRuntimeStudio file={selectedFile} /><WorldEventsEditor file={selectedFile} onContentChange={(content) => updateFileContent(selectedFile.path, content)} /><EnvironmentalEcologyEditor file={selectedFile} onContentChange={(content) => updateFileContent(selectedFile.path, content)} /><EconomyEditor file={selectedFile} onContentChange={(content) => updateFileContent(selectedFile.path, content)} /><AchievementEditor file={selectedFile} onContentChange={(content) => updateFileContent(selectedFile.path, content)} /><DeathRecoveryEditor file={selectedFile} onContentChange={(content) => updateFileContent(selectedFile.path, content)} /><CompanionEditor file={selectedFile} onContentChange={(content) => updateFileContent(selectedFile.path, content)} /><IdentityEditor file={selectedFile} onContentChange={(content) => updateFileContent(selectedFile.path, content)} /><WorldEnvironmentEditor file={selectedFile} onContentChange={(content) => updateFileContent(selectedFile.path, content)} /><SocialCommunityEditor file={selectedFile} onContentChange={(content) => updateFileContent(selectedFile.path, content)} /><DatabasePersistenceEditor file={selectedFile} onContentChange={(content) => updateFileContent(selectedFile.path, content)} /><ProfessionsCraftingEditor file={selectedFile} onContentChange={(content) => updateFileContent(selectedFile.path, content)} /><MountEditor file={selectedFile} onContentChange={(content) => updateFileContent(selectedFile.path, content)} /><NpcEditor file={selectedFile} onContentChange={(content) => updateFileContent(selectedFile.path, content)} /><DungeonsEditor file={selectedFile} onContentChange={(content) => updateFileContent(selectedFile.path, content)} /><PlayerExperienceEditor file={selectedFile} onContentChange={(content) => updateFileContent(selectedFile.path, content)} /><CharacterDevelopmentEditor file={selectedFile} onContentChange={(content) => updateFileContent(selectedFile.path, content)} /><PresentationEditor file={selectedFile} onContentChange={(content) => updateFileContent(selectedFile.path, content)} /><EngineAdministrationEditor file={selectedFile} onContentChange={(content) => updateFileContent(selectedFile.path, content)} /><IntegrationCompatibilityEditor file={selectedFile} /><SecurityModerationEditor file={selectedFile} /><DeploymentRecoveryEditor file={selectedFile} /></>}
+        {selectedFile && <><CombatEditor file={selectedFile} onContentChange={(content) => updateFileContent(selectedFile.path, content)} /><EquipmentEditor file={selectedFile} onContentChange={(content) => updateFileContent(selectedFile.path, content)} /><QuestStoryEditor file={selectedFile} onContentChange={(content) => updateFileContent(selectedFile.path, content)} /><WorldSystemsStudio file={selectedFile} onContentChange={(content) => updateFileContent(selectedFile.path, content)} /><EconomyEditor file={selectedFile} onContentChange={(content) => updateFileContent(selectedFile.path, content)} /><AchievementEditor file={selectedFile} onContentChange={(content) => updateFileContent(selectedFile.path, content)} /><DeathRecoveryEditor file={selectedFile} onContentChange={(content) => updateFileContent(selectedFile.path, content)} /><CompanionEditor file={selectedFile} onContentChange={(content) => updateFileContent(selectedFile.path, content)} /><IdentityEditor file={selectedFile} onContentChange={(content) => updateFileContent(selectedFile.path, content)} /><SocialCommunityEditor file={selectedFile} onContentChange={(content) => updateFileContent(selectedFile.path, content)} /><DatabasePersistenceEditor file={selectedFile} onContentChange={(content) => updateFileContent(selectedFile.path, content)} /><ProfessionsCraftingEditor file={selectedFile} onContentChange={(content) => updateFileContent(selectedFile.path, content)} /><MountEditor file={selectedFile} onContentChange={(content) => updateFileContent(selectedFile.path, content)} /><NpcEditor file={selectedFile} onContentChange={(content) => updateFileContent(selectedFile.path, content)} /><PlayerExperienceEditor file={selectedFile} onContentChange={(content) => updateFileContent(selectedFile.path, content)} /><CharacterDevelopmentEditor file={selectedFile} onContentChange={(content) => updateFileContent(selectedFile.path, content)} /><PresentationEditor file={selectedFile} onContentChange={(content) => updateFileContent(selectedFile.path, content)} /><EngineAdministrationEditor file={selectedFile} onContentChange={(content) => updateFileContent(selectedFile.path, content)} /><IntegrationCompatibilityEditor file={selectedFile} /><SecurityModerationEditor file={selectedFile} /><DeploymentRecoveryEditor file={selectedFile} /></>}
 
         <section className="validation-panel">
           <div className="config-browser-heading"><div><div className="eyebrow">PRE-EXPORT CHECKS</div><h2>Validation report</h2></div><div className="validation-totals"><span>{errorCount} errors</span><span>{warningCount} warnings</span></div></div>
