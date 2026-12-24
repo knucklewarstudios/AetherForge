@@ -239,3 +239,18 @@ The runtime review is based on the maintained Aetheriam `SecurityModerationServi
 - Movement alerts are detection-only at more than 12 blocks per tick, with a 1.5-second per-player alert cooldown. Teleports, cross-world movement, vehicles, gliding, and flight are excluded. Alerts are logged, audited, and sent to holders of `aetheriam.moderation.alerts`; they do not automatically punish players.
 
 The service reads `security.chat.blocked-phrases`, but the maintained shipped `config.yml` does not define that setting. AetherForge documents the lookup without treating it as a supported configuration control. The Studio does not invent new settings, change permission defaults, or modify runtime moderation behavior. It generates and validates configuration files only.
+
+
+## Deployment & Recovery Studio
+
+The Deployment & Recovery Studio is a read-only operational review for the Aetheriam `plugin.yml` descriptor. It checks the operator diagnostics command declaration, its `aetheriam.admin` permission, operator-only permission default, documented command usage, and numeric `major.minor.patch` release identity. Duplicate descriptor mappings lock the review rather than selecting one declaration.
+
+The Studio documents the maintained operational contract from Aetheriam's `DeploymentCompatibility`, `UpdateDeploymentService`, `DiagnosticsCommand`, SQLite backup/restore implementation, and `docs/deployment.md`:
+- Java 21 or newer and the validated Paper 1.21.11 line (including later 1.21.x patches) are required. A different Minecraft minor line is not assumed compatible.
+- Maintenance restart delays are 60–86,400 seconds. Announcements are sanitized and limited to 200 characters. Active countdowns can be cancelled before backup begins.
+- Restart shutdown is gated on successful SQLite backup creation and verification. If backup fails, shutdown is cancelled.
+- Backups include integrity/schema verification and a SHA-256 manifest. Restore candidates are staged and re-verified; staging does not replace the live database.
+- Database rollback is an offline operator action after the server stops. Keep the previous known-good plugin JAR and checksum outside the live plugins directory.
+- Aetheriam does not download or replace its own JAR. A process supervisor, hosting panel, or service manager must start the process again after shutdown.
+
+The Studio does not schedule restarts, create backups, inspect live server state, modify the database, or deploy plugin JARs. It reviews the descriptor and documents source-backed operator procedures only.
