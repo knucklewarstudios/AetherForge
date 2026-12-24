@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { AlertTriangle, Check, Gem, Plus, Shield, Trash2, Wrench } from "lucide-react";
-import { deleteYamlValue, readYamlMapEntries, readYamlValue, updateYamlValue } from "./config/yaml-edit";
+import { deleteYamlValue, readYamlMapEntries, updateYamlValue } from "./config/yaml-edit";
 import type { ImportedConfigFile } from "./config/engine";
 
 type Props = { file: ImportedConfigFile; onContentChange: (content: string) => void };
