@@ -53,10 +53,10 @@ describe("presentation configuration validation", () => {
     ]));
   });
   it("locks duplicate roots and nested mappings", () => {
-    expect(validatePresentationConfiguration("presentation: {}\\npresentation: {}\\n")[0]?.code).toBe("presentation-duplicate-root");
-    expect(validatePresentationConfiguration("presentation:\\n  music: {}\\n  music: {}\\n")[0]?.code).toBe("presentation-duplicate-nested");
+    expect(validatePresentationConfiguration("presentation: {}\npresentation: {}\n")[0]?.code).toBe("presentation-duplicate-root");
+    expect(validatePresentationConfiguration("presentation:\n  music: {}\n  music: {}\n")[0]?.code).toBe("presentation-duplicate-nested");
   });
   it("allows an omitted presentation section", () => {
-    expect(validatePresentationConfiguration("party: {}\\n")).toEqual([]);
+    expect(validatePresentationConfiguration("party: {}\n")).toEqual([]);
   });
 });
