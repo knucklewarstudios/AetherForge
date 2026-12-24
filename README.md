@@ -95,3 +95,12 @@ The Economy Studio edits Aetheriam's `economy.currencies`, `economy.combat-kill-
 The editor follows the maintained Aetheriam implementation in `overlay/src/main/java/studios/knucklewar/aetheriam/economy`, including `EconomyConfiguration`, `CurrencyDefinition`, `VendorConfiguration`, `VendorDefinition`, and `VendorRules`. It preserves the built-in gold currency option. Bukkit entity and material identifiers are retained as text and validated by Aetheriam's runtime rather than by an invented browser-side enum list.
 
 Vendor IDs, NPC IDs, and region IDs must use the runtime's lowercase identifier format. Vendor stock must be non-empty, contain no more than 54 entries, use non-air item materials, and satisfy the runtime's price and stock constraints. Restock intervals are 60–604800 seconds. Duplicate economy roots lock the editor rather than selecting a mapping silently. AetherForge generates configuration files only and does not change balances, vendor stock, auction listings, or a running server.
+
+
+## Achievement Studio
+
+The Achievement Studio edits `achievements.definitions`, `achievements.repeatable`, `achievements.daily`, and `achievements.weekly`. It supports permanent milestones, repeatable achievements, and UTC calendar-based daily and weekly challenges. Definitions include display text, category, category-compatible objective, target, required progress, currency reward, currency ID, and optional title/cosmetic reward IDs.
+
+The editor follows Aetheriam's `achievement.AchievementModule` implementation. Supported categories are COMBAT, EXPLORATION, CRAFTING, QUESTS, SOCIAL, and PROGRESSION. Objectives are KILL, DISCOVER_REGION, CRAFT, COMPLETE_QUEST, COMPLETE_TRADE, JOIN_PARTY, LEVEL_UP, and ABILITY_UNLOCK; each objective belongs to a specific category. IDs are unique across all four periods. Required progress is 1–1,000,000,000, and reward amounts are non-negative whole numbers. Every definition must provide at least one reward. Currency IDs must exist in the Economy configuration when a positive currency reward is configured; title and cosmetic reward IDs must exist in the Identity catalog.
+
+Daily and weekly reset boundaries use UTC, not the server's local timezone. AetherForge edits definitions only; player progress, completion history, reward delivery, and persisted challenge periods remain managed by Aetheriam. Duplicate achievement roots lock the editor rather than selecting one mapping silently. Unknown YAML fields remain preserved.
