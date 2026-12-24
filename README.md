@@ -39,3 +39,10 @@ The editor and its validation rules are based on the maintained Aetheriam implem
 Changes are applied to the YAML document model, not to a running server. Existing comments and unrelated YAML mappings are retained. A duplicated mapping on the edited path blocks that edit instead of silently selecting one copy. The validation report checks the currently modeled combat and ability rules; complex profiles and other unmodeled sections are preserved and remain subject to Aetheriam's own startup validation.
 
 New ability entries begin with clearly identified starter values that can be adjusted in the editor. They are not server defaults. Ability IDs, required fields, resource types, targeting modes, and AREA radius requirements are checked before export.
+
+
+## Equipment Studio
+
+The Equipment Studio edits source-backed `equipment.items` requirements and `equipment.progression` settings: supported slots and rarity metadata, character level and attribute requirements, minimum remaining durability, upgrade and socket limits, per-level modifiers, weighted prefixes/suffixes/gems, custom enchantments, and per-target-level currency/material costs. Validation follows the maintained Aetheriam implementation in `overlay/src/main/java/studios/knucklewar/aetheriam/equipment` (including `EquipmentRequirementRegistry` and `EquipmentProgressionRegistry`).
+
+AetherForge deliberately locks the Equipment Studio when an imported YAML document contains duplicate top-level `equipment:` mappings. Both mappings are retained and exported; the editor will not guess which duplicate should receive edits. Unknown fields remain in the YAML document. This editor generates configuration files only and does not modify live server state.
