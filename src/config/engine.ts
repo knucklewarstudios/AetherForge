@@ -18,6 +18,7 @@ import { validateMountConfiguration } from "./mount-validation";
 import { validateNpcConfiguration } from "./npc-validation";
 import { validateDungeonConfiguration } from "./dungeon-validation";
 import { validatePlayerExperienceConfiguration } from "./player-experience-validation";
+import { validateCharacterDevelopmentConfiguration } from "./character-development-validation";
 
 export type IssueSeverity = "error" | "warning" | "info";
 export type ValidationIssue = {
@@ -142,6 +143,7 @@ export function validateImportedFiles(files: ImportedConfigFile[]): ValidationIs
         ...validateNpcConfiguration(file.content),
         ...validateDungeonConfiguration(file.content),
         ...validatePlayerExperienceConfiguration(file.content),
+        ...validateCharacterDevelopmentConfiguration(file.content),
       ] : []),
     ];
     return findings.map((issue) => ({
