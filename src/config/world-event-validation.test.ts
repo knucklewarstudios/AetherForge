@@ -65,4 +65,16 @@ world-events: { definitions: {} }
       title: Second
 `)[0]?.code).toBe("world-events-duplicate-nested");
   });
+  it("accepts runtime-normalized dynamic definitions without a schedule interval", () => {
+    const dynamic = valid.replace("north-woods-wolf-hunt:", "NORTH-WOODS-WOLF-HUNT:")
+      .replace("trigger: BOTH", "trigger: dynamic")
+      .replace("target-entity: WOLF", "target-entity: wolf")
+      .replace("schedule-interval-seconds: 21600", "schedule-interval-seconds: 0")
+      .replace("currency-id: gold", "currency-id: GOLD");
+    expect(validateWorldEventConfiguration(dynamic)).toEqual([]);
+  });
+  it("flags unknown event fields because the runtime loader rejects them", () => {
+    const invalid = valid.replace("      title: Wolf Hunt", "      title: Wolf Hunt\\n      broadcast-radius: 100");
+    expect(validateWorldEventConfiguration(invalid).some((issue) => issue.code === "world-event-unknown-setting")).toBe(true);
+  });
 });
