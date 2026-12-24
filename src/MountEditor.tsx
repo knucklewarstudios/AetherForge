@@ -21,7 +21,6 @@ export default function MountEditor({ file, onContentChange }: Props) {
   const content = file.content;
   const mounts = useMemo(() => entries(content, ["mounts", "definitions"]), [content]);
   const cosmetics = useMemo(() => entries(content, ["mounts", "cosmetics"]), [content]);
-  const acquisition = useMemo(() => entries(content, ["mounts", "acquisition"]), [content]);
   const rootCount = entries(content, []).filter(([key]) => key === "mounts").length;
   const duplicate = validateMountConfiguration(content).some(item => item.code === "mounts-duplicate-root" || item.code === "mounts-duplicate-nested");
   const blocked = !file.parseable || rootCount > 1 || duplicate;
