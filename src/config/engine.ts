@@ -6,6 +6,7 @@ import { validateEquipmentConfiguration } from "./equipment-validation";
 import { validateQuestStoryConfiguration } from "./quest-story-validation";
 import { validateWorldExplorationConfiguration } from "./world-exploration-validation";
 import { validateWorldEventConfiguration } from "./world-event-validation";
+import { validateEnvironmentalEcologyConfiguration } from "./environmental-ecology-validation";
 
 export type IssueSeverity = "error" | "warning" | "info";
 export type ValidationIssue = {
@@ -118,6 +119,7 @@ export function validateImportedFiles(files: ImportedConfigFile[]): ValidationIs
         ...validateQuestStoryConfiguration(file.content),
         ...validateWorldExplorationConfiguration(file.content),
         ...validateWorldEventConfiguration(file.content),
+        ...validateEnvironmentalEcologyConfiguration(file.content),
       ] : []),
     ];
     return findings.map((issue) => ({
