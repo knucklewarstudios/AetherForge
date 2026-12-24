@@ -73,10 +73,10 @@ export default function DeathRecoveryEditor({ file, onContentChange }: Props) {
         <div className="ecology-panel-heading"><div><h3>Default respawn location</h3><p>Optional fallback used when the player has no valid saved checkpoint.</p></div>{hasFallback ? <button className="ecology-remove" onClick={() => remove(["death-recovery", "default-respawn"])}><Trash2 size={14}/> Remove fallback</button> : <button className="primary-button" onClick={addFallback}><Plus size={15}/> Add fallback</button>}</div>
         {hasFallback && <article className="ecology-card"><div className="ecology-grid">
           <TextField label="World name" value={fallback.world} onCommit={(v) => update(["death-recovery", "default-respawn", "world"], v)}/>
-          <NumberField label="X" value={fallback.x} min={-30000000} max={30000000} onCommit={(v) => update(["death-recovery", "default-respawn", "x"], v)}/>
-          <NumberField label="Y" value={fallback.y} min={-2048} max={2048} onCommit={(v) => update(["death-recovery", "default-respawn", "y"], v)}/>
+          <NumberField label="X" value={fallback.x} min={-1e308} max={1e308} onCommit={(v) => update(["death-recovery", "default-respawn", "x"], v)}/>
+          <NumberField label="Y" value={fallback.y} min={-1e308} max={1e308} onCommit={(v) => update(["death-recovery", "default-respawn", "y"], v)}/>
           <NumberField label="Z" value={fallback.z} min={-30000000} max={30000000} onCommit={(v) => update(["death-recovery", "default-respawn", "z"], v)}/>
-          <NumberField label="Yaw" value={fallback.yaw ?? 0} min={-360000} max={360000} onCommit={(v) => update(["death-recovery", "default-respawn", "yaw"], v)}/>
+          <NumberField label="Yaw" value={fallback.yaw ?? 0} min={-3.4e38} max={3.4e38} onCommit={(v) => update(["death-recovery", "default-respawn", "yaw"], v)}/>
           <NumberField label="Pitch" value={fallback.pitch ?? 0} min={-360000} max={360000} onCommit={(v) => update(["death-recovery", "default-respawn", "pitch"], v)}/>
         </div></article>}
       </section>
