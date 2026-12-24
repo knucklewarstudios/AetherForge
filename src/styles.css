@@ -179,3 +179,12 @@
 .ecology-error{padding:11px 13px;border:1px solid #75433e;background:#4a272440;border-radius:9px;color:#e7a397;font-size:11px}
 .ecology-footer{display:flex;align-items:flex-start;gap:8px;color:var(--muted);font-size:11px;line-height:1.5;padding:4px 2px}.ecology-footer svg{color:#9bd2a0;flex:none}
 @media(max-width:760px){.ecology-grid,.ecology-coordinates{grid-template-columns:1fr}.ecology-create-row .primary-button{flex:1}}
+
+
+/* Economy Studio — consolidated currency and commerce configuration */
+.economy-studio{display:flex;flex-direction:column;gap:8px;margin-top:24px}
+.economy-studio-heading{display:flex;align-items:flex-start;gap:12px;padding:17px 20px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(135deg,rgba(105,164,111,.12),rgba(255,255,255,.012))}
+.economy-studio-icon{width:40px;height:40px;display:grid;place-items:center;flex:none;border-radius:11px;background:#6aa56f20;color:#9bd2a0}
+.economy-studio-heading h2{font:600 19px 'Space Grotesk',sans-serif;margin:3px 0 5px;color:#f0edf8}
+.economy-studio-heading p{margin:0;color:var(--muted);font-size:11px;line-height:1.55}
+.economy-studio .ecology-editor{margin-top:8px}
