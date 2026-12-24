@@ -41,7 +41,6 @@ export default function EquipmentEditor({ file, onContentChange }: Props) {
   const [error, setError] = useState("");
   const content = file.content;
   const duplicate = countRoot(content, "equipment") > 1;
-  const root = readMap(content, ["equipment"]);
   const items = useMemo(() => readSafeEntries(content, ["equipment", "items"]), [content]);
   const progression = readMap(content, ["equipment", "progression"]);
   const enchantments = readSafeEntries(content, ["equipment", "progression", "enchantments"]);
