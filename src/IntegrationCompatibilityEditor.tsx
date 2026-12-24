@@ -30,7 +30,7 @@ export default function IntegrationCompatibilityEditor({ file }: Props) {
   const validation = useMemo(() => validatePluginDescriptor(file), [file]);
   const descriptor = useMemo(() => {
     if (!isDescriptor || !file.parseable) return {};
-    try { return object(parseDocument(file.content).toJSON()); } catch { return {}; }
+    try { return object(parseDocument(file.content, { uniqueKeys: false, prettyErrors: true, strict: false }).toJSON()); } catch { return {}; }
   }, [file.content, file.parseable, isDescriptor]);
 
   if (!isDescriptor) return null;
