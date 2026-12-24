@@ -204,3 +204,31 @@
 .quest-story-studio-heading h2{font:600 19px 'Space Grotesk',sans-serif;margin:3px 0 5px;color:#f0edf8}
 .quest-story-studio-heading p{margin:0;color:var(--muted);font-size:11px;line-height:1.55}
 .quest-story-studio>.quest-story-editor,.quest-story-studio>.ecology-editor{margin-top:8px}
+
+.combat-abilities-studio{display:flex;flex-direction:column;gap:8px;margin-top:24px}
+.combat-abilities-studio-heading{display:flex;align-items:flex-start;gap:12px;padding:17px 20px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(135deg,rgba(151,105,205,.15),rgba(255,255,255,.012))}
+.combat-abilities-studio-icon{width:40px;height:40px;display:grid;place-items:center;flex:none;border-radius:11px;background:#9669cd24;color:#c5a4f2}
+.combat-abilities-studio-heading h2{font:600 19px 'Space Grotesk',sans-serif;margin:3px 0 5px;color:#f0edf8}
+.combat-abilities-studio-heading p{margin:0;color:var(--muted);font-size:11px;line-height:1.55}
+.combat-abilities-studio>.combat-editor{margin-top:8px}
+.combat-configuration-substudio{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.combat-substudio-heading{display:flex;align-items:flex-start;gap:12px;padding:16px 19px;border:1px solid var(--line);border-radius:12px;background:#ffffff05}
+.combat-substudio-heading h2{font:600 15px 'Space Grotesk',sans-serif;margin:0;color:#eeebf7}
+.combat-substudio-heading p{font-size:10px;color:var(--muted);margin:4px 0 0;line-height:1.5}
+.combat-substudio-note{display:flex;gap:8px;align-items:flex-start;padding:10px 12px;border:1px solid #39334e;border-radius:8px;background:#222034;color:#bdb3d7;font-size:9px;line-height:1.55}
+.combat-substudio-note svg{flex:none;color:#b69ae9;margin-top:1px}
+.combat-config-create{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.combat-config-create input,.combat-config-field input,.combat-config-field select{width:100%;min-width:0;background:#11111a;border:1px solid #39364a;border-radius:6px;padding:8px 9px;color:#e6e0f1;font-size:10px}
+.combat-config-create input{max-width:300px;flex:1}
+.combat-config-create .primary-button{display:flex;align-items:center;gap:6px}
+.combat-config-card{border:1px solid #343145;background:#191824;border-radius:9px;padding:13px;margin-top:10px}
+.combat-config-card-title{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.combat-config-card-title strong{font-size:11px;color:#e4dced;overflow-wrap:anywhere}
+.combat-config-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.combat-config-field{display:grid;gap:5px;min-width:0}
+.combat-config-field>span{font-size:9px;color:#d1cadd}
+.combat-config-field small{display:block;font-size:8px;color:#89869b;line-height:1.4;margin-top:2px}
+.combat-config-node{padding:11px;margin:10px 0;border:1px solid #302e40;border-radius:7px;background:#ffffff04}
+.combat-config-add-node{display:inline-flex;align-items:center;gap:6px;margin-top:10px}
+.combat-periodic-heading{margin-top:20px}
+@media(max-width:760px){.combat-config-grid{grid-template-columns:1fr}.combat-config-create input{max-width:none}}
