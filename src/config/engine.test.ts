@@ -59,4 +59,11 @@ describe("configuration import engine", () => {
     const issues = validateImportedFiles([file]);
     expect(issues[0]?.message).toContain("config.yml:");
   });
+
+  it("includes source-backed quest and story findings in import validation", async () => {
+    const source = "quests:\\n  definitions:\\n    gather:\\n      title: Gather\\n      description: Gather logs\\n      category: SIDE\\n      objective: COLLECT\\n      target: OAK_LOG\\n      required-progress: 2\\n";
+    const [file] = await importConfigurationFiles([yamlFile(source)]);
+    const issues = validateImportedFiles([file]);
+    expect(issues.some((issue) => issue.code === "quest-collect-runtime" && issue.severity === "warning")).toBe(true);
+  });
 });
