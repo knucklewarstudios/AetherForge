@@ -56,3 +56,28 @@
 .equipment-empty{color:var(--muted);font-size:13px;margin:0}.equipment-blocked,.equipment-error{display:flex;gap:11px;align-items:flex-start;padding:14px 16px;border-radius:11px;border:1px solid rgba(222,164,80,.35);background:rgba(222,164,80,.08);color:#e7b85e}.equipment-blocked strong{font-size:13px}.equipment-blocked p{font-size:12px;line-height:1.55;color:var(--muted);margin:5px 0 0}.equipment-error{align-items:center;color:#e5a18e;font-size:12px}
 .equipment-editor-footer{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px;padding:4px 2px}.equipment-editor-footer svg{color:#73c49b;flex:none}
 @media(max-width:760px){.equipment-field-grid{grid-template-columns:1fr}.equipment-definition-row,.equipment-enchantment-row,.equipment-cost-row{grid-template-columns:1fr 1fr}.equipment-definition-row>strong,.equipment-enchantment-row>strong,.equipment-cost-row>strong{grid-column:1/-1}.equipment-attributes{grid-template-columns:repeat(2,minmax(0,1fr))}.equipment-create-row .primary-button,.equipment-create-row .secondary-button{flex:1}}
+
+
+/* Quests & Story Studio */
+.quest-story-editor{display:flex;flex-direction:column;gap:15px;margin-top:24px}
+.quest-story-heading{display:flex;gap:13px;align-items:flex-start;padding:20px 22px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(135deg,rgba(167,139,250,.11),rgba(255,255,255,.012))}
+.quest-story-heading-icon{width:43px;height:43px;display:grid;place-items:center;border-radius:12px;background:#a78bfa20;color:#c3adff;flex:none}
+.quest-story-heading h2{font:600 20px 'Space Grotesk',sans-serif;margin:3px 0 5px}.quest-story-heading p,.quest-panel-heading p{margin:0;color:var(--muted);font-size:12px;line-height:1.55}
+.quest-source-note{display:flex;align-items:flex-start;gap:9px;color:#aaa6bf;font-size:11px;line-height:1.55;padding:11px 14px;border:1px solid #39334c;border-radius:10px;background:#211d2d}.quest-source-note svg{color:#b7a0fa;flex:none;margin-top:1px}
+.quest-panel{padding:19px;border:1px solid var(--line);border-radius:15px;background:var(--panel);display:flex;flex-direction:column;gap:14px}
+.quest-panel-heading{display:flex;align-items:flex-start;gap:11px;color:#b8a2fa}.quest-panel-heading h3{font-size:15px;color:var(--text);margin:0 0 4px}
+.quest-create-row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.quest-create-row input{flex:1;min-width:180px}
+.quest-create-row input,.quest-field input,.quest-field select,.quest-field textarea{width:100%;min-width:0;min-height:37px;border:1px solid var(--line);border-radius:8px;background:#11111b;color:var(--text);padding:8px 10px;font:inherit;font-size:12px}
+.quest-field textarea{resize:vertical;min-height:75px;line-height:1.5}
+.quest-field{display:flex;flex-direction:column;gap:7px;min-width:0}.quest-field>span{font-size:11px;font-weight:650;color:#d9d6e6}.quest-field small{display:block;font-weight:400;color:var(--muted);font-size:10px;line-height:1.4;margin-top:3px}
+.quest-field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.quest-card,.story-entry-card{border:1px solid #302e40;border-radius:11px;padding:14px;background:#ffffff05;display:flex;flex-direction:column;gap:13px}
+.quest-card-title{display:flex;align-items:center;justify-content:space-between;gap:10px}.quest-card-title strong{font-size:12px;overflow-wrap:anywhere}
+.quest-remove{display:inline-flex;align-items:center;gap:5px;border:0;background:transparent;color:#d88b82;padding:6px;cursor:pointer;font-size:11px;white-space:nowrap}
+.quest-toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;border-top:1px solid var(--line)}.quest-toggle span{display:flex;flex-direction:column;gap:3px}.quest-toggle strong{font-size:12px}.quest-toggle small{font-size:10px;color:var(--muted)}.quest-toggle input{accent-color:#a78bfa}
+.quest-inline-warning{font-size:11px;line-height:1.5;color:#e6bd77;background:#4a371c40;border:1px solid #755b2c;border-radius:8px;padding:9px 11px}
+.quest-empty{font-size:12px;color:var(--muted);margin:0}
+.quest-blocked{display:flex;align-items:flex-start;gap:11px;padding:14px 16px;border-radius:11px;border:1px solid #755b2c;background:#4a371c40;color:#e7bd76}.quest-blocked p{font-size:11px;line-height:1.55;color:#c5bda9;margin:5px 0 0}.quest-blocked strong{font-size:12px}
+.quest-error{padding:11px 13px;border:1px solid #75433e;background:#4a272440;border-radius:9px;color:#e7a397;font-size:11px}
+.quest-editor-footer{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:11px;padding:4px 2px}.quest-editor-footer svg{color:#73c49b;flex:none}
+@media(max-width:760px){.quest-field-grid{grid-template-columns:1fr}.quest-create-row .primary-button,.quest-create-row .secondary-button{flex:1}}

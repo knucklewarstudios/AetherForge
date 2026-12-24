@@ -2,7 +2,7 @@
  * Top-level configuration sections verified against:
  * KnuckleWarStudios/Aetheriam
  * overlay/src/main/resources/config.yml
- * Source revision: 2f1905a6011526209d40b4c2d7cd81c0654094ea
+ * Source revision: 9d2a410f0a20d3fab5d9c94197df4602b9d59537
  *
  * This is intentionally a section registry, not a claim that every nested
  * setting has been modeled. Nested controls will be added only from verified

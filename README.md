@@ -46,3 +46,14 @@ New ability entries begin with clearly identified starter values that can be adj
 The Equipment Studio edits source-backed `equipment.items` requirements and `equipment.progression` settings: supported slots and rarity metadata, character level and attribute requirements, minimum remaining durability, upgrade and socket limits, per-level modifiers, weighted prefixes/suffixes/gems, custom enchantments, and per-target-level currency/material costs. Validation follows the maintained Aetheriam implementation in `overlay/src/main/java/studios/knucklewar/aetheriam/equipment` (including `EquipmentRequirementRegistry` and `EquipmentProgressionRegistry`).
 
 AetherForge deliberately locks the Equipment Studio when an imported YAML document contains duplicate top-level `equipment:` mappings. Both mappings are retained and exported; the editor will not guess which duplicate should receive edits. Unknown fields remain in the YAML document. This editor generates configuration files only and does not modify live server state.
+
+
+## Quests & Story Studio
+
+The Quests & Story Studio edits Aetheriam's `quests.definitions` and `story` configuration. Quest definitions include title, description, category (MAIN, SIDE, DAILY, WORLD), objective (KILL, BREAK, COLLECT), target, required progress, experience and currency rewards, currency ID, and repeatability. Story tools organize MAIN quests into ordered chapters, SIDE quests into prerequisite-gated side stories, and discoverable lore entries at world block coordinates.
+
+Validation follows the maintained Aetheriam source at revision `9d2a410f0a20d3fab5d9c94197df4602b9d59537`, including `QuestDefinition`, `QuestService`, `QuestListener`, `StoryConfiguration`, `StoryRules`, and `StoryService`. It checks quest enums and bounds, required chapter coverage, quest category references, unique chronology order, side-story prerequisite references and cycles, and unique lore coordinates.
+
+**Runtime limitation:** `COLLECT` exists in Aetheriam's quest objective enum, but the current `QuestListener` dispatches kill and block-break progress only. AetherForge reports COLLECT as a warning rather than implying that it will progress. Quest/story settings are configuration-only; player quest and lore progress remains stored by Aetheriam and is not changed by AetherForge.
+
+Duplicate `quests:` / `story:` roots or duplicate nested mappings lock the relevant editor/validator rather than silently selecting one value. Unknown and unmodeled YAML settings remain in the document. AetherForge generates files only and does not apply them to a live server.
