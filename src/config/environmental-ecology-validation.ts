@@ -80,6 +80,7 @@ export function validateEnvironmentalEcologyConfiguration(content: string): Vali
     for (const key of ["x","y","z"]) if (!integer(value[key], -30_000_000, 30_000_000)) issues.push({ severity: "error", code: "ecology-resource-coordinate", section: "environmental-ecology", message: path + "." + key + " must be a whole block coordinate." });
     checkMaterial(value.material, path + ".material", issues);
     checkMaterial(value["depleted-material"] ?? "AIR", path + ".depleted-material", issues);
+    if (text(value.material) && text(value["depleted-material"] ?? "AIR") && value.material.toUpperCase() === String(value["depleted-material"] ?? "AIR").toUpperCase()) issues.push({ severity: "error", code: "ecology-resource-depleted-same", section: "environmental-ecology", message: path + ".depleted-material must differ from the source material." });
     checkMaterial(value["drop-material"], path + ".drop-material", issues);
     const amount = numberField(value, "drop-amount", 1), recovery = numberField(value, "recovery-seconds", 3600);
     if (!integer(amount, 1, 64)) issues.push({ severity: "error", code: "ecology-resource-drop-amount", section: "environmental-ecology", message: path + ".drop-amount must be an integer from 1 to 64." });
@@ -137,7 +138,7 @@ export function validateEnvironmentalEcologyConfiguration(content: string): Vali
     const regionId = typeof value.region === "string" ? value.region.toLowerCase() : "";
     const region = recordEntries(regions).find(([key]) => key.toLowerCase() === regionId)?.[1];
     if (!regionId || !mapping(region) || !mapping(region.bounds)) issues.push({ severity: "error", code: "ecology-population-region", section: "environmental-ecology", message: path + ".region must reference an exploration region with configured bounds." });
-    if (!text(value["entity-type"])) issues.push({ severity: "error", code: "ecology-population-entity", section: "environmental-ecology", message: path + ".entity-type must be a Bukkit spawnable mob type. The server validates the entity enum and mob capability." });
+    if (!text(value["entity-type"]) || String(value["entity-type"]).toUpperCase() === "PLAYER") issues.push({ severity: "error", code: "ecology-population-entity", section: "environmental-ecology", message: path + ".entity-type must be a Bukkit spawnable mob type and cannot be PLAYER. The server validates the entity enum and mob capability." });
     const medium = String(value["spawn-medium"] ?? "LAND").toUpperCase();
     if (!["LAND","WATER"].includes(medium)) issues.push({ severity: "error", code: "ecology-population-medium", section: "environmental-ecology", message: path + ".spawn-medium must be LAND or WATER." });
     const ranged: Array<[string, number, number, number]> = [
@@ -158,6 +159,8 @@ export function validateEnvironmentalEcologyConfiguration(content: string): Vali
     if (!["ANY","CLEAR","RAIN","THUNDER"].includes(String(value["rare-weather"] ?? "ANY").toUpperCase())) issues.push({ severity: "error", code: "ecology-population-weather", section: "environmental-ecology", message: path + ".rare-weather must be ANY, CLEAR, RAIN, or THUNDER." });
     checkMaterial(value["harvest-drop"], path + ".harvest-drop", issues, false);
     checkMaterial(value["rare-harvest-drop"], path + ".rare-harvest-drop", issues, false);
+    if (value["harvest-drop"] === undefined && numberField(value,"harvest-drop-amount",1) !== 1) issues.push({ severity: "error", code: "ecology-population-drop-amount", section: "environmental-ecology", message: path + ".harvest-drop-amount must remain 1 when harvest-drop is not configured." });
+    if (value["rare-harvest-drop"] === undefined && numberField(value,"rare-harvest-drop-amount",1) !== 1) issues.push({ severity: "error", code: "ecology-population-rare-drop-amount", section: "environmental-ecology", message: path + ".rare-harvest-drop-amount must remain 1 when rare-harvest-drop is not configured." });
   }
   return issues;
 }
