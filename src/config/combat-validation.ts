@@ -1,4 +1,4 @@
-import { isMap, isScalar, parseDocument } from "yaml";
+import { isMap, isScalar, isSeq, parseDocument } from "yaml";
 import type { ValidationIssue } from "./engine";
 
 const COMBAT_KEYS = new Set([
@@ -185,10 +185,11 @@ function validateSkillTrees(issues: ValidationIssue[], roots: Array<[string, unk
         abilityOwners.add(ability);
       }
       checkNumber(issues, `${nodePath}.required-level`, values.get("required-level"), n => Number.isInteger(n) && n >= 1 && n <= 100, "must be a whole number from 1 to 100");
-      const rawPrerequisites = unwrap(values.get("prerequisites"));
+      const rawPrerequisites = values.get("prerequisites");
       const prerequisites = new Set<string>();
-      if (!Array.isArray(rawPrerequisites)) add(issues, `${nodePath}.prerequisites`, "must be a YAML list (use [] when there are none)");
-      else for (const prerequisite of rawPrerequisites) {
+      if (!isSeq(rawPrerequisites)) add(issues, `${nodePath}.prerequisites`, "must be a YAML list (use [] when there are none)");
+      else for (const rawPrerequisite of rawPrerequisites.items) {
+        const prerequisite = unwrap(rawPrerequisite);
         if (typeof prerequisite !== "string" || !prerequisite.trim()) add(issues, `${nodePath}.prerequisites`, "must contain only non-empty node IDs");
         else if (prerequisites.has(prerequisite)) add(issues, `${nodePath}.prerequisites`, `contains duplicate prerequisite '${prerequisite}'`);
         else prerequisites.add(prerequisite);
