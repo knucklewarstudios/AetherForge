@@ -65,7 +65,7 @@ describe("validatePluginDescriptor", () => {
     expect(issues[0].code).toBe("plugin-yml-duplicate-keys");
   });
 
-  it("does not attempt descriptor validation after YAML parsing fails", () => {
+  it("rejects an empty plugin descriptor", () => {\n    const issues = validatePluginDescriptor(file("plugin.yml", ""));\n    expect(issues.map(issue => issue.code)).toEqual(["plugin-yml-root"]);\n  });\n\n  it("does not attempt descriptor validation after YAML parsing fails", () => {
     expect(validatePluginDescriptor(file("plugin.yml", "name: [", false))).toEqual([]);
   });
 
