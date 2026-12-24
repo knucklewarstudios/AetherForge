@@ -208,3 +208,11 @@ The Presentation Studio edits Aetheriam's `presentation` configuration: global e
 Validation follows Aetheriam's `PresentationService`. Combat music duration is 1–3,600 seconds. Effect particle counts are 0–10,000, animation duration is 0–1,200 ticks, and interval is 1–100 ticks. Effect offsets must be finite Java-float values. Bukkit remains authoritative for particle identifiers on the target server version. Reduced-motion player preferences suppress particle effects. Music priority is ambient, location, combat, then event; clearing a higher-priority track resumes the next active track.
 
 Duplicate presentation roots or nested mappings lock the editor rather than choosing a value. Unknown fields remain preserved because the current presentation runtime reads its supported values without rejecting additional keys. AetherForge generates configuration files only; it does not play sounds, spawn particles, or apply settings to a running server.
+
+## Engine & Administration Studio
+
+The Engine & Administration Studio edits Aetheriam's `engine` settings: runtime debug logging, in-game administrator alerts, and debug category filters. Debug categories are matched case-insensitively by `ConsoleDiagnostics`; an empty list enables every category, and the runtime does not enforce a fixed category allowlist. Administrator alerts forward plugin WARNING and SEVERE log records to eligible online administrators with a 30-second cooldown per severity/component.
+
+The Studio also documents the existing `/aadmin` workflow without inventing configuration switches for it. The command supports domain inspection, staged get/set/delete operations, preview validation, discard, publish, rollback, and audit review. Publishing creates a backup, validates the candidate, atomically replaces the configuration when supported, and restores the prior file if post-publication validation fails. Runtime content changes require a server restart. Administrative permissions are separately declared and default to operators.
+
+The shipped `engine.strict-module-dependencies` key is retained but is not exposed as a working setting: the current `ModuleManager` always resolves dependency order and rejects missing dependencies or cycles. AetherForge does not connect to a running server, execute administration commands, grant permissions, or apply configuration changes.

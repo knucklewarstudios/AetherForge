@@ -30,7 +30,7 @@ export const CONFIG_SECTIONS: ConfigSection[] = [
   { key: "specializations", label: "Specializations", description: "Additive character specialization definitions", category: "Character Development" },
   { key: "character-progression", label: "Character Progression", description: "Character levels, XP, and skill redistribution", category: "Character Development" },
   { key: "death-recovery", label: "Death & Recovery", description: "Death and recovery behavior", category: "Player Systems" },
-  { key: "engine", label: "Engine", description: "Core engine settings", category: "Engine Settings" },
+  { key: "engine", label: "Engine & Administration", description: "Operational diagnostics and administration safeguards", category: "Engine & Administration" },
   { key: "database", label: "Database", description: "Persistence configuration", category: "Engine Settings" },
   { key: "combat", label: "Combat", description: "Combat rules and behavior", category: "Combat & Abilities" },
   { key: "equipment", label: "Equipment", description: "Equipment and item systems", category: "Equipment" },
