@@ -13,7 +13,10 @@ describe("death recovery configuration validation", () => {
     const issues = validateDeathRecoveryConfiguration("death-recovery:\n  default-respawn: { world: '', x: NaN, y: 1, z: 2, unknown: true }\n  checkpoints:\n    BAD: { world: world, x: 1, y: 2, z: 3, radius: 129 }\n");
     expect(issues.map((entry) => entry.code)).toEqual(expect.arrayContaining(["death-recovery-unknown-key", "death-recovery-world", "death-recovery-checkpoint-id", "death-recovery-radius"]));
   });
-  it("rejects orientation values that overflow the runtime float representation", () => {\n    expect(validateDeathRecoveryConfiguration("death-recovery:\\n  default-respawn: { world: world, x: 0, y: 64, z: 0, yaw: 1e40 }\\n").some((entry) => entry.code === "death-recovery-orientation")).toBe(true);\n  });\n  it("locks duplicate roots and nested mapping keys", () => {
+  it("rejects orientation values that overflow the runtime float representation", () => {
+    expect(validateDeathRecoveryConfiguration("death-recovery:\n  default-respawn: { world: world, x: 0, y: 64, z: 0, yaw: 1e40 }\n").some((entry) => entry.code === "death-recovery-orientation")).toBe(true);
+  });
+  it("locks duplicate roots and nested mapping keys", () => {
     expect(validateDeathRecoveryConfiguration("death-recovery: {}\ndeath-recovery: {}\n")[0]?.code).toBe("death-recovery-duplicate-root");
     expect(validateDeathRecoveryConfiguration("death-recovery: { revive-range: 4, revive-range: 5 }\n")[0]?.code).toBe("death-recovery-duplicate-nested");
   });
