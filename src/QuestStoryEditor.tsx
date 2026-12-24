@@ -134,7 +134,7 @@ export default function QuestStoryEditor({ file, onContentChange }: Props) {
         </article>;
       })}
     </section>}
-    {!blocked && hasStory && <section className="quest-panel">
+    {!blocked && (hasQuests || hasStory) && <section className="quest-panel">
       <div className="quest-panel-heading"><FileText size={18}/><div><h3>Side stories</h3><p>Side stories link to SIDE quests and can require completion of other quests. Circular prerequisites are rejected.</p></div></div>
       <div className="quest-create-row"><input value={sideStoryId} onChange={(event) => setSideStoryId(event.currentTarget.value)} placeholder="side-story-id" aria-label="New side story ID"/><button className="primary-button" onClick={() => addStoryEntry("side-stories", sideStoryId)}><Plus size={15}/> Add side story</button></div>
       {sides.map(([id, raw]) => {
@@ -150,7 +150,7 @@ export default function QuestStoryEditor({ file, onContentChange }: Props) {
         </article>;
       })}
     </section>}
-    {!blocked && hasStory && <section className="quest-panel">
+    {!blocked && (hasQuests || hasStory) && <section className="quest-panel">
       <div className="quest-panel-heading"><ScrollText size={18}/><div><h3>Discoverable lore</h3><p>Each entry is discovered at one unique world block coordinate. Lore is recorded per player.</p></div></div>
       <div className="quest-create-row"><input value={loreId} onChange={(event) => setLoreId(event.currentTarget.value)} placeholder="lore-entry-id" aria-label="New lore entry ID"/><button className="primary-button" onClick={() => addStoryEntry("lore", loreId)}><Plus size={15}/> Add lore entry</button></div>
       {lore.map(([id, raw]) => {
