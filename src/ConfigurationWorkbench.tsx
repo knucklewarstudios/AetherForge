@@ -133,6 +133,7 @@ export default function ConfigurationWorkbench({ mode }: { mode: "import" | "exp
           <input type="file" accept=".yml,.yaml,.zip" multiple disabled={busy} onChange={handleImport}/>
         </label>
         <span className="upload-hint">Supported formats: .yml, .yaml, .zip</span>
+        <div className="config-source-note"><ShieldCheck size={17}/><div><strong>Package integrity checks</strong><span>Imports and exports reject absolute paths, directory traversal, malformed relative paths, and case-insensitive filename collisions. Original YAML content is retained; duplicate YAML keys are reported separately and are never collapsed.</span></div></div>
       </section>}
 
       {failure && <div className="workbench-message error"><AlertCircle size={16}/>{failure}</div>}
