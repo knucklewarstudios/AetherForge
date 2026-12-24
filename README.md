@@ -86,3 +86,12 @@ Source references in Aetheriam:
 Scheduled and BOTH triggers require an interval of at least 60 seconds. Event duration is 1–604,800 seconds; aftermath and schedule intervals are bounded to 0–604,800 seconds (the scheduled minimum still applies). Trigger and objective counts are 1–10,000. Reward pools are 0–1,000,000,000. Currency IDs must exist in the imported economy configuration. Target entity strings are passed to Bukkit's `EntityType` parser by Aetheriam; player and unknown entity types are rejected by the engine.
 
 The editor detects duplicate YAML mappings and blocks editing rather than choosing a value. Unknown settings are preserved by AetherForge, while unsupported keys inside an event definition are flagged because the current Aetheriam loader rejects them. AetherForge generates configuration files only; it does not start events, modify participant records, or apply settings to a running server.
+
+
+## Economy Studio
+
+The Economy Studio edits Aetheriam's `economy.currencies`, `economy.combat-kill-rewards`, and `economy.vendors` configuration. Currency entries expose their display name, symbol, and purpose. Combat kill rewards map non-player entity identifiers to a configured currency and positive reward amount. Vendor definitions expose their NPC identity, exploration region, currency, restock interval, and stock-item price/quantity settings.
+
+The editor follows the maintained Aetheriam implementation in `overlay/src/main/java/studios/knucklewar/aetheriam/economy`, including `EconomyConfiguration`, `CurrencyDefinition`, `VendorConfiguration`, `VendorDefinition`, and `VendorRules`. It preserves the built-in gold currency option. Bukkit entity and material identifiers are retained as text and validated by Aetheriam's runtime rather than by an invented browser-side enum list.
+
+Vendor IDs, NPC IDs, and region IDs must use the runtime's lowercase identifier format. Vendor stock must be non-empty, contain no more than 54 entries, use non-air item materials, and satisfy the runtime's price and stock constraints. Restock intervals are 60–604800 seconds. Duplicate economy roots lock the editor rather than selecting a mapping silently. AetherForge generates configuration files only and does not change balances, vendor stock, auction listings, or a running server.
