@@ -105,7 +105,7 @@ export function validateWorldEventConfiguration(content: string): ValidationIssu
     }
     const interval = raw["schedule-interval-seconds"] ?? 0;
     if (!integer(interval, 0, 604800)) issues.push({ severity: "error", code: "world-event-interval", section: "world-events", message: path + ".schedule-interval-seconds must be an integer from 0 to 604,800." });
-    else if (validTrigger && (normalizedTrigger === "SCHEDULED" || normalizedTrigger === "BOTH") && interval < 60) issues.push({ severity: "error", code: "world-event-interval-minimum", section: "world-events", message: path + ".schedule-interval-seconds must be at least 60 for SCHEDULED or BOTH triggers." });
+    else if (typeof interval === "number" && validTrigger && (normalizedTrigger === "SCHEDULED" || normalizedTrigger === "BOTH") && interval < 60) issues.push({ severity: "error", code: "world-event-interval-minimum", section: "world-events", message: path + ".schedule-interval-seconds must be at least 60 for SCHEDULED or BOTH triggers." });
     const duration = raw["duration-seconds"] ?? 900;
     if (!integer(duration, 1, 604800)) issues.push({ severity: "error", code: "world-event-duration", section: "world-events", message: path + ".duration-seconds must be an integer from 1 to 604,800." });
     const aftermath = raw["aftermath-seconds"] ?? 300;
