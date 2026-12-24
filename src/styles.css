@@ -155,3 +155,27 @@
 .world-events-blocked strong{font-size:12px}
 .world-events-error{padding:11px 13px;border:1px solid #75433e;background:#4a272440;border-radius:9px;color:#e7a397;font-size:11px}
 @media(max-width:760px){.world-event-field-grid{grid-template-columns:1fr}.world-events-create-row .primary-button{flex:1}}
+
+
+/* World Systems — Environmental Ecology Studio */
+.ecology-editor{display:flex;flex-direction:column;gap:15px;margin-top:24px}
+.ecology-heading{display:flex;gap:13px;align-items:flex-start;padding:20px 22px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(135deg,rgba(105,164,111,.13),rgba(255,255,255,.012))}
+.ecology-heading-icon{width:43px;height:43px;display:grid;place-items:center;border-radius:12px;background:#6aa56f20;color:#9bd2a0;flex:none}
+.ecology-heading h2{font:600 20px 'Space Grotesk',sans-serif;margin:3px 0 5px}.ecology-heading p{margin:0;color:var(--muted);font-size:12px;line-height:1.55}
+.ecology-source-note{display:flex;align-items:flex-start;gap:9px;color:#b5c8b3;font-size:11px;line-height:1.55;padding:11px 14px;border:1px solid #344b36;border-radius:10px;background:#1c2a20}.ecology-source-note svg{color:#9bd2a0;flex:none;margin-top:1px}
+.ecology-panel{padding:19px;border:1px solid var(--line);border-radius:15px;background:var(--panel);display:flex;flex-direction:column;gap:14px}
+.ecology-panel-heading{display:flex;align-items:center;justify-content:space-between}.ecology-panel-heading h3{font-size:15px;color:var(--text);margin:0 0 4px}.ecology-panel-heading p{margin:0;color:var(--muted);font-size:11px}
+.ecology-create-row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.ecology-create-row input{flex:1;min-width:180px}
+.ecology-create-row input,.ecology-field input,.ecology-field select,.ecology-field textarea{width:100%;min-width:0;min-height:37px;border:1px solid var(--line);border-radius:8px;background:#11111b;color:var(--text);padding:8px 10px;font:inherit;font-size:12px}
+.ecology-field textarea{resize:vertical;min-height:80px;line-height:1.5}.ecology-field{display:flex;flex-direction:column;gap:7px;min-width:0}.ecology-field>span{font-size:11px;font-weight:650;color:#d9d6e6}.ecology-field small{display:block;font-weight:400;color:var(--muted);font-size:10px;line-height:1.4;margin-top:3px}
+.ecology-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.ecology-coordinates{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ecology-card{border:1px solid #344536;border-radius:11px;padding:14px;background:#ffffff05;display:flex;flex-direction:column;gap:13px}
+.ecology-card-title{display:flex;align-items:center;justify-content:space-between;gap:10px}.ecology-card-title strong{font-size:12px;overflow-wrap:anywhere}
+.ecology-remove{display:inline-flex;align-items:center;gap:5px;border:0;background:transparent;color:#d88b82;padding:6px;cursor:pointer;font-size:11px;white-space:nowrap}
+.ecology-subheading{font-size:11px;font-weight:700;color:#b7d5b7;padding-top:11px;border-top:1px solid var(--line)}
+.ecology-runtime-note{padding:11px 12px;border:1px solid #344b36;border-radius:9px;background:#1c2a20;color:#b5c8b3;font-size:10px;line-height:1.55}
+.ecology-empty{font-size:12px;color:var(--muted);margin:0}
+.ecology-blocked{display:flex;align-items:flex-start;gap:11px;padding:14px 16px;border-radius:11px;border:1px solid #755b2c;background:#4a371c40;color:#e7bd76}.ecology-blocked p{font-size:11px;line-height:1.55;color:#c5bda9;margin:5px 0 0}.ecology-blocked strong{font-size:12px}
+.ecology-error{padding:11px 13px;border:1px solid #75433e;background:#4a272440;border-radius:9px;color:#e7a397;font-size:11px}
+.ecology-footer{display:flex;align-items:flex-start;gap:8px;color:var(--muted);font-size:11px;line-height:1.5;padding:4px 2px}.ecology-footer svg{color:#9bd2a0;flex:none}
+@media(max-width:760px){.ecology-grid,.ecology-coordinates{grid-template-columns:1fr}.ecology-create-row .primary-button{flex:1}}
