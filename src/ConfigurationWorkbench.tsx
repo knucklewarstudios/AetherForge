@@ -114,7 +114,7 @@ export default function ConfigurationWorkbench({ mode }: { mode: "import" | "exp
 
       <div className="config-source-note">
         <ShieldCheck size={17} />
-        <div><strong>Source-backed registry</strong><span>Section names and the Combat, Equipment, Quests & Story, World Systems, and Studio controls for Combat, Equipment, Quests & Story, Exploration, World Events, Environmental Ecology, Economy, Achievements, Death & Recovery, Companions, Identity, Social & Community, Database & Persistence, Professions & Crafting, Mounts, NPCs & Dialogue, and Dungeons & Instances, and Player Experience (Accessibility, HUD, and Notifications) are checked against the maintained Aetheriam source at revision {AETHERIAM_CONFIG_SOURCE.revision.slice(0, 7)}.</span></div>
+        <div><strong>Source-backed registry</strong><span>Section inventory and all available Studios are checked against the maintained Aetheriam source at revision {AETHERIAM_CONFIG_SOURCE.revision.slice(0, 7)}. Current editors cover Combat & Abilities, Equipment, Quests & Story, World Systems, Economy, Achievements, Death & Recovery, Companions, Identity, Social & Community, Database & Persistence, Professions & Crafting, Mounts, NPCs & Dialogue, Dungeons & Instances, and Player Experience.</span>
       </div>
 
       {mode === "import" && <section className="config-upload-panel">
