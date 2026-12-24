@@ -121,3 +121,11 @@ The Companion Studio edits `companions.definitions`, `companions.cosmetics`, `co
 Validation follows Aetheriam's `CompanionConfiguration`, `CompanionDefinition`, `CompanionAbility`, `CompanionCosmeticDefinition`, and `CompanionType` implementations. It enforces strict accepted-key sets, the eight supported entity types, cosmetic/functional ability rules, numeric bounds, reserved standard cosmetic ID, and species references. Bukkit material, particle, and entity enum values are not guessed in the browser; Aetheriam validates those names at startup.
 
 Duplicate YAML mappings lock the editor rather than selecting an entry. Unknown fields remain preserved, but unsupported keys inside the modeled companion schema are reported because Aetheriam rejects them. AetherForge generates configuration files only and does not modify active companions or a running server.
+
+## Identity Studio
+
+The Identity Studio edits Aetheriam's `identity.titles` and `identity.cosmetics` configuration. Titles define a display name and minimum character level (1–100); the runtime automatically unlocks titles when a character reaches that level. Cosmetics define a display name, equipment slot, and Bukkit item material. Supported slots are HEAD, CHEST, LEGS, FEET, HAND, and OFF_HAND. Cosmetic appearances are visual-only and do not grant gameplay statistics.
+
+Validation follows `CharacterIdentityCatalog`, `CharacterIdentityService`, and `CharacterIdentityCommand`. It checks the exact supported mapping keys, ID format, display-name lengths, level range, equipment-slot allowlist, and material enum-name formatting. AetherForge does not guess Bukkit material availability: Aetheriam verifies that each material exists, is non-air, and is an item when it loads the catalog.
+
+Duplicate YAML mappings lock the editor rather than selecting an entry. The editor preserves unrelated sections and does not mutate player unlocks, selected titles, or equipped cosmetics; it generates configuration files only.
