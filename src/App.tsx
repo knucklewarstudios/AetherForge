@@ -24,8 +24,6 @@ const systems = [
   { name: "World Systems", detail: "Regions, events, dungeons and bosses", icon: Globe2, color: "teal", count: "World design" },
   { name: "Economy", detail: "Currencies, vendors, auctions and trading", icon: Gauge, color: "green", count: "Game economy" },
   { name: "Player Systems", detail: "Characters, progression and companions", icon: Users, color: "pink", count: "Player experience" },
-  { name: "Administration", detail: "Moderation, permissions and server rules", icon: ShieldCheck, color: "slate", count: "Operations" },
-  { name: "Engine Settings", detail: "Global behavior and system preferences", icon: Settings2, color: "orange", count: "Configuration" },
 ];
 
 function App() {
@@ -63,7 +61,7 @@ function App() {
         <nav className="main-nav" aria-label="Main navigation">
           {navigation.map(({ label, icon: Icon }) => (
             <button key={label} className={section === label ? "nav-item active" : "nav-item"} onClick={() => selectSection(label)}>
-              <Icon size={17} /><span>{label}</span>{label === "Design Hub" && <span className="nav-count">8</span>}
+              <Icon size={17} /><span>{label}</span>{label === "Design Hub" && <span className="nav-count">6</span>}
             </button>
           ))}
         </nav>
@@ -93,7 +91,7 @@ function App() {
             </div>
 
             <section className="stats-grid" aria-label="Workspace summary">
-              <div className="stat-card"><div className="stat-icon purple"><Boxes size={18}/></div><div className="stat-copy"><span>Design categories</span><strong>08</strong><small>Ready to explore</small></div></div>
+              <div className="stat-card"><div className="stat-icon purple"><Boxes size={18}/></div><div className="stat-copy"><span>Design Studios</span><strong>06</strong><small>Ready to explore</small></div></div>
               <div className="stat-card"><div className="stat-icon blue"><FileCog size={18}/></div><div className="stat-copy"><span>Configuration files</span><strong>—</strong><small>Not imported yet</small></div></div>
               <div className="stat-card"><div className="stat-icon green"><ShieldCheck size={18}/></div><div className="stat-copy"><span>Validation status</span><strong className="stat-word">Not checked</strong><small>Import a project to begin</small></div></div>
               <div className="stat-card"><div className="stat-icon orange"><Clock3 size={18}/></div><div className="stat-copy"><span>Last edited</span><strong className="stat-word">New workspace</strong><small>Ready when you are</small></div></div>
@@ -120,7 +118,7 @@ function App() {
             </section>
           </>}
 
-          {section === "Design Hub" && <><div className="page-heading"><div className="eyebrow">CONFIGURATION STUDIO</div><h1>Design <span>Hub.</span></h1><p className="page-subtitle">Explore the systems that make your Aetheriam world unique. Each category will have its own focused visual editor.</p></div><div className="search-row"><div className="search-box"><Search size={17}/><input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Find a system or setting..." aria-label="Search design systems"/></div><span className="result-count">{filteredSystems.length} categories</span></div><div className="system-grid all-systems">{filteredSystems.map(({name,detail,icon:Icon,color,count})=><button className="system-card" key={name} onClick={()=>name === "Combat & Abilities" ? selectSection("Import Center") : setQuery(name)}><div className="system-card-top"><div className={`system-icon ${color}`}><Icon size={19}/></div><span className="system-kicker">{count}</span></div><strong>{name}</strong><p>{detail}</p><div className="card-open">Panel framework planned <ArrowRight size={14}/></div></button>)}</div>{filteredSystems.length===0&&<div className="empty-state">No systems match “{query}”. Try another search.</div>}</>}
+          {section === "Design Hub" && <><div className="page-heading"><div className="eyebrow">CONFIGURATION STUDIO</div><h1>Design <span>Hub.</span></h1><p className="page-subtitle">Explore the systems that make your Aetheriam world unique. Each category will have its own focused visual editor.</p></div><div className="search-row"><div className="search-box"><Search size={17}/><input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Find a system or setting..." aria-label="Search design systems"/></div><span className="result-count">{filteredSystems.length} categories</span></div><div className="system-grid all-systems">{filteredSystems.map(({name,detail,icon:Icon,color,count})=><button className="system-card" key={name} onClick={()=>selectSection("Import Center")}><div className="system-card-top"><div className={`system-icon ${color}`}><Icon size={19}/></div><span className="system-kicker">{count}</span></div><strong>{name}</strong><p>{detail}</p><div className="card-open">Open Studio <ArrowRight size={14}/></div></button>)}</div>{filteredSystems.length===0&&<div className="empty-state">No systems match “{query}”. Try another search.</div>}</>}
 
           {(section === "Import Center" || section === "Export Center") ? <ConfigurationWorkbench mode={section === "Import Center" ? "import" : "export"} /> : section !== "Overview" && section !== "Design Hub" && <div className="placeholder-page"><div className="placeholder-icon">{section === "My Projects" ? <FolderOpen/> : <BookOpen/>}</div><div className="eyebrow">AETHERFORGE WORKSPACE</div><h1>{section}<span>.</span></h1><p>{section === "My Projects" ? "Organize separate Aetheriam configuration projects and keep each world's design work together." : "Guides, setting explanations, and version-specific configuration references will live here."}</p><div className="coming-soon"><Sparkles size={15}/> Foundation stage · This workspace is being built</div><button className="primary-button" onClick={() => selectSection("Overview")}>Back to overview <ArrowRight size={15}/></button></div>}
           <footer className="page-footer"><span> AETHERFORGE <span className="footer-dot">·</span> AN INDEPENDENT KNUCKLEWARSTUDIOS TOOL</span><span>Configuration files only <span className="footer-dot">·</span> No live server connection</span></footer>
