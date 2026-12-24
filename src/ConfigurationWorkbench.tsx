@@ -11,6 +11,7 @@ import {
 } from "./config/engine";
 import { AETHERIAM_CONFIG_SOURCE } from "./config/registry";
 import CombatEditor from "./CombatEditor";
+import EquipmentEditor from "./EquipmentEditor";
 
 function downloadBlob(blob: Blob, filename: string) {
   const url = URL.createObjectURL(blob);
@@ -96,7 +97,7 @@ export default function ConfigurationWorkbench({ mode }: { mode: "import" | "exp
 
       <div className="config-source-note">
         <ShieldCheck size={17} />
-        <div><strong>Source-backed registry</strong><span>Section names and the Combat Studio controls are checked against the maintained Aetheriam source at revision {AETHERIAM_CONFIG_SOURCE.revision.slice(0, 7)}.</span></div>
+        <div><strong>Source-backed registry</strong><span>Section names and the Combat and Equipment Studio controls are checked against the maintained Aetheriam source at revision {AETHERIAM_CONFIG_SOURCE.revision.slice(0, 7)}.</span></div>
       </div>
 
       {mode === "import" && <section className="config-upload-panel">
@@ -150,7 +151,7 @@ export default function ConfigurationWorkbench({ mode }: { mode: "import" | "exp
           </div>
         </section>
 
-        {selectedFile && <CombatEditor file={selectedFile} onContentChange={(content) => updateFileContent(selectedFile.path, content)} />}
+        {selectedFile && <><CombatEditor file={selectedFile} onContentChange={(content) => updateFileContent(selectedFile.path, content)} /><EquipmentEditor file={selectedFile} onContentChange={(content) => updateFileContent(selectedFile.path, content)} /></>}
 
         <section className="validation-panel">
           <div className="config-browser-heading"><div><div className="eyebrow">PRE-EXPORT CHECKS</div><h2>Validation report</h2></div><div className="validation-totals"><span>{errorCount} errors</span><span>{warningCount} warnings</span></div></div>
