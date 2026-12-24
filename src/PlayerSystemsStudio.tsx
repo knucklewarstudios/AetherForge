@@ -50,7 +50,7 @@ export default function PlayerSystemsStudio({ file, onContentChange }: Props) {
       <CompanionEditor file={file} onContentChange={onContentChange} />
       <MountEditor file={file} onContentChange={onContentChange} />
       <SocialCommunityEditor file={file} onContentChange={onContentChange} />
-      <ProfessionsCraftingEditor file={file} onContentChange={onContentChange} />
+      <ProfessionsCraftingEditor file={file} onContentChange={onContentChange} mode="professions" />
       <EngineAdministrationEditor file={file} onContentChange={onContentChange} />
     </section>
   );
