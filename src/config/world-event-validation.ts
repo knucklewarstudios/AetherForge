@@ -72,9 +72,13 @@ export function validateWorldEventConfiguration(content: string): ValidationIssu
   const regionMap = mapping(exploration.regions) ? exploration.regions : {};
   const regionIds = new Set(Object.keys(regionMap).map((key) => key.toLowerCase()));
   const currencies = new Set(sectionEntries(fullConfig, "economy").flatMap(([key, value]) => key === "currencies" && mapping(value) ? Object.keys(value).map((id) => id.toLowerCase()) : []));
+  const normalizedIds = new Set<string>();
   for (const [id, raw] of Object.entries(root.definitions)) {
     const path = "world-events.definitions." + id;
-    if (!idPattern.test(id)) issues.push({ severity: "error", code: "world-event-id", section: "world-events", message: path + " must use a 2–64 character lowercase ID containing letters, numbers, underscores, or hyphens." });
+    const normalizedId = id.toLowerCase();
+    if (!idPattern.test(normalizedId)) issues.push({ severity: "error", code: "world-event-id", section: "world-events", message: path + " must use a 2–64 character ID containing letters, numbers, underscores, or hyphens." });
+    if (normalizedIds.has(normalizedId)) issues.push({ severity: "error", code: "world-event-duplicate-id", section: "world-events", message: path + " duplicates another event ID after Aetheriam's lowercase normalization." });
+    normalizedIds.add(normalizedId);
     if (!mapping(raw)) {
       issues.push({ severity: "error", code: "world-event-shape", section: "world-events", message: path + " must be a mapping." });
       continue;
@@ -86,10 +90,11 @@ export function validateWorldEventConfiguration(content: string): ValidationIssu
     if (!text(raw.title ?? id)) issues.push({ severity: "error", code: "world-event-title", section: "world-events", message: path + ".title must be nonblank." });
     if (raw.description !== undefined && typeof raw.description !== "string") issues.push({ severity: "error", code: "world-event-description", section: "world-events", message: path + ".description must be text." });
     const trigger = raw.trigger ?? "SCHEDULED";
-    if (typeof trigger !== "string" || !triggers.has(trigger)) {
+    const normalizedTrigger = typeof trigger === "string" ? trigger.toUpperCase() : "";
+    if (!triggers.has(normalizedTrigger)) {
       issues.push({ severity: "error", code: "world-event-trigger", section: "world-events", message: path + ".trigger must be SCHEDULED, DYNAMIC, or BOTH." });
     }
-    const validTrigger = typeof trigger === "string" && triggers.has(trigger);
+    const validTrigger = triggers.has(normalizedTrigger);
     const target = raw["target-entity"] ?? "ZOMBIE";
     if (!text(target)) issues.push({ severity: "error", code: "world-event-target", section: "world-events", message: path + ".target-entity must be a Bukkit living non-player entity type." });
     else if (["PLAYER", "UNKNOWN"].includes(target.toUpperCase())) issues.push({ severity: "error", code: "world-event-target-player", section: "world-events", message: path + ".target-entity cannot be PLAYER or UNKNOWN." });
@@ -99,7 +104,7 @@ export function validateWorldEventConfiguration(content: string): ValidationIssu
     }
     const interval = raw["schedule-interval-seconds"] ?? 0;
     if (!integer(interval, 0, 604800)) issues.push({ severity: "error", code: "world-event-interval", section: "world-events", message: path + ".schedule-interval-seconds must be an integer from 0 to 604,800." });
-    else if (validTrigger && (trigger === "SCHEDULED" || trigger === "BOTH") && interval < 60) issues.push({ severity: "error", code: "world-event-interval-minimum", section: "world-events", message: path + ".schedule-interval-seconds must be at least 60 for SCHEDULED or BOTH triggers." });
+    else if (validTrigger && (normalizedTrigger === "SCHEDULED" || normalizedTrigger === "BOTH") && interval < 60) issues.push({ severity: "error", code: "world-event-interval-minimum", section: "world-events", message: path + ".schedule-interval-seconds must be at least 60 for SCHEDULED or BOTH triggers." });
     const duration = raw["duration-seconds"] ?? 900;
     if (!integer(duration, 1, 604800)) issues.push({ severity: "error", code: "world-event-duration", section: "world-events", message: path + ".duration-seconds must be an integer from 1 to 604,800." });
     const aftermath = raw["aftermath-seconds"] ?? 300;
@@ -109,7 +114,7 @@ export function validateWorldEventConfiguration(content: string): ValidationIssu
       if (!integer(amount, 0, 1000000000)) issues.push({ severity: "error", code: "world-event-reward", section: "world-events", message: path + "." + key + " must be an integer from 0 to 1,000,000,000." });
     }
     const currencyId = raw["currency-id"] ?? "gold";
-    if (typeof currencyId !== "string" || !currencyPattern.test(currencyId)) issues.push({ severity: "error", code: "world-event-currency-id", section: "world-events", message: path + ".currency-id must be a 2–32 character lowercase currency ID." });
+    if (typeof currencyId !== "string" || !currencyPattern.test(currencyId.toLowerCase())) issues.push({ severity: "error", code: "world-event-currency-id", section: "world-events", message: path + ".currency-id must be a 2–32 character currency ID." });
     else if (currencies.size > 0 && !currencies.has(currencyId.toLowerCase())) issues.push({ severity: "error", code: "world-event-currency-reference", section: "world-events", message: path + ".currency-id references an economy currency that is not configured." });
     if (raw["aftermath-message"] !== undefined && typeof raw["aftermath-message"] !== "string") issues.push({ severity: "error", code: "world-event-aftermath-message", section: "world-events", message: path + ".aftermath-message must be text." });
   }
