@@ -11,7 +11,7 @@
 export const AETHERIAM_CONFIG_SOURCE = {
   repository: "KnuckleWarStudios/Aetheriam",
   path: "overlay/src/main/resources/config.yml",
-  revision: "2f1905a6011526209d40b4c2d7cd81c0654094ea",
+  revision: "a705679a7252764d576f08a5644942fa8d9c831f",
   target: "Paper 1.21.11",
 } as const;
 
