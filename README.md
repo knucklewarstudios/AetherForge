@@ -145,3 +145,10 @@ The Database & Persistence Studio edits Aetheriam's SQLite `database` settings: 
 The filename must contain 1–120 letters, digits, dots, underscores, or hyphens, begin with a letter or digit, and must not contain consecutive dots or directory separators. Busy timeout is an exact whole number from 100 to 60,000 milliseconds (default 5,000). Synchronous mode accepts FULL, NORMAL, OFF, or EXTRA (default NORMAL). Unknown database keys are reported because Aetheriam's strict database schema does not accept them.
 
 Duplicate database roots or nested mappings lock the editor rather than selecting a value silently. The editor changes imported YAML only; it does not connect to SQLite, migrate data, alter database files, or apply changes to a running server.
+
+
+## Professions & Crafting Studio
+
+The Professions & Crafting Studio edits Aetheriam's `professions.definitions` and `crafting.recipes` mappings. It supports gathering and crafting profession types, action XP, mastery XP bonuses, currency rewards, material lists, shaped and shapeless recipes, discovery materials, optional profession links, and recipe XP rewards.
+
+Validation follows the runtime `ProfessionConfiguration`, `ProfessionDefinition`, `CraftingRecipeDefinition`, and `ProfessionRules` contracts. It checks supported keys, ID formats, ranges, recipe shape/symbol mapping, discovery requirements, and profession references. Actual Bukkit material existence, output stack limits, and configured currency availability remain server-startup checks. Vanilla recipes are not gated. Duplicate or malformed mappings lock the Studio rather than selecting a value, and unrelated YAML remains preserved.
