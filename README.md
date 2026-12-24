@@ -104,3 +104,12 @@ The Achievement Studio edits `achievements.definitions`, `achievements.repeatabl
 The editor follows Aetheriam's `achievement.AchievementModule` implementation. Supported categories are COMBAT, EXPLORATION, CRAFTING, QUESTS, SOCIAL, and PROGRESSION. Objectives are KILL, DISCOVER_REGION, CRAFT, COMPLETE_QUEST, COMPLETE_TRADE, JOIN_PARTY, LEVEL_UP, and ABILITY_UNLOCK; each objective belongs to a specific category. IDs are unique across all four periods. Required progress is 1–1,000,000,000, and reward amounts are non-negative whole numbers. Every definition must provide at least one reward. Currency IDs must exist in the Economy configuration when a positive currency reward is configured; title and cosmetic reward IDs must exist in the Identity catalog.
 
 Daily and weekly reset boundaries use UTC, not the server's local timezone. AetherForge edits definitions only; player progress, completion history, reward delivery, and persisted challenge periods remain managed by Aetheriam. Duplicate achievement roots lock the editor rather than selecting one mapping silently. Unknown YAML fields remain preserved.
+
+
+## Death & Recovery Studio
+
+The Death & Recovery Studio edits Aetheriam's `death-recovery` settings: equipment durability loss fraction, revive range, revived-health fraction, maximum revives per encounter, boss-encounter resurrection policy, and resurrection ability ID. It also edits the optional default respawn point (world, coordinates, yaw, pitch) and named persistent checkpoints (world, coordinates, spherical activation radius).
+
+Validation follows `DeathRecoveryConfiguration` and `DeathCheckpoint`: durability loss is 0–1; revive range is greater than 0 and at most 16; revived-health fraction is greater than 0 and at most 1; revives per encounter is an integer from 1–100; ability IDs use the runtime's lowercase ID format; checkpoint IDs use 2–64 lowercase letters, numbers, underscores, or hyphens; checkpoint radius is greater than 0 and at most 128. Respawn coordinates and orientation must be finite numeric values. Unknown settings are flagged because Aetheriam's strict loader rejects them.
+
+Aetheriam preserves inventory, vanilla levels, and character progression on death. Checkpoint IDs are saved in player data and checkpoints activate when a player enters their configured spherical radius. The optional default respawn is used only when no valid saved checkpoint is available. AetherForge edits configuration files only; it does not move players, create worlds, or apply settings to a live server.
