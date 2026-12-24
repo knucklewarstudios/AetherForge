@@ -232,3 +232,12 @@
 .combat-config-add-node{display:inline-flex;align-items:center;gap:6px;margin-top:10px}
 .combat-periodic-heading{margin-top:20px}
 @media(max-width:760px){.combat-config-grid{grid-template-columns:1fr}.combat-config-create input{max-width:none}}
+
+
+/* Equipment Studio — item progression and custom crafting */
+.equipment-studio{display:flex;flex-direction:column;gap:8px;margin-top:24px}
+.equipment-studio-heading{display:flex;align-items:flex-start;gap:12px;padding:17px 20px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(135deg,rgba(190,151,91,.14),rgba(255,255,255,.012))}
+.equipment-studio-icon{width:40px;height:40px;display:grid;place-items:center;flex:none;border-radius:11px;background:#bd965b24;color:#e4c18b}
+.equipment-studio-heading h2{font:600 19px 'Space Grotesk',sans-serif;margin:3px 0 5px;color:#f0edf8}
+.equipment-studio-heading p{margin:0;color:var(--muted);font-size:11px;line-height:1.55}
+.equipment-studio>.equipment-editor,.equipment-studio>.ecology-editor{margin-top:8px}
