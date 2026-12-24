@@ -91,7 +91,17 @@ skill-trees:
     expect(issues.some(value => value.code === "periodic-interval")).toBe(true);
   });
 
-  it("validates an explicitly supplied damage type even for periodic healing", () => {\n    const yaml = `status-effects:\n  definitions:\n    regen: { category: BENEFICIAL, stacking-policy: REFRESH_DURATION }\n  periodic:\n    regen: { action: HEAL, interval-ticks: 20, amount-per-pulse: 1, damage-type: VOID }\n`;\n    expect(validateCharacterDevelopmentConfiguration(yaml).some(value => value.code === "periodic-damage-type")).toBe(true);\n  });\n\n  it("locks duplicate mappings instead of selecting a duplicate value", () => {
+  it("validates an explicitly supplied damage type even for periodic healing", () => {
+    const yaml = `status-effects:
+  definitions:
+    regen: { category: BENEFICIAL, stacking-policy: REFRESH_DURATION }
+  periodic:
+    regen: { action: HEAL, interval-ticks: 20, amount-per-pulse: 1, damage-type: VOID }
+`;
+    expect(validateCharacterDevelopmentConfiguration(yaml).some(value => value.code === "periodic-damage-type")).toBe(true);
+  });
+
+  it("locks duplicate mappings instead of selecting a duplicate value", () => {
     const issues = validateCharacterDevelopmentConfiguration("specializations:\n  definitions: {}\n  definitions: {}\n");
     expect(issues.some(value => value.code === "specializations-duplicate-nested")).toBe(true);
   });
