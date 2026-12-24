@@ -225,3 +225,17 @@ The Integration & Compatibility Studio inspects imported `plugin.yml` descriptor
 The maintained Aetheriam deployment baseline is Paper API 1.21.11, Java 21, and SQLite JDBC 3.55.0.0 bundled into the plugin JAR by the Gradle packaging task. Its packaged `plugin.yml` declares API version `1.21.11` and no required or optional external plugin dependencies. SQLite JDBC is a Java library dependency, not a Bukkit/Paper plugin dependency.
 
 This Studio does not invent or add integrations, modify plugin metadata, inspect compiled JAR contents, detect plugins installed on a live server, or claim that a declared dependency has a corresponding runtime integration. It is a descriptor and deployment-baseline review tool only. See [PaperMC's plugin.yml documentation](https://docs.papermc.io/paper/dev/plugin-yml/).
+
+
+## Security & Moderation Studio
+
+The Security & Moderation Studio provides a read-only review of Aetheriam's moderation-related `plugin.yml` contract and implemented safety behavior. It validates the presence and operator-only defaults of `aetheriam.moderation.manage` and `aetheriam.moderation.alerts`, confirms the `moderation` and `report` commands are declared, and flags descriptor-level permission settings that conflict with the runtime's explicit command-handler checks. Duplicate mappings lock the review rather than selecting one declaration.
+
+The runtime review is based on the maintained Aetheriam `SecurityModerationService` and startup registration:
+- Player reports require an online target and a non-empty reason; reasons are sanitized and capped at 300 characters. Reports and audit entries are persisted.
+- Staff moderation supports WARN, MUTE, BAN, KICK, UNMUTE, UNBAN, open-report listing, and moderation history. The `/moderation` handler requires `aetheriam.moderation.manage`; MUTE and BAN durations are 1–525,600 minutes.
+- Active MUTE/BAN state is loaded on player join and expired through a scheduled database task.
+- Chat safeguards detect repeated messages within 10 seconds, more than five messages in a five-second window, and a one-second cooldown.
+- Movement alerts are detection-only at more than 12 blocks per tick, with a 1.5-second per-player alert cooldown. Teleports, cross-world movement, vehicles, gliding, and flight are excluded. Alerts are logged, audited, and sent to holders of `aetheriam.moderation.alerts`; they do not automatically punish players.
+
+The service reads `security.chat.blocked-phrases`, but the maintained shipped `config.yml` does not define that setting. AetherForge documents the lookup without treating it as a supported configuration control. The Studio does not invent new settings, change permission defaults, or modify runtime moderation behavior. It generates and validates configuration files only.
