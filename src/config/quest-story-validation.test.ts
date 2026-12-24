@@ -58,7 +58,8 @@ describe("quest and story configuration validation", () => {
   it("rejects invalid quest IDs, categories, objectives, progress and rewards", () => {
     const source = `quests:
   definitions:
-    X:
+    X: {}
+    bad-quest:
       title: Bad
       description: Bad
       category: CLASS
