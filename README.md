@@ -57,3 +57,17 @@ Validation follows the maintained Aetheriam source at revision `9d2a410f0a20d3fa
 **Runtime limitation:** `COLLECT` exists in Aetheriam's quest objective enum, but the current `QuestListener` dispatches kill and block-break progress only. AetherForge reports COLLECT as a warning rather than implying that it will progress. Quest/story settings are configuration-only; player quest and lore progress remains stored by Aetheriam and is not changed by AetherForge.
 
 Duplicate `quests:` / `story:` roots or duplicate nested mappings lock the relevant editor/validator rather than silently selecting one value. Unknown and unmodeled YAML settings remain in the document. AetherForge generates files only and does not apply them to a live server.
+
+## World Systems Studio — Exploration
+
+The World Systems Studio currently edits Aetheriam's exploration.regions definitions. It supports region identity and description, exact world name, inclusive block-coordinate bounds, recommended character level, one-time discovery XP/currency rewards, optional informational event-schedule text, and optional local enemy-damage scaling.
+
+The editor and validator are based on the maintained Aetheriam configuration and runtime implementation:
+- overlay/src/main/resources/config.yml
+- exploration.ExplorationRegion, ExplorationRules, ExplorationService, and ExplorationListener
+- exploration.EnemyScalingProfile and EnemyScalingRules
+- Aetheriam.java region configuration loading and service registration
+
+Recommended level is guidance only and does not restrict region entry. Discovery rewards are persisted once per player and region. event-schedule is displayed as informational text; it does not schedule world events. World events are a separate configuration/runtime system and are not edited by this initial World Systems milestone. Local scaling is opt-in and uses the configured damage-per-level difference and multiplier bounds.
+
+Duplicate exploration roots or duplicate mappings inside the section are reported and block editing rather than being silently collapsed. Unknown fields remain preserved. AetherForge generates configuration files only; it does not modify player discovery records or apply changes to a live server.

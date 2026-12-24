@@ -81,3 +81,43 @@
 .quest-error{padding:11px 13px;border:1px solid #75433e;background:#4a272440;border-radius:9px;color:#e7a397;font-size:11px}
 .quest-editor-footer{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:11px;padding:4px 2px}.quest-editor-footer svg{color:#73c49b;flex:none}
 @media(max-width:760px){.quest-field-grid{grid-template-columns:1fr}.quest-create-row .primary-button,.quest-create-row .secondary-button{flex:1}}
+
+
+/* World Systems — Exploration Studio */
+.exploration-editor{display:flex;flex-direction:column;gap:15px;margin-top:24px}
+.exploration-editor-heading{display:flex;gap:13px;align-items:flex-start;padding:20px 22px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(135deg,rgba(110,180,190,.12),rgba(255,255,255,.012))}
+.exploration-heading-icon{width:43px;height:43px;display:grid;place-items:center;border-radius:12px;background:#4da5a020;color:#8bd5d5;flex:none}
+.exploration-editor-heading h2{font:600 20px 'Space Grotesk',sans-serif;margin:3px 0 5px}
+.exploration-editor-heading p{margin:0;color:var(--muted);font-size:12px;line-height:1.55}
+.exploration-source-note{display:flex;align-items:flex-start;gap:9px;color:#aaa6bf;font-size:11px;line-height:1.55;padding:11px 14px;border:1px solid #30444c;border-radius:10px;background:#1a292e}
+.exploration-source-note svg{color:#8bd5d5;flex:none;margin-top:1px}
+.exploration-panel{padding:19px;border:1px solid var(--line);border-radius:15px;background:var(--panel);display:flex;flex-direction:column;gap:14px}
+.exploration-panel-heading{display:flex;align-items:center;justify-content:space-between}
+.exploration-panel-heading h3{font-size:15px;color:var(--text);margin:0 0 4px}
+.exploration-panel-heading p{margin:0;color:var(--muted);font-size:11px}
+.exploration-create-row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.exploration-create-row input{flex:1;min-width:180px}
+.exploration-create-row input,.exploration-field input,.exploration-field textarea{width:100%;min-width:0;min-height:37px;border:1px solid var(--line);border-radius:8px;background:#11111b;color:var(--text);padding:8px 10px;font:inherit;font-size:12px}
+.exploration-field textarea{resize:vertical;min-height:64px;line-height:1.5}
+.exploration-field{display:flex;flex-direction:column;gap:7px;min-width:0}
+.exploration-field>span{font-size:11px;font-weight:650;color:#d9d6e6}
+.exploration-field small{display:block;font-weight:400;color:var(--muted);font-size:10px;line-height:1.4;margin-top:3px}
+.exploration-field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.exploration-region-card{border:1px solid #302e40;border-radius:11px;padding:14px;background:#ffffff05;display:flex;flex-direction:column;gap:13px}
+.exploration-card-title{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.exploration-card-title strong{font-size:12px;overflow-wrap:anywhere}
+.exploration-remove{display:inline-flex;align-items:center;gap:5px;border:0;background:transparent;color:#d88b82;padding:6px;cursor:pointer;font-size:11px;white-space:nowrap}
+.exploration-subheading{font-size:11px;font-weight:700;color:#b7d5d7;padding-top:11px;border-top:1px solid var(--line)}
+.exploration-bounds-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.exploration-scaling{display:flex;flex-direction:column;gap:13px;border-top:1px solid var(--line);padding-top:13px}
+.exploration-scaling>label{display:flex;align-items:flex-start;gap:9px}
+.exploration-scaling>label input{accent-color:#8bd5d5;margin-top:3px}
+.exploration-scaling>label span{display:flex;flex-direction:column;gap:4px}
+.exploration-scaling strong{font-size:12px}
+.exploration-scaling small{font-size:10px;color:var(--muted);line-height:1.45}
+.exploration-empty{font-size:12px;color:var(--muted);margin:0}
+.exploration-blocked{display:flex;align-items:flex-start;gap:11px;padding:14px 16px;border-radius:11px;border:1px solid #755b2c;background:#4a371c40;color:#e7bd76}
+.exploration-blocked p{font-size:11px;line-height:1.55;color:#c5bda9;margin:5px 0 0}
+.exploration-blocked strong{font-size:12px}
+.exploration-error{padding:11px 13px;border:1px solid #75433e;background:#4a272440;border-radius:9px;color:#e7a397;font-size:11px}
+@media(max-width:760px){.exploration-field-grid,.exploration-bounds-grid{grid-template-columns:1fr}.exploration-create-row .primary-button{flex:1}}
