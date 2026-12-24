@@ -34,5 +34,5 @@ describe("NPC configuration validation", () => {
   it("detects missing reputation tracks", () => expect(validateNpcConfiguration(valid.replace("track: harbor-watch", "track: unknown")).some(x => x.code === "npcs-choice-reputation-track")).toBe(true));
   it("rejects invalid world-time schedule ticks", () => expect(validateNpcConfiguration(valid.replace("start-tick: 6000", "start-tick: 24000")).some(x => x.code === "npcs-schedule-tick")).toBe(true));
   it("rejects incomplete remembered facts", () => expect(validateNpcConfiguration(valid.replace('value: "true" }', "value: null }")).some(x => x.code === "npcs-choice-remember-values")).toBe(true));
-  it("preserves unknown top-level NPC settings by reporting rather than rewriting", () => expect(validateNpcConfiguration(valid.replace("  definitions:", "  experimental: true\n  definitions:")).some(x => x.code === "npcs-unknown-key")).toBe(true));
+  it("does not reject unmodeled NPC settings that the runtime ignores", () => expect(validateNpcConfiguration(valid.replace("  definitions:", "  experimental: true\n  definitions:"))).toEqual([]));
 });
