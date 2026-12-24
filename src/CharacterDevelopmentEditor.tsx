@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { BookOpen, Info, Plus, Shield, Sparkles, Trash2, WandSparkles } from "lucide-react";
+import { Info, Plus, Shield, Sparkles, Trash2, WandSparkles } from "lucide-react";
 import { deleteYamlValue, readYamlMapEntries, updateYamlValue } from "./config/yaml-edit";
 import type { ImportedConfigFile } from "./config/engine";
 import { validateCharacterDevelopmentConfiguration } from "./config/character-development-validation";
@@ -31,10 +31,8 @@ export default function CharacterDevelopmentEditor({ file, onContentChange }: Pr
   if (!file.sections.some(section => relevant.includes(section.key))) return null;
   const blocked = !file.parseable || validation.some(value => value.code.includes("duplicate") || value.code.endsWith("-root") || value.code === "status-root");
   const progression = object(roots.find(([key]) => key === "character-progression")?.[1]);
-  const specializationRoots = object(roots.find(([key]) => key === "specializations")?.[1]);
   const specializationEntries = entries(content, ["specializations", "definitions"]);
   const treeEntries = entries(content, ["skill-trees"]);
-  const statusRoots = object(roots.find(([key]) => key === "status-effects")?.[1]);
   const statusDefinitions = entries(content, ["status-effects", "definitions"]);
   const periodicEntries = entries(content, ["status-effects", "periodic"]);
   const abilities = entries(content, ["abilities"]);
@@ -122,7 +120,7 @@ export default function CharacterDevelopmentEditor({ file, onContentChange }: Pr
               const nodeId = (nodeIds[id] ?? "").trim();
               if (!ID.test(nodeId) || nodes.some(([key]) => key === nodeId)) { setError("Use a unique valid node ID within this tree."); return; }
               update(["skill-trees", id, nodeId], { ability: "", "required-level": 1, prerequisites: [] });
-              setNodeIds(current => ({...current, [id: ""]}));
+              setNodeIds(current => ({...current, [id]: ""}));
             }}/>
           </div>;
         })}
