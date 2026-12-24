@@ -35,7 +35,8 @@ export function validatePluginDescriptor(file: Pick<ImportedConfigFile, "path" |
   if (!isPluginDescriptor(file.path) || !file.parseable) return [];
 
   const document = parseDocument(file.content, { uniqueKeys: false, prettyErrors: true, strict: false });
-  if (document.errors.length || !isMap(document.contents)) return [];
+  if (document.errors.length) return [];
+  if (!isMap(document.contents)) return [issue("plugin-yml-root", "plugin.yml must contain a YAML mapping.")];
 
   const duplicates: string[] = [];
   findDuplicateKeys(document.contents, "", duplicates);
