@@ -170,3 +170,12 @@ The NPCs & Dialogue Studio edits `npcs.reputation-tracks` and `npcs.definitions`
 Validation follows Aetheriam's `NpcConfiguration`, `NpcDefinition`, `NpcRules`, and `NpcService` contracts. Reputation bounds must be ordered whole numbers within -10,000 to 10,000. Schedule start ticks are 0–23,999; locations require a world and finite coordinates. Dialogue node and choice IDs use the runtime's lowercase identifier format, next-node references must resolve, and reputation references must point to configured tracks. Remembered keys and values follow the runtime's 64- and 256-character limits. Bukkit remains authoritative for entity-type availability on the target server version.
 
 Duplicate NPC mappings lock the Studio rather than selecting an entry. Unmodeled settings are preserved; the runtime reads its known fields and does not reject additional NPC mapping keys. The editor does not spawn NPCs, run schedules, mutate player reputation or memory, or apply configuration to a running server.
+
+
+## Dungeons & Instances Studio
+
+The Dungeons & Instances Studio edits `dungeons.definitions`. It supports OPEN dungeons that use an existing world and INSTANCE dungeons that copy a prebuilt template, plus entry spawn and exit locations, player-count bounds, base level, group-level health scaling, checkpoints, and an optional boss encounter.
+
+Validation follows Aetheriam's `DungeonDefinition`, `DungeonCheckpoint`, and `DungeonLevelScaling` contracts. Dungeon IDs and checkpoint IDs use lowercase identifiers; player counts are 1–16; character and base levels are 1–100; health-per-level is 0–1; scaling multipliers must be positive and ordered; checkpoint radii are greater than 0 and at most 32. Instance template folder names are restricted to safe folder names. Boss entity names must use Bukkit enum-name formatting, while Bukkit remains authoritative for actual living/spawnable entity availability. Boss base health multiplied by maximum scale cannot exceed 1,024.
+
+Instance templates must be prebuilt under `plugins/Aetheriam/dungeons/templates/<template-folder>` and contain `level.dat`; AetherForge does not create or package world folders. Duplicate dungeon mappings lock the editor rather than selecting an entry. The editor changes YAML drafts only; it does not create runs, copy worlds, teleport players, or spawn bosses.
