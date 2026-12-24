@@ -153,7 +153,7 @@ export function validateQuestStoryConfiguration(content: string): ValidationIssu
     return issues;
   }
   const questsRoot = root.quests;
-  const categoriesById = new Map<string, string>();
+  let categoriesById = new Map<string, string>();
   if (questsRoot !== undefined) {
     if (!mapping(questsRoot) || !mapping(questsRoot.definitions)) issues.push({ severity: "error", code: "quest-root", section: "quests", message: "quests.definitions must be a mapping." });
     else categoriesById = validateQuestDefinitions(questsRoot.definitions, issues);
