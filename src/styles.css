@@ -188,3 +188,12 @@
 .economy-studio-heading h2{font:600 19px 'Space Grotesk',sans-serif;margin:3px 0 5px;color:#f0edf8}
 .economy-studio-heading p{margin:0;color:var(--muted);font-size:11px;line-height:1.55}
 .economy-studio .ecology-editor{margin-top:8px}
+
+
+/* Player Systems Studio — consolidated character and player-facing configuration */
+.player-systems-studio{display:flex;flex-direction:column;gap:8px;margin-top:24px}
+.player-systems-studio-heading{display:flex;align-items:flex-start;gap:12px;padding:17px 20px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(135deg,rgba(105,133,190,.14),rgba(255,255,255,.012))}
+.player-systems-studio-icon{width:40px;height:40px;display:grid;place-items:center;flex:none;border-radius:11px;background:#6b8fc020;color:#a8c0ed}
+.player-systems-studio-heading h2{font:600 19px 'Space Grotesk',sans-serif;margin:3px 0 5px;color:#f0edf8}
+.player-systems-studio-heading p{margin:0;color:var(--muted);font-size:11px;line-height:1.55}
+.player-systems-studio>.ecology-editor{margin-top:8px}
