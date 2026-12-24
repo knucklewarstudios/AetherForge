@@ -42,12 +42,14 @@ export default function SkillTreeStatusEditor({ file, onContentChange }: Props) 
     catch (failure) { setError(failure instanceof Error ? failure.message : "The configuration entry could not be removed."); }
   }
   function addTree() {
+    if (abilityIds.length === 0) { setError("Create at least one ability before adding a skill tree."); return; }
     const id = treeId.trim();
     if (!idPattern.test(id) || trees.some(([key]) => key === id)) { setError("Use a unique lowercase skill-tree ID (1–64 characters)."); return; }
     update(["skill-trees", id], { first_node: { ability: abilityIds[0] ?? "configure-an-ability-first", "required-level": 1, prerequisites: [] } });
     setTreeId("");
   }
   function addNode(tree: string) {
+    if (abilityIds.length === 0) { setError("Create at least one ability before adding a skill-tree node."); return; }
     const current = entries(content, ["skill-trees", tree]);
     let index = 1;
     while (current.some(([id]) => id === `node_${index}`)) index += 1;
@@ -74,8 +76,8 @@ export default function SkillTreeStatusEditor({ file, onContentChange }: Props) 
     {error && <div className="combat-warning">{error}</div>}
     {!blocked && hasSkillTrees && <section className="combat-panel">
       <div className="combat-panel-heading"><div className="combat-icon purple"><Zap size={19}/></div><div><h2>Skill trees</h2><p>Every node unlocks one ability and can require earlier nodes in the same tree.</p></div></div>
-      <div className="combat-config-create"><input value={treeId} onChange={e => setTreeId(e.currentTarget.value)} placeholder="new-tree-id" aria-label="New skill tree ID"/><button className="primary-button" onClick={addTree}><Plus size={14}/> Add tree</button></div>
-      {trees.map(([id, raw]) => {
+      <div className="combat-config-create"><input value={treeId} onChange={e => setTreeId(e.currentTarget.value)} placeholder="new-tree-id" aria-label="New skill tree ID"/><button className="primary-button" onClick={addTree} disabled={abilityIds.length === 0}><Plus size={14}/> Add tree</button></div>
+      {trees.map(([id]) => {
         const nodes = entries(content, ["skill-trees", id]);
         return <article className="combat-config-card" key={id}>
           <div className="combat-config-card-title"><strong>{id}</strong><button className="ability-remove" onClick={() => remove(["skill-trees", id])}><Trash2 size={14}/> Remove tree</button></div>
@@ -90,7 +92,7 @@ export default function SkillTreeStatusEditor({ file, onContentChange }: Props) 
               </div>
             </div>;
           })}
-          <button className="secondary-button combat-config-add-node" onClick={() => addNode(id)}><Plus size={13}/> Add node</button>
+          <button className="secondary-button combat-config-add-node" onClick={() => addNode(id)} disabled={abilityIds.length === 0}><Plus size={13}/> Add node</button>
         </article>;
       })}
       {abilityIds.length === 0 && <p className="no-abilities">Create abilities in the Combat Studio before assigning them to skill-tree nodes.</p>}
@@ -105,7 +107,7 @@ export default function SkillTreeStatusEditor({ file, onContentChange }: Props) 
           <div className="combat-config-card-title"><strong>{id}</strong><button className="ability-remove" onClick={() => remove(["status-effects","definitions",id])}><Trash2 size={14}/> Remove</button></div>
           <div className="combat-config-grid">
             <Field label="Category"><select value={String(effect.category ?? "HARMFUL")} onChange={e => update(["status-effects","definitions",id,"category"],e.currentTarget.value)}>{categories.map(x=><option key={x}>{x}</option>)}</select></Field>
-            <Field label="Stacking policy"><select value={policy} onChange={e => {const next=e.currentTarget.value; let yaml=updateYamlValue(content,["status-effects","definitions",id,"stacking-policy"],next); if(next!=="STACK_INTENSITY") yaml=deleteYamlValue(yaml,["status-effects","definitions",id,"maximum-stacks"]); onContentChange(yaml); setError("");}}>{policies.map(x=><option key={x}>{x}</option>)}</select></Field>
+            <Field label="Stacking policy"><select value={policy} onChange={e => {const next=e.currentTarget.value; try { let yaml=updateYamlValue(content,["status-effects","definitions",id,"stacking-policy"],next); if(next!=="STACK_INTENSITY") yaml=deleteYamlValue(yaml,["status-effects","definitions",id,"maximum-stacks"]); onContentChange(yaml); setError(""); } catch (failure) { setError(failure instanceof Error ? failure.message : "Unable to update stacking policy."); } }}>{policies.map(x=><option key={x}>{x}</option>)}</select></Field>
             {policy === "STACK_INTENSITY" && <Field label="Maximum stacks" hint="Positive whole number"><input type="number" min="1" step="1" value={Number(effect["maximum-stacks"] ?? 1)} onChange={e=>{const value=e.currentTarget.valueAsNumber;if(Number.isSafeInteger(value)&&value>=1)update(["status-effects","definitions",id,"maximum-stacks"],value);}}/></Field>}
           </div>
         </article>;
