@@ -9,7 +9,7 @@ const entityTypes = new Set(["WOLF","CAT","ALLAY","PARROT","FOX","RABBIT","GOAT"
 const idPattern = /^[a-z0-9][a-z0-9_-]{1,63}$/;
 function mapping(v: unknown): v is Mapping { return v !== null && typeof v === "object" && !Array.isArray(v); }
 function finite(v: unknown): v is number { return typeof v === "number" && Number.isFinite(v); }
-function integer(v: unknown,min:number,max:number):boolean{return typeof v==="number"&&Number.isSafeInteger(v)&&v>=min&&v<=max;}
+function integer(v: unknown,min:number,max:number):v is number{return typeof v==="number"&&Number.isSafeInteger(v)&&v>=min&&v<=max;}
 function text(v:unknown):v is string{return typeof v==="string"&&v.trim().length>0;}
 function duplicates(node:unknown,path:string,out:string[]):void{
  if(isMap(node)){const seen=new Set<string>();for(const pair of node.items){const k=isScalar(pair.key)?String(pair.key.value):"";if(k&&seen.has(k))out.push(path?path+"."+k:k);if(k)seen.add(k);duplicates(pair.value,path&&k?path+"."+k:k||path,out);}}
