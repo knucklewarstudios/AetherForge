@@ -2,6 +2,7 @@ import JSZip from "jszip";
 import { isMap, isScalar, parseDocument } from "yaml";
 import { CONFIG_SECTIONS, getConfigSection } from "./registry";
 import { validateCombatConfiguration } from "./combat-validation";
+import { validateEquipmentConfiguration } from "./equipment-validation";
 
 export type IssueSeverity = "error" | "warning" | "info";
 export type ValidationIssue = {
@@ -108,7 +109,10 @@ export function validateImportedFiles(files: ImportedConfigFile[]): ValidationIs
   return files.flatMap((file) => {
     const findings = [
       ...file.issues,
-      ...(file.parseable ? validateCombatConfiguration(file.content) : []),
+      ...(file.parseable ? [
+        ...validateCombatConfiguration(file.content),
+        ...validateEquipmentConfiguration(file.content),
+      ] : []),
     ];
     return findings.map((issue) => ({
       ...issue,

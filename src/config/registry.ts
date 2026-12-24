@@ -2,7 +2,7 @@
  * Top-level configuration sections verified against:
  * KnuckleWarStudios/Aetheriam
  * overlay/src/main/resources/config.yml
- * Source revision: 9d2a410f0a20d3fab5d9c94197df4602b9d59537
+ * Source revision: 2f1905a6011526209d40b4c2d7cd81c0654094ea
  *
  * This is intentionally a section registry, not a claim that every nested
  * setting has been modeled. Nested controls will be added only from verified
@@ -11,7 +11,7 @@
 export const AETHERIAM_CONFIG_SOURCE = {
   repository: "KnuckleWarStudios/Aetheriam",
   path: "overlay/src/main/resources/config.yml",
-  revision: "9d2a410f0a20d3fab5d9c94197df4602b9d59537",
+  revision: "2f1905a6011526209d40b4c2d7cd81c0654094ea",
   target: "Paper 1.21.11",
 } as const;
 
