@@ -15,9 +15,6 @@ function object(value: unknown): Mapping {
 function entries(content: string, path: Array<string | number>): Array<[string, unknown]> {
   try { return readYamlMapEntries(content, path); } catch { return []; }
 }
-function mapAt(content: string, path: Array<string | number>): Mapping {
-  return Object.fromEntries(entries(content, path));
-}
 function rootCount(content: string, key: string): number {
   return entries(content, []).filter(([name]) => name === key).length;
 }
