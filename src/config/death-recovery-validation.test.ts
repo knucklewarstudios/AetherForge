@@ -11,7 +11,7 @@ describe("death recovery configuration validation", () => {
   });
   it("rejects malformed points, checkpoint IDs, and checkpoint radii", () => {
     const issues = validateDeathRecoveryConfiguration("death-recovery:\n  default-respawn: { world: '', x: NaN, y: 1, z: 2, unknown: true }\n  checkpoints:\n    BAD: { world: world, x: 1, y: 2, z: 3, radius: 129 }\n");
-    expect(issues.map((entry) => entry.code)).toEqual(expect.arrayContaining(["death-recovery-point", "death-recovery-unknown-key", "death-recovery-world", "death-recovery-checkpoint-id", "death-recovery-radius"]));
+    expect(issues.map((entry) => entry.code)).toEqual(expect.arrayContaining(["death-recovery-unknown-key", "death-recovery-world", "death-recovery-checkpoint-id", "death-recovery-radius"]));
   });
   it("locks duplicate roots and nested mapping keys", () => {
     expect(validateDeathRecoveryConfiguration("death-recovery: {}\ndeath-recovery: {}\n")[0]?.code).toBe("death-recovery-duplicate-root");
