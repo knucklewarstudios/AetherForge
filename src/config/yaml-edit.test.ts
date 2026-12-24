@@ -1,5 +1,4 @@
 import { describe, expect, it } from "vitest";
-import { parseDocument } from "yaml";
 import { deleteYamlValue, readYamlMapEntries, readYamlValue, updateYamlValue } from "./yaml-edit";
 import { validateCombatConfiguration } from "./combat-validation";
 
