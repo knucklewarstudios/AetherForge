@@ -23,7 +23,7 @@ function validatePoint(value: unknown, path: string, optionalOrientation: boolea
   for (const key of Object.keys(value)) if (!allowed.includes(key)) issues.push(issue("death-recovery-unknown-key", path + "." + key + " is not supported by Aetheriam."));
   if (typeof value.world !== "string" || !value.world.trim()) issues.push(issue("death-recovery-world", path + ".world must be non-empty text."));
   for (const key of ["x", "y", "z"]) if (!finite(value[key])) issues.push(issue("death-recovery-coordinate", path + "." + key + " must be a finite number."));
-  if (optionalOrientation) for (const key of ["yaw", "pitch"]) if (value[key] !== undefined && !finite(value[key])) issues.push(issue("death-recovery-orientation", path + "." + key + " must be a finite number."));
+  if (optionalOrientation) for (const key of ["yaw", "pitch"]) if (value[key] !== undefined && (!finite(value[key]) || Math.abs(value[key]) > 3.4028234663852886e38)) issues.push(issue("death-recovery-orientation", path + "." + key + " must be a finite 32-bit floating-point number."));
 }
 export function validateDeathRecoveryConfiguration(content: string): ValidationIssue[] {
   const document = parseDocument(content, { uniqueKeys: false, prettyErrors: true, strict: false });
