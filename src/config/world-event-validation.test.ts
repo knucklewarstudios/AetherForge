@@ -1,0 +1,61 @@
+import { describe, expect, it } from "vitest";
+import { validateWorldEventConfiguration } from "./world-event-validation";
+
+const valid = `exploration:
+  regions:
+    north-woods: {}
+economy:
+  currencies:
+    gold: {}
+    aether_shards: {}
+world-events:
+  definitions:
+    north-woods-wolf-hunt:
+      region: north-woods
+      title: Wolf Hunt
+      description: Drive the wolves away from the northern road.
+      trigger: BOTH
+      target-entity: WOLF
+      trigger-count: 5
+      schedule-interval-seconds: 21600
+      duration-seconds: 900
+      objective-count: 10
+      experience-reward: 250
+      currency-reward: 50
+      currency-id: gold
+      aftermath-seconds: 1800
+      aftermath-message: The road is quiet again while the region recovers.
+`;
+
+describe("world event configuration validation", () => {
+  it("accepts a source-shaped scheduled and dynamic event definition", () => {
+    expect(validateWorldEventConfiguration(valid)).toEqual([]);
+  });
+  it("requires a configured exploration region", () => {
+    const issues = validateWorldEventConfiguration(valid.replace("region: north-woods", "region: missing-woods"));
+    expect(issues.some((issue) => issue.code === "world-event-region-reference")).toBe(true);
+  });
+  it("validates trigger enums and minimum scheduled intervals", () => {
+    const invalid = valid.replace("trigger: BOTH", "trigger: RANDOM").replace("schedule-interval-seconds: 21600", "schedule-interval-seconds: 10");
+    const issues = validateWorldEventConfiguration(invalid);
+    expect(issues.map((issue) => issue.code)).toEqual(expect.arrayContaining(["world-event-trigger", "world-event-interval-minimum"]));
+  });
+  it("rejects invalid counts, timing, rewards, and player targets", () => {
+    const invalid = valid.replace("target-entity: WOLF", "target-entity: PLAYER")
+      .replace("trigger-count: 5", "trigger-count: 0")
+      .replace("objective-count: 10", "objective-count: 10001")
+      .replace("duration-seconds: 900", "duration-seconds: 0")
+      .replace("experience-reward: 250", "experience-reward: -1")
+      .replace("aftermath-seconds: 1800", "aftermath-seconds: 604801");
+    const issues = validateWorldEventConfiguration(invalid);
+    expect(issues.map((issue) => issue.code)).toEqual(expect.arrayContaining(["world-event-target-player", "world-event-count", "world-event-duration", "world-event-reward", "world-event-aftermath"]));
+  });
+  it("requires a configured economy currency", () => {
+    const invalid = valid.replace("currency-id: gold", "currency-id: silver");
+    expect(validateWorldEventConfiguration(invalid).some((issue) => issue.code === "world-event-currency-reference")).toBe(true);
+  });
+  it("preserves but locks duplicate world-event roots and nested keys", () => {
+    expect(validateWorldEventConfiguration("world-events: { definitions: {} }\\nworld-events: { definitions: {} }\\n")[0]?.code).toBe("world-events-duplicate-root");
+    expect(validateWorldEventConfiguration("world-events:\\n  definitions:\\n    sample-event:\\n      title: First\\n      title: Second\\n")[0]?.code).toBe("world-events-duplicate-nested");
+  });
+});
