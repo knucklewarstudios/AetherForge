@@ -17,6 +17,7 @@ import { validateProfessionsCraftingConfiguration } from "./professions-crafting
 import { validateMountConfiguration } from "./mount-validation";
 import { validateNpcConfiguration } from "./npc-validation";
 import { validateDungeonConfiguration } from "./dungeon-validation";
+import { validatePlayerExperienceConfiguration } from "./player-experience-validation";
 
 export type IssueSeverity = "error" | "warning" | "info";
 export type ValidationIssue = {
@@ -140,6 +141,7 @@ export function validateImportedFiles(files: ImportedConfigFile[]): ValidationIs
         ...validateMountConfiguration(file.content),
         ...validateNpcConfiguration(file.content),
         ...validateDungeonConfiguration(file.content),
+        ...validatePlayerExperienceConfiguration(file.content),
       ] : []),
     ];
     return findings.map((issue) => ({
