@@ -11,7 +11,7 @@ export function validateSocialCommunityConfiguration(content:string):ValidationI
  const doc=parseDocument(content,{uniqueKeys:false,prettyErrors:true,strict:false});
  if(doc.errors.length||!isMap(doc.contents))return[];
  const sections=["party","guilds","social"];
- const roots=new Map<string,unknown>();const issues:ValidationIssue[]=[];
+ const roots=new Map<string,Mapping>();const issues:ValidationIssue[]=[];
  for(const name of sections){
   const matches=doc.contents.items.filter(p=>isScalar(p.key)&&String(p.key.value)===name);
   if(matches.length>1){issues.push(issue(name+"-duplicate-root",name+" appears more than once. Resolve duplicate roots manually before editing."));continue;}
