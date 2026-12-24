@@ -66,7 +66,10 @@ export function validateWorldEventConfiguration(content: string): ValidationIssu
   }
 
   const fullConfig = document.toJSON() as unknown;
-  const regionIds = new Set(sectionEntries(fullConfig, "exploration").flatMap(([key]) => [key.toLowerCase()]));
+  const fullRoot = mapping(fullConfig) ? fullConfig : {};
+  const exploration = mapping(fullRoot.exploration) ? fullRoot.exploration : {};
+  const regionMap = mapping(exploration.regions) ? exploration.regions : {};
+  const regionIds = new Set(Object.keys(regionMap).map((key) => key.toLowerCase()));
   const currencies = new Set(sectionEntries(fullConfig, "economy").flatMap(([key, value]) => key === "currencies" && mapping(value) ? Object.keys(value).map((id) => id.toLowerCase()) : []));
   for (const [id, raw] of Object.entries(root.definitions)) {
     const path = "world-events.definitions." + id;
