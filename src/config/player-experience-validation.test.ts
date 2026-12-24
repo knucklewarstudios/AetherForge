@@ -29,7 +29,11 @@ describe("player experience configuration validation", () => {
     expect(issues.map(value => value.code)).toEqual(expect.arrayContaining(["hud-enabled", "hud-update-interval"]));
   });
 
-  it("rejects non-mapping player experience sections", () => {\n    expect(validatePlayerExperienceConfiguration("hud: false\\n")[0]?.code).toBe("hud-root");\n  });\n\n  it("locks duplicate roots and nested mappings", () => {
+  it("rejects non-mapping player experience sections", () => {
+    expect(validatePlayerExperienceConfiguration("hud: false\n")[0]?.code).toBe("hud-root");
+  });
+
+  it("locks duplicate roots and nested mappings", () => {
     expect(validatePlayerExperienceConfiguration("hud: {}\nhud: {}\n")[0]?.code).toBe("hud-duplicate-root");
     expect(validatePlayerExperienceConfiguration("accessibility:\n  default-locale: en-US\n  default-locale: fr-FR\n")[0]?.code)
       .toBe("accessibility-duplicate-nested");
