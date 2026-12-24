@@ -14,8 +14,8 @@ function Field({ label, hint, children }: { label: string; hint?: string; childr
 function TextField({ label, value, onCommit, hint }: { label: string; value: unknown; onCommit: (value: string) => void; hint?: string }) {
   return <Field label={label} hint={hint}><input defaultValue={String(value ?? "")} onBlur={(event) => onCommit(event.currentTarget.value)}/></Field>;
 }
-function NumberField({ label, value, onCommit, min, max, step = 0.1 }: { label: string; value: unknown; onCommit: (value: number) => void; min: number; max: number; step?: number }) {
-  return <Field label={label}><input type="number" min={min} max={max} step={step} defaultValue={Number(value)} onBlur={(event) => { const next = event.currentTarget.valueAsNumber; if (Number.isFinite(next) && next >= min && next <= max && (step !== 1 || Number.isSafeInteger(next))) onCommit(next); }}/></Field>;
+function NumberField({ label, value, onCommit, min, max, step = 0.1, hint }: { label: string; value: unknown; onCommit: (value: number) => void; min: number; max: number; step?: number; hint?: string }) {
+  return <Field label={label} hint={hint}><input type="number" min={min} max={max} step={step} defaultValue={Number(value)} onBlur={(event) => { const next = event.currentTarget.valueAsNumber; if (Number.isFinite(next) && next >= min && next <= max && (step !== 1 || Number.isSafeInteger(next))) onCommit(next); }}/></Field>;
 }
 function PanelHeading({ title, description }: { title: string; description: string }) {
   return <div className="ecology-panel-heading"><div><h3>{title}</h3><p>{description}</p></div></div>;
