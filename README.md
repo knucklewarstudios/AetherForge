@@ -189,3 +189,14 @@ Validation follows `WorldEnvironmentConfiguration`, `WorldEnvironmentService`, `
 Persistent building enables world autosave and the engine's shutdown save; disabling it opts that world out of the explicit save guarantee but does not delete or roll back blocks. Day/night and weather settings are shared world gamerules, not per-player overrides. Hazards are opt-in and empty by default; configured damage is applied through Bukkit's normal damage event. AetherForge does not generate worlds or apply changes to a running server.
 
 Duplicate YAML mappings lock the editor rather than selecting an entry. Unknown and unrelated YAML content remains preserved. The editor generates configuration files only.
+
+
+## Player Experience Studio
+
+The Player Experience Studio edits Aetheriam's \`accessibility\` and \`hud\` defaults. Accessibility supports the bundled \`en-US\`, \`es-ES\`, \`fr-FR\`, and \`de-DE\` locales plus the first-join tutorial toggle. HUD settings control the default sidebar state and refresh interval; Aetheriam enforces a minimum interval of 20 ticks.
+
+The editor follows Aetheriam's \`AccessibilitySettings\`, \`AccessibilityService\`, \`LocalizationCatalog\`, and \`CharacterHudService\` implementations. Per-player accessibility choices and HUD visibility remain stored in player persistent data and are not overwritten by server defaults.
+
+**Notification configuration limitation:** Aetheriam currently hard-codes notification history to 10 records per page and shows up to 3 unread records in the offline summary. The runtime does not read \`notifications.history-page-size\` or \`notifications.offline-summary-count\` from YAML. AetherForge preserves these values and reports the limitation rather than exposing controls that would have no effect.
+
+Duplicate roots or nested mappings lock the editor instead of choosing a value. Unknown settings and unrelated YAML remain preserved. AetherForge generates configuration files only; it does not apply changes to a running server.
