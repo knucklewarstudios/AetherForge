@@ -14,7 +14,7 @@ export function validateSocialCommunityConfiguration(content:string):ValidationI
  const roots=new Map<string,unknown>();const issues:ValidationIssue[]=[];
  for(const name of sections){
   const matches=doc.contents.items.filter(p=>isScalar(p.key)&&String(p.key.value)===name);
-  if(matches.length>1){issues.push(issue(name+"-duplicate-root,"+name+" appears more than once. Resolve duplicate roots manually before editing."));continue;}
+  if(matches.length>1){issues.push(issue(name+"-duplicate-root",name+" appears more than once. Resolve duplicate roots manually before editing."));continue;}
   if(!matches.length)continue;
   const duplicateKeys:string[]=[];duplicates(matches[0]?.value,name,duplicateKeys);
   if(duplicateKeys.length){issues.push(issue(name+"-duplicate-nested","Duplicate YAML mapping key(s): "+[...new Set(duplicateKeys)].join(", ")+". Resolve duplicates manually before editing."));continue;}
