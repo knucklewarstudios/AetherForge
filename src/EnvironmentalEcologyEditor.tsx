@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { Info, Leaf, Plus, Trash2 } from "lucide-react";
 import { deleteYamlValue, readYamlMapEntries, updateYamlValue } from "./config/yaml-edit";
 import type { ImportedConfigFile } from "./config/engine";
+import { validateEnvironmentalEcologyConfiguration } from "./config/environmental-ecology-validation";
 
 type Props = { file: ImportedConfigFile; onContentChange: (content: string) => void };
 type Mapping = Record<string, unknown>;
@@ -33,7 +34,7 @@ export default function EnvironmentalEcologyEditor({ file, onContentChange }: Pr
   const wildlife = useMemo(() => entries(content, ["environmental-ecology","wildlife-reactions"]), [content]);
   const populations = useMemo(() => entries(content, ["environmental-ecology","populations"]), [content]);
   const regions = useMemo(() => entries(content, ["exploration","regions"]), [content]);
-  const blocked = rootCount(content) > 1 || file.issues.some((issue) => issue.code === "yaml-parse");
+  const blocked = rootCount(content) > 1 || file.issues.some((issue) => issue.code === "yaml-parse") || validateEnvironmentalEcologyConfiguration(content).some((issue) => issue.code === "ecology-duplicate-root" || issue.code === "ecology-duplicate-nested");
   const hasSection = file.sections.some((section) => section.key === "environmental-ecology");
 
   function update(path: Array<string | number>, value: unknown) {
