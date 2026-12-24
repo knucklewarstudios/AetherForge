@@ -87,11 +87,14 @@ function validateStory(story: unknown, categoriesById: Map<string, string>, issu
 
   const sides = mapping(story["side-stories"]) ? story["side-stories"] : {};
   const sideGraph = new Map<string, string[]>();
+  const sideQuestIds = new Set<string>();
   for (const [id, raw] of Object.entries(sides)) {
     const path = `story.side-stories.${id}`;
     if (!mapping(raw)) { issues.push({ severity: "error", code: "story-side", section: "story", message: `${path} must be a mapping.` }); continue; }
     const questId = raw["quest-id"] ?? id;
     if (typeof questId !== "string" || categoriesById.get(questId) !== "SIDE") issues.push({ severity: "error", code: "story-side-quest", section: "story", message: `${path} must reference an existing SIDE quest.` });
+    else if (sideQuestIds.has(questId)) issues.push({ severity: "error", code: "story-side-duplicate", section: "story", message: `SIDE quest ${questId} is assigned to more than one side story.` });
+    else sideQuestIds.add(questId);
     const prerequisites = raw["requires-quests"] ?? [];
     if (!Array.isArray(prerequisites) || prerequisites.some((value) => typeof value !== "string")) {
       issues.push({ severity: "error", code: "story-prerequisite", section: "story", message: `${path}.requires-quests must be a list of quest IDs.` });
@@ -119,7 +122,7 @@ function validateStory(story: unknown, categoriesById: Map<string, string>, issu
     const path = `story.lore.${id}`;
     if (!mapping(raw)) { issues.push({ severity: "error", code: "story-lore", section: "story", message: `${path} must be a mapping.` }); continue; }
     addOrder(raw, path);
-    if (!text(raw.world) || !integer(raw.x, -30_000_000, 30_000_000) || !integer(raw.y, -2048, 2048) || !integer(raw.z, -30_000_000, 30_000_000)) issues.push({ severity: "error", code: "story-lore-location", section: "story", message: `${path} requires a world and integer x/y/z coordinates.` });
+    if (!text(raw.world) || !integer(raw.x, -2_147_483_647, 2_147_483_647) || !integer(raw.y, -2_147_483_647, 2_147_483_647) || !integer(raw.z, -2_147_483_647, 2_147_483_647)) issues.push({ severity: "error", code: "story-lore-location", section: "story", message: `${path} requires a world and integer x/y/z coordinates.` });
     else {
       const location = `${raw.world}:${raw.x}:${raw.y}:${raw.z}`;
       if (locations.has(location)) issues.push({ severity: "error", code: "story-lore-duplicate-location", section: "story", message: `Lore entries cannot share the same block location: ${location}.` });
