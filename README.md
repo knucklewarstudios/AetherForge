@@ -129,3 +129,10 @@ The Identity Studio edits Aetheriam's `identity.titles` and `identity.cosmetics`
 Validation follows `CharacterIdentityCatalog`, `CharacterIdentityService`, and `CharacterIdentityCommand`. It checks the exact supported mapping keys, ID format, display-name lengths, level range, equipment-slot allowlist, and material enum-name formatting. AetherForge does not guess Bukkit material availability: Aetheriam verifies that each material exists, is non-air, and is an item when it loads the catalog.
 
 Duplicate YAML mappings lock the editor rather than selecting an entry. The editor preserves unrelated sections and does not mutate player unlocks, selected titles, or equipped cosmetics; it generates configuration files only.
+
+
+## Social & Community Studio
+
+The Social & Community Studio edits Aetheriam's `party`, `guilds`, and `social` settings. It exposes party and guild member limits plus invitation lifetimes for parties, guilds, and friend requests. Party limits follow `PartyService` (2–16 members); guild limits follow `GuildService` (2–500 members); invitation lifetimes follow the party, guild, and social service constructors (10–86,400 seconds).
+
+The editor validates these runtime bounds, detects duplicate roots and nested mappings, and preserves unmodeled party settings such as reward radius and additional-member enemy damage. It does not modify existing parties, guild memberships, friend relationships, messages, or persisted player records. AetherForge generates configuration files only and does not apply settings to a running server.
