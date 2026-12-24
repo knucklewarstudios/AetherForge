@@ -28,3 +28,14 @@ The Import Center currently accepts individual `.yml` / `.yaml` files and ZIP ar
 The Export Center can download individual imported files or rebuild a ZIP package. This initial engine deliberately exports the original YAML text unchanged: it does not yet provide nested setting editors or rewrite values. That preserves comments, formatting, duplicate keys and unknown content while the version-aware nested schema is developed.
 
 The initial registry is sourced from `KnuckleWarStudios/Aetheriam/overlay/src/main/resources/config.yml` at revision `9d2a410f0a20d3fab5d9c94197df4602b9d59537`. It covers verified top-level section names only; it is not a complete nested schema. AetherForge remains a file-generation tool and does not connect to or apply changes to a running server.
+
+
+## Combat & Abilities visual editor
+
+The first source-backed visual editor is available from the Design Hub's Combat & Abilities category after a YAML file has been imported. It edits the combat rules, critical-strike settings, global cooldown, cast interruption, mana/stamina policy, core attribute scaling, and opt-in ability definitions.
+
+The editor and its validation rules are based on the maintained Aetheriam implementation at `KnuckleWarStudios/Aetheriam` revision `9d2a410f0a20d3fab5d9c94197df4602b9d59537`, including `CombatConfigurationValidator`, `CombatResourcePolicy`, `CoreAttributeScaling`, `AbilityConfiguration`, and `AbilityDefinition`.
+
+Changes are applied to the YAML document model, not to a running server. Existing comments and unrelated YAML mappings are retained. A duplicated mapping on the edited path blocks that edit instead of silently selecting one copy. The validation report checks the currently modeled combat and ability rules; complex profiles and other unmodeled sections are preserved and remain subject to Aetheriam's own startup validation.
+
+New ability entries begin with clearly identified starter values that can be adjusted in the editor. They are not server defaults. Ability IDs, required fields, resource types, targeting modes, and AREA radius requirements are checked before export.
