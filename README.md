@@ -19,7 +19,7 @@ The first milestone establishes the application shell, design system, dashboard,
 
 ## Status
 
-Early foundation — not yet connected to production Aetheriam schemas.
+Actively developed configuration workbench with source-backed Studios, YAML preservation, validation, and ZIP export. Supported nested schemas are added incrementally and remain tied to verified Aetheriam runtime behavior.
 
 ## Configuration engine foundation
 
