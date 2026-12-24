@@ -72,7 +72,7 @@ export default function EnvironmentalEcologyEditor({ file, onContentChange }: Pr
     if (!region.bounds || typeof region.bounds !== "object") { setError("The selected exploration region needs bounds before a creature population can use it."); return; }
     update(["environmental-ecology","populations",id], { region:regions[0][0],"entity-type":"SHEEP","spawn-medium":"LAND","maximum-population":12,"respawn-seconds":300,"minimum-group":1,"maximum-group":2,"activation-radius":64,"minimum-player-distance":20,biomes:[],"minimum-light":0,"maximum-light":15,"rare-spawn-chance":0.01,"rare-minimum-pressure":0.25,"rare-time-start":13000,"rare-time-end":23000,"rare-weather":"ANY","pressure-per-kill":0.05,"pressure-recovery-per-spawn":0.02,"maximum-respawn-delay-multiplier":4.0,"harvest-drop-amount":1,"rare-harvest-drop-amount":1 }); setPopulationId("");
   }
-  function patch(path: Array<string|number>, fields: Mapping, key: string, value: unknown) { update([...path,key], value); }
+  function patch(path: Array<string|number>, _fields: Mapping, key: string, value: unknown) { update([...path,key], value); }
   function commitList(path: Array<string|number>, value: string) { update(path, value.split(",").map((part) => part.trim()).filter(Boolean)); }
 
   if (!file.parseable || !hasSection) return null;
