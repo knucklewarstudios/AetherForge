@@ -18,21 +18,23 @@ import WorldSystemsStudio from "./WorldSystemsStudio";
 
 
 import EconomyStudio from "./EconomyStudio";
+import PlayerSystemsStudio from "./PlayerSystemsStudio";
 import AchievementEditor from "./AchievementEditor";
-import DeathRecoveryEditor from "./DeathRecoveryEditor";
-import CompanionEditor from "./CompanionEditor";
-import IdentityEditor from "./IdentityEditor";
 
-import SocialCommunityEditor from "./SocialCommunityEditor";
+
+
+
+
+
 import DatabasePersistenceEditor from "./DatabasePersistenceEditor";
-import ProfessionsCraftingEditor from "./ProfessionsCraftingEditor";
-import MountEditor from "./MountEditor";
+
+
 import NpcEditor from "./NpcEditor";
 
-import PlayerExperienceEditor from "./PlayerExperienceEditor";
-import CharacterDevelopmentEditor from "./CharacterDevelopmentEditor";
+
+
 import PresentationEditor from "./PresentationEditor";
-import EngineAdministrationEditor from "./EngineAdministrationEditor";
+
 import IntegrationCompatibilityEditor from "./IntegrationCompatibilityEditor";
 import SecurityModerationEditor from "./SecurityModerationEditor";
 import DeploymentRecoveryEditor from "./DeploymentRecoveryEditor";
@@ -177,7 +179,7 @@ export default function ConfigurationWorkbench({ mode }: { mode: "import" | "exp
           </div>
         </section>
 
-        {selectedFile && <><CombatEditor file={selectedFile} onContentChange={(content) => updateFileContent(selectedFile.path, content)} /><EquipmentEditor file={selectedFile} onContentChange={(content) => updateFileContent(selectedFile.path, content)} /><QuestStoryEditor file={selectedFile} onContentChange={(content) => updateFileContent(selectedFile.path, content)} /><WorldSystemsStudio file={selectedFile} onContentChange={(content) => updateFileContent(selectedFile.path, content)} /><EconomyStudio file={selectedFile} onContentChange={(content) => updateFileContent(selectedFile.path, content)} /><AchievementEditor file={selectedFile} onContentChange={(content) => updateFileContent(selectedFile.path, content)} /><DeathRecoveryEditor file={selectedFile} onContentChange={(content) => updateFileContent(selectedFile.path, content)} /><CompanionEditor file={selectedFile} onContentChange={(content) => updateFileContent(selectedFile.path, content)} /><IdentityEditor file={selectedFile} onContentChange={(content) => updateFileContent(selectedFile.path, content)} /><SocialCommunityEditor file={selectedFile} onContentChange={(content) => updateFileContent(selectedFile.path, content)} /><DatabasePersistenceEditor file={selectedFile} onContentChange={(content) => updateFileContent(selectedFile.path, content)} /><ProfessionsCraftingEditor file={selectedFile} onContentChange={(content) => updateFileContent(selectedFile.path, content)} /><MountEditor file={selectedFile} onContentChange={(content) => updateFileContent(selectedFile.path, content)} /><NpcEditor file={selectedFile} onContentChange={(content) => updateFileContent(selectedFile.path, content)} /><PlayerExperienceEditor file={selectedFile} onContentChange={(content) => updateFileContent(selectedFile.path, content)} /><CharacterDevelopmentEditor file={selectedFile} onContentChange={(content) => updateFileContent(selectedFile.path, content)} /><PresentationEditor file={selectedFile} onContentChange={(content) => updateFileContent(selectedFile.path, content)} /><EngineAdministrationEditor file={selectedFile} onContentChange={(content) => updateFileContent(selectedFile.path, content)} /><IntegrationCompatibilityEditor file={selectedFile} /><SecurityModerationEditor file={selectedFile} /><DeploymentRecoveryEditor file={selectedFile} /></>}
+        {selectedFile && <><CombatEditor file={selectedFile} onContentChange={(content) => updateFileContent(selectedFile.path, content)} /><EquipmentEditor file={selectedFile} onContentChange={(content) => updateFileContent(selectedFile.path, content)} /><QuestStoryEditor file={selectedFile} onContentChange={(content) => updateFileContent(selectedFile.path, content)} /><AchievementEditor file={selectedFile} onContentChange={(content) => updateFileContent(selectedFile.path, content)} /><WorldSystemsStudio file={selectedFile} onContentChange={(content) => updateFileContent(selectedFile.path, content)} /><EconomyStudio file={selectedFile} onContentChange={(content) => updateFileContent(selectedFile.path, content)} /><PlayerSystemsStudio file={selectedFile} onContentChange={(content) => updateFileContent(selectedFile.path, content)} /><DatabasePersistenceEditor file={selectedFile} onContentChange={(content) => updateFileContent(selectedFile.path, content)} /><NpcEditor file={selectedFile} onContentChange={(content) => updateFileContent(selectedFile.path, content)} /><PresentationEditor file={selectedFile} onContentChange={(content) => updateFileContent(selectedFile.path, content)} /><IntegrationCompatibilityEditor file={selectedFile} /><SecurityModerationEditor file={selectedFile} /><DeploymentRecoveryEditor file={selectedFile} /></>}
 
         <section className="validation-panel">
           <div className="config-browser-heading"><div><div className="eyebrow">PRE-EXPORT CHECKS</div><h2>Validation report</h2></div><div className="validation-totals"><span>{errorCount} errors</span><span>{warningCount} warnings</span></div></div>
