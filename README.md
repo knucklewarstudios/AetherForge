@@ -260,3 +260,11 @@ The Studio does not schedule restarts, create backups, inspect live server state
 Configuration import and ZIP export validate every YAML file path as a relative package path. Absolute paths, drive-qualified paths, empty path segments, dot segments, and parent-directory traversal are rejected. Windows separators are normalized to forward slashes before the path is retained.
 
 Import and export also reject case-insensitive path collisions. This prevents two selected files from silently replacing one another in the workspace or producing a ZIP whose entries overwrite on common case-insensitive filesystems. Existing YAML text, comments, duplicate YAML keys, and unrecognized configuration sections remain preserved; this check applies to package paths, not to YAML content.
+
+## Mob Nameplates & Display Studio
+
+The Mob Nameplates & Display Studio is a read-only runtime review shown alongside imported exploration settings. It documents Aetheriam's maintained `MobNameplateService` and `MobNameplateRules`: loaded living mobs (excluding players and armor stands) receive native overhead names showing regional recommended level, display name, and current/maximum health. Mobs outside configured exploration regions use level 1. Existing custom names are used when present; otherwise, the entity type is formatted as a readable name. The display refreshes every 10 ticks and does not spawn additional entities.
+
+The service restores the original custom name and visibility when an entity dies, is removed, its chunk unloads, or the plugin shuts down. The current runtime exposes no mob-nameplate YAML settings, so this Studio intentionally provides no editable controls. Exploration region recommended levels remain editable in World Exploration Studio and are the source of regional nameplate levels.
+
+AetherForge reviews configuration and runtime contracts only; it does not modify loaded entities or apply changes to a running server.
