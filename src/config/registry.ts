@@ -43,7 +43,7 @@ export const CONFIG_SECTIONS: ConfigSection[] = [
   { key: "guilds", label: "Guilds", description: "Persistent player guilds", category: "Player Systems" },
   { key: "social", label: "Social", description: "Friend and direct-message settings", category: "Player Systems" },
   { key: "dungeons", label: "Dungeons", description: "Dungeon definitions and instances", category: "World Systems" },
-  { key: "environmental-ecology", label: "Environmental Ecology", description: "Configured resources and wildlife", category: "World Systems" },
+  { key: "environmental-ecology", label: "Environmental Ecology", description: "Resource nodes, puzzles, wildlife reactions, and regional creature populations", category: "World Systems" },
   { key: "exploration", label: "Exploration", description: "Regions and discovery rewards", category: "World Systems" },
   { key: "professions", label: "Professions", description: "Gathering and crafting professions", category: "Player Systems" },
   { key: "crafting", label: "Crafting", description: "Custom recipe definitions", category: "Equipment" },
