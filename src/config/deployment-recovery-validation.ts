@@ -79,7 +79,7 @@ export function validateDeploymentRecoveryDescriptor(
     }
   }
 
-  if (typeof descriptor.version !== "string" || !/^\\d+\\.\\d+\\.\\d+$/.test(descriptor.version)) {
+  if (typeof descriptor.version !== "string" || !/^\d+\.\d+\.\d+$/.test(descriptor.version)) {
     findings.push(issue("deployment-version-format", "Aetheriam release versions must use numeric major.minor.patch semantic versioning."));
   }
 
