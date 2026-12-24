@@ -13,6 +13,7 @@ import { validateIdentityConfiguration } from "./identity-validation";
 import { validateSocialCommunityConfiguration } from "./social-community-validation";
 import { validateDatabasePersistenceConfiguration } from "./database-persistence-validation";
 import { validateProfessionsCraftingConfiguration } from "./professions-crafting-validation";
+import { validateMountConfiguration } from "./mount-validation";
 
 export type IssueSeverity = "error" | "warning" | "info";
 export type ValidationIssue = {
@@ -132,6 +133,7 @@ export function validateImportedFiles(files: ImportedConfigFile[]): ValidationIs
         ...validateSocialCommunityConfiguration(file.content),
         ...validateDatabasePersistenceConfiguration(file.content),
         ...validateProfessionsCraftingConfiguration(file.content),
+        ...validateMountConfiguration(file.content),
       ] : []),
     ];
     return findings.map((issue) => ({
