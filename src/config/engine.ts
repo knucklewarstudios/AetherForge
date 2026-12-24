@@ -22,6 +22,7 @@ import { validateCharacterDevelopmentConfiguration } from "./character-developme
 import { validatePresentationConfiguration } from "./presentation-validation";
 import { validateEngineAdministrationConfiguration } from "./engine-administration-validation";
 import { validatePluginDescriptor } from "./integration-compatibility-validation";
+import { validateModerationSecurityDescriptor } from "./security-moderation-validation";
 
 export type IssueSeverity = "error" | "warning" | "info";
 export type ValidationIssue = {
@@ -150,6 +151,7 @@ export function validateImportedFiles(files: ImportedConfigFile[]): ValidationIs
         ...validatePresentationConfiguration(file.content),
         ...validateEngineAdministrationConfiguration(file.content),
         ...validatePluginDescriptor(file),
+        ...validateModerationSecurityDescriptor(file),
       ] : []),
     ];
     return findings.map((issue) => ({
