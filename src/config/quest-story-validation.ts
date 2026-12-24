@@ -138,7 +138,7 @@ export function validateQuestStoryConfiguration(content: string): ValidationIssu
   if (document.errors.length > 0) return issues;
   const root = document.toJS() as Mapping | null;
   if (!mapping(root)) return issues;
-  const rootEntries = isMap(document.contents) ? document.contents.items.filter((pair) => isScalar(pair.key)).map((pair) => String(pair.key.value)) : [];
+  const rootEntries = isMap(document.contents) ? document.contents.items.filter((pair) => isScalar(pair.key)).map((pair) => String(pair.key)) : [];
   for (const key of ["quests", "story"]) if (rootEntries.filter((entry) => entry === key).length > 1) {
     issues.push({ severity: "error", code: "quest-story-duplicate-root", section: key, message: `Duplicate top-level ${key}: mappings are preserved, but the Quests & Story editor and validation are locked until the duplicate is resolved manually.` });
     return issues;
@@ -147,7 +147,7 @@ export function validateQuestStoryConfiguration(content: string): ValidationIssu
   if (isMap(document.contents)) {
     for (const pair of document.contents.items) {
       if (!isScalar(pair.key)) continue;
-      const key = String(pair.key.value);
+      const key = String(pair.key);
       if (key === "quests" || key === "story") collectDuplicatePaths(pair.value, key, duplicates);
     }
   }
