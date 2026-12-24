@@ -29,7 +29,7 @@ export default function PlayerExperienceEditor({ file, onContentChange }: Props)
   const validation = useMemo(() => validatePlayerExperienceConfiguration(content), [content]);
   const relevant = ["accessibility", "hud", "notifications"];
   const hasSection = file.sections.some(section => relevant.includes(section.key));
-  const blocked = !file.parseable || validation.some(value => value.code.includes("duplicate"));
+  const blocked = !file.parseable || validation.some(value => value.code.includes("duplicate") || value.code.endsWith("-root"));
   const accessibility = object(roots.find(([key]) => key === "accessibility")?.[1]);
   const hud = object(roots.find(([key]) => key === "hud")?.[1]);
   const notifications = object(roots.find(([key]) => key === "notifications")?.[1]);
