@@ -136,3 +136,12 @@ Duplicate YAML mappings lock the editor rather than selecting an entry. The edit
 The Social & Community Studio edits Aetheriam's `party`, `guilds`, and `social` settings. It exposes party and guild member limits plus invitation lifetimes for parties, guilds, and friend requests. Party limits follow `PartyService` (2–16 members); guild limits follow `GuildService` (2–500 members); invitation lifetimes follow the party, guild, and social service constructors (10–86,400 seconds).
 
 The editor validates these runtime bounds, detects duplicate roots and nested mappings, and preserves unmodeled party settings such as reward radius and additional-member enemy damage. It does not modify existing parties, guild memberships, friend relationships, messages, or persisted player records. AetherForge generates configuration files only and does not apply settings to a running server.
+
+
+## Database & Persistence Studio
+
+The Database & Persistence Studio edits Aetheriam's SQLite `database` settings: database filename, busy timeout in milliseconds, and SQLite synchronous mode. It follows the maintained `DatabaseConfigurationValidator` and `ConfigurationManager` implementation in Aetheriam.
+
+The filename must contain 1–120 letters, digits, dots, underscores, or hyphens, begin with a letter or digit, and must not contain consecutive dots or directory separators. Busy timeout is an exact whole number from 100 to 60,000 milliseconds (default 5,000). Synchronous mode accepts FULL, NORMAL, OFF, or EXTRA (default NORMAL). Unknown database keys are reported because Aetheriam's strict database schema does not accept them.
+
+Duplicate database roots or nested mappings lock the editor rather than selecting a value silently. The editor changes imported YAML only; it does not connect to SQLite, migrate data, alter database files, or apply changes to a running server.
