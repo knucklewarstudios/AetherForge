@@ -3,13 +3,13 @@ import { Hammer, Info, Plus, Trash2 } from "lucide-react";
 import { deleteYamlValue, readYamlMapEntries, updateYamlValue } from "./config/yaml-edit";
 import type { ImportedConfigFile } from "./config/engine";
 import { validateProfessionsCraftingConfiguration } from "./config/professions-crafting-validation";
-type Props = { file: ImportedConfigFile; onContentChange: (content: string) => void };
+type Props = { file: ImportedConfigFile; onContentChange: (content: string) => void; mode?: "professions" | "crafting" | "both" };
 type Obj = Record<string, unknown>;
 const obj = (v: unknown): Obj => v !== null && typeof v === "object" && !Array.isArray(v) ? v as Obj : {};
 function entries(content: string, path: Array<string | number>): Array<[string, unknown]> { try { return readYamlMapEntries(content, path); } catch { return []; } }
 function Field({ label, children, hint }: { label: string; children: React.ReactNode; hint?: string }) { return <label className="ecology-field"><span>{label}{hint && <small>{hint}</small>}</span>{children}</label>; }
 const idPattern = /^[a-z0-9][a-z0-9_-]{1,63}$/;
-export default function ProfessionsCraftingEditor({ file, onContentChange }: Props) {
+export default function ProfessionsCraftingEditor({ file, onContentChange, mode = "both" }: Props) {
   const [professionId, setProfessionId] = useState("");
   const [recipeId, setRecipeId] = useState("");
   const [error, setError] = useState("");
@@ -18,9 +18,21 @@ export default function ProfessionsCraftingEditor({ file, onContentChange }: Pro
   const recipes = useMemo(() => entries(content, ["crafting", "recipes"]), [content]);
   const rootEntries = useMemo(() => entries(content, []), [content]);
   const validation = useMemo(() => validateProfessionsCraftingConfiguration(content), [content]);
-  const blocked = !file.parseable || rootEntries.filter(([k]) => k === "professions").length > 1 || rootEntries.filter(([k]) => k === "crafting").length > 1 || validation.some(x => x.code.includes("duplicate"));
-  const hasProfession = file.sections.some(x => x.key === "professions");
-  const hasCrafting = file.sections.some(x => x.key === "crafting");
+  const duplicateProfessionRoot = rootEntries.filter(([k]) => k === "professions").length > 1;
+  const duplicateCraftingRoot = rootEntries.filter(([k]) => k === "crafting").length > 1;
+  const relevantNestedDuplicate = validation.some((issue) => issue.code.includes("duplicate") && (
+    mode === "both"
+    || (mode === "professions" && issue.message.toLowerCase().includes("professions"))
+    || (mode === "crafting" && issue.message.toLowerCase().includes("crafting"))
+  ));
+  const blocked = !file.parseable
+    || (mode !== "crafting" && duplicateProfessionRoot)
+    || (mode !== "professions" && duplicateCraftingRoot)
+    || relevantNestedDuplicate;
+  const hasProfession = mode !== "crafting" && file.sections.some(x => x.key === "professions");
+  const hasCrafting = mode !== "professions" && file.sections.some(x => x.key === "crafting");
+  const showProfessions = mode !== "crafting" && hasProfession;
+  const showCrafting = mode !== "professions" && hasCrafting;
   function update(path: Array<string | number>, value: unknown) { try { onContentChange(updateYamlValue(content, path, value)); setError(""); } catch (e) { setError(e instanceof Error ? e.message : "The setting could not be updated."); } }
   function remove(path: Array<string | number>) { try { onContentChange(deleteYamlValue(content, path)); setError(""); } catch (e) { setError(e instanceof Error ? e.message : "The setting could not be removed."); } }
   function addProfession() {
@@ -35,13 +47,13 @@ export default function ProfessionsCraftingEditor({ file, onContentChange }: Pro
     update(["crafting", "recipes", id], { type: "SHAPED", result: "IRON_AXE", amount: 1, shape: ["II", "IS", " S"], ingredients: { I: "IRON_INGOT", S: "STICK" }, "discover-on-gather": ["IRON_ORE"], profession: "", "experience-reward": 5 });
     setRecipeId("");
   }
-  if (!hasProfession && !hasCrafting) return null;
+  if (!showProfessions && !showCrafting) return null;
   return <div className="ecology-editor">
-    <div className="ecology-heading"><div className="ecology-heading-icon"><Hammer size={22}/></div><div><div className="eyebrow">PLAYER SYSTEMS STUDIO</div><h2>Professions & crafting studio</h2><p>Configure independent profession progression and player-discovered custom recipes.</p></div></div>
+    <div className="ecology-heading"><div className="ecology-heading-icon"><Hammer size={22}/></div><div><div className="eyebrow">{mode === "crafting" ? "EQUIPMENT STUDIO" : "PLAYER SYSTEMS STUDIO"}</div><h2>{mode === "crafting" ? "Custom crafting recipes" : mode === "professions" ? "Profession progression" : "Professions & crafting studio"}</h2><p>{mode === "crafting" ? "Configure player-discovered custom recipes and their ingredients, rewards, and profession links." : mode === "professions" ? "Configure gathering and crafting profession progression, mastery, materials, and rewards." : "Configure independent profession progression and player-discovered custom recipes."}</p></div></div>
     <div className="ecology-source-note"><Info size={15}/><span>Verified against Aetheriam's ProfessionConfiguration, ProfessionDefinition, CraftingRecipeDefinition and ProfessionRules. Material names are checked for Bukkit enum formatting here; Paper validates actual materials and recipe stack limits at startup. Custom recipes require discovery materials. Vanilla recipes are never gated.</span></div>
     {blocked ? <div className="ecology-blocked"><Info size={19}/><div><strong>Studio locked: duplicate or invalid YAML</strong><p>Resolve YAML syntax errors or duplicate professions/crafting mappings manually. Both entries remain preserved; the editor will not choose which mapping the server should load.</p></div></div> : <>
       {error && <div className="ecology-error">{error}</div>}
-      {hasProfession && <section className="ecology-panel"><div className="ecology-panel-heading"><div><h3>Profession definitions</h3><p>{professions.length} profession(s). Gathering professions require block materials; crafting professions track configured craft result materials.</p></div></div>
+      {showProfessions && <section className="ecology-panel"><div className="ecology-panel-heading"><div><h3>Profession definitions</h3><p>{professions.length} profession(s). Gathering professions require block materials; crafting professions track configured craft result materials.</p></div></div>
         <div className="ecology-create-row"><input value={professionId} onChange={e => setProfessionId(e.currentTarget.value)} placeholder="woodcutting" aria-label="New profession ID"/><button className="primary-button" onClick={addProfession}><Plus size={15}/> Add profession</button></div>
         {professions.map(([id, raw]) => { const f = obj(raw), base = ["professions", "definitions", id] as Array<string | number>; return <article className="ecology-card" key={id}>
           <div className="ecology-card-title"><strong>{id}</strong><button className="ecology-remove" onClick={() => remove(base)}><Trash2 size={14}/> Remove</button></div>
@@ -56,7 +68,7 @@ export default function ProfessionsCraftingEditor({ file, onContentChange }: Pro
           </div>
         </article>; })}
       </section>}
-      {hasCrafting && <section className="ecology-panel"><div className="ecology-panel-heading"><div><h3>Custom recipe definitions</h3><p>{recipes.length} recipe(s). Recipes are unlocked per player after gathering one of their discovery materials.</p></div></div>
+      {showCrafting && <section className="ecology-panel"><div className="ecology-panel-heading"><div><h3>Custom recipe definitions</h3><p>{recipes.length} recipe(s). Recipes are unlocked per player after gathering one of their discovery materials.</p></div></div>
         <div className="ecology-create-row"><input value={recipeId} onChange={e => setRecipeId(e.currentTarget.value)} placeholder="reinforced-hatchet" aria-label="New recipe ID"/><button className="primary-button" onClick={addRecipe}><Plus size={15}/> Add recipe</button></div>
         {recipes.map(([id, raw]) => { const f = obj(raw), base = ["crafting", "recipes", id] as Array<string | number>; return <article className="ecology-card" key={id}>
           <div className="ecology-card-title"><strong>{id}</strong><button className="ecology-remove" onClick={() => remove(base)}><Trash2 size={14}/> Remove</button></div>
