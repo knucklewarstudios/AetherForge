@@ -3,6 +3,7 @@ import { isMap, isScalar, parseDocument } from "yaml";
 import { CONFIG_SECTIONS, getConfigSection } from "./registry";
 import { validateCombatConfiguration } from "./combat-validation";
 import { validateEquipmentConfiguration } from "./equipment-validation";
+import { validateQuestStoryConfiguration } from "./quest-story-validation";
 
 export type IssueSeverity = "error" | "warning" | "info";
 export type ValidationIssue = {
@@ -112,6 +113,7 @@ export function validateImportedFiles(files: ImportedConfigFile[]): ValidationIs
       ...(file.parseable ? [
         ...validateCombatConfiguration(file.content),
         ...validateEquipmentConfiguration(file.content),
+        ...validateQuestStoryConfiguration(file.content),
       ] : []),
     ];
     return findings.map((issue) => ({
