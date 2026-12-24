@@ -129,3 +129,13 @@ The Identity Studio edits Aetheriam's `identity.titles` and `identity.cosmetics`
 Validation follows `CharacterIdentityCatalog`, `CharacterIdentityService`, and `CharacterIdentityCommand`. It checks the exact supported mapping keys, ID format, display-name lengths, level range, equipment-slot allowlist, and material enum-name formatting. AetherForge does not guess Bukkit material availability: Aetheriam verifies that each material exists, is non-air, and is an item when it loads the catalog.
 
 Duplicate YAML mappings lock the editor rather than selecting an entry. The editor preserves unrelated sections and does not mutate player unlocks, selected titles, or equipped cosmetics; it generates configuration files only.
+
+## World Environment Studio
+
+The World Environment Studio edits Aetheriam's `world-environment` configuration: shared defaults for persistent building/autosave, day-night cycle and weather cycle; per-world overrides; season length; and opt-in cuboid environmental hazards. World overrides may omit individual values to inherit the configured defaults. The seasonal calendar follows each world's saved in-game time and rotates through Spring, Summer, Autumn and Winter.
+
+Validation follows `WorldEnvironmentConfiguration`, `WorldEnvironmentService`, `WorldEnvironmentRules`, and `WorldHazard`. Season length is 1–365 in-game days. World names are 1–64 characters. Hazard IDs use 2–64 lowercase letters, numbers, underscores, or hyphens. Hazard bounds are inclusive 32-bit block coordinates and must be ordered on each axis. Damage must be finite and greater than 0 through 1,000; intervals are 20–1,000,000 ticks.
+
+Persistent building enables world autosave and the engine's shutdown save; disabling it opts that world out of the explicit save guarantee but does not delete or roll back blocks. Day/night and weather settings are shared world gamerules, not per-player overrides. Hazards are opt-in and empty by default; configured damage is applied through Bukkit's normal damage event. AetherForge does not generate worlds or apply changes to a running server.
+
+Duplicate YAML mappings lock the editor rather than selecting an entry. Unknown and unrelated YAML content remains preserved. The editor generates configuration files only.
