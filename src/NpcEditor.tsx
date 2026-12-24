@@ -41,7 +41,6 @@ export default function NpcEditor({ file, onContentChange }: Props) {
   }
   if (!hasSection) return null;
   const services = ["SHOP", "CRAFTING", "TRAINING", "QUEST", "CUSTOM"];
-  const entityTypes = ["VILLAGER","WANDERING_TRADER","IRON_GOLEM","PLAYER","ZOMBIE","SKELETON","PIGLIN","ALLAY","CAT","WOLF","HORSE","ARMOR_STAND"];
   return <div className="ecology-editor">
     <div className="ecology-heading"><div className="ecology-heading-icon"><Users size={22}/></div><div><div className="eyebrow">QUESTS & STORY STUDIO</div><h2>NPCs & Dialogue studio</h2><p>Configure persistent characters, daily movement schedules, branching dialogue, reputation gates, remembered facts, and service links.</p></div></div>
     <div className="ecology-source-note"><Info size={15}/><span>Verified against Aetheriam's NpcConfiguration, NpcDefinition, NpcRules, and NpcService. Schedules use Minecraft world time (0–23,999). Bukkit validates entity types at server startup; the editor does not assume every Bukkit version supports every entity.</span></div>
