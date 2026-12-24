@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { AlertTriangle, Check, Gem, Info, Plus, Shield, Trash2, Wrench } from "lucide-react";
+import { AlertTriangle, Check, Gem, Plus, Shield, Trash2, Wrench } from "lucide-react";
 import { deleteYamlValue, readYamlMapEntries, readYamlValue, updateYamlValue } from "./config/yaml-edit";
 import type { ImportedConfigFile } from "./config/engine";
 
@@ -44,9 +44,6 @@ export default function EquipmentEditor({ file, onContentChange }: Props) {
   const root = object(readSafe(content, ["equipment"]));
   const items = useMemo(() => readSafeEntries(content, ["equipment", "items"]), [content]);
   const progression = object(root.progression);
-  const prefixes = readSafeEntries(content, ["equipment", "progression", "prefixes"]);
-  const suffixes = readSafeEntries(content, ["equipment", "progression", "suffixes"]);
-  const gems = readSafeEntries(content, ["equipment", "progression", "gems"]);
   const enchantments = readSafeEntries(content, ["equipment", "progression", "enchantments"]);
   const costs = readSafeEntries(content, ["equipment", "progression", "upgrade-costs"]);
 
