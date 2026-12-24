@@ -89,8 +89,9 @@ export default function PresentationEditor({ file, onContentChange }: Props) {
         </div>
       </section>
       <section className="ecology-panel"><PanelHeading title="Combat music" description="This track takes priority over ambient and location music while the player is in combat."/>
-        {trackFields("combat", undefined, music.combat)}
-        <div className="ecology-card-title"><span>Combat track is optional; remove it to disable combat music.</span><button className="ecology-remove" onClick={() => remove(["presentation","music","combat"])}><Trash2 size={14}/> Remove track</button></div>
+        {music.combat ? <>{trackFields("combat", undefined, music.combat)}
+          <div className="ecology-card-title"><span>Combat track is optional; remove it to disable combat music.</span><button className="ecology-remove" onClick={() => remove(["presentation","music","combat"])}><Trash2 size={14}/> Remove track</button></div>
+        </> : <button className="primary-button" onClick={() => update(["presentation","music","combat"], { sound: "aetheriam:music.combat", volume: 1, pitch: 1 })}><Plus size={15}/> Add combat track</button>}
       </section>
       {(["ambient","events"] as const).map(section => {
         const rows = section === "ambient" ? ambient : events;
