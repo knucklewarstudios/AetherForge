@@ -147,5 +147,117 @@ export function validateCombatConfiguration(content: string): ValidationIssue[] 
     if (!isMap(document.getIn(["abilities"], true))) add(issues, "abilities", "must be a configuration section");
     else validateAbilities(issues, entries(abilities));
   }
+  validateSkillTrees(issues, root.filter(([key]) => key === "skill-trees"), abilitySections.length === 1 ? entries(abilitySections[0][1]).map(([id]) => id) : []);
+  validateStatusEffects(issues, root.filter(([key]) => key === "status-effects"));
   return issues;
+}
+
+
+function validateSkillTrees(issues: ValidationIssue[], roots: Array<[string, unknown]>, abilityIds: string[]) {
+  if (roots.length > 1) {
+    add(issues, "skill-trees", "top-level section is duplicated; resolve it before editing skill trees");
+    return;
+  }
+  if (!roots.length) return;
+  const root = roots[0][1];
+  if (!isMap(root)) { add(issues, "skill-trees", "must be a configuration section"); return; }
+  for (const [treeId, rawTree] of entries(root)) {
+    const path = `skill-trees.${treeId}`;
+    if (!/^[a-z0-9][a-z0-9_.-]{0,63}$/.test(treeId)) add(issues, path, "tree ID must contain 1–64 lowercase letters, numbers, dots, underscores, or hyphens");
+    if (!isMap(rawTree)) { add(issues, path, "must be a configuration section"); continue; }
+    const nodeEntries = entries(rawTree);
+    if (!nodeEntries.length) add(issues, path, "must define at least one node");
+    const nodes = new Map<string, Set<string>>();
+    const abilityOwners = new Set<string>();
+    for (const [nodeId, rawNode] of nodeEntries) {
+      const nodePath = `${path}.${nodeId}`;
+      if (!/^[a-z0-9][a-z0-9_.-]{0,63}$/.test(nodeId)) add(issues, nodePath, "node ID must contain 1–64 lowercase letters, numbers, dots, underscores, or hyphens");
+      if (!isMap(rawNode)) { add(issues, nodePath, "must be a configuration section"); continue; }
+      const fields = entries(rawNode);
+      const values = normalizedValues(fields, nodePath, issues);
+      for (const [key] of fields) if (!["ability", "required-level", "prerequisites"].includes(key.toLowerCase())) add(issues, `${nodePath}.${key}`, "is not a supported skill-tree node setting");
+      for (const key of ["ability", "required-level", "prerequisites"]) if (!values.has(key)) add(issues, `${nodePath}.${key}`, "is required");
+      const ability = unwrap(values.get("ability"));
+      if (typeof ability !== "string" || !ability.trim()) add(issues, `${nodePath}.ability`, "must be a non-empty configured ability ID");
+      else {
+        if (!abilityIds.includes(ability)) add(issues, `${nodePath}.ability`, `references unknown ability '${ability}'`);
+        if (abilityOwners.has(ability)) add(issues, `${nodePath}.ability`, "an ability may only be assigned to one node per skill tree");
+        abilityOwners.add(ability);
+      }
+      checkNumber(issues, `${nodePath}.required-level`, values.get("required-level"), n => Number.isInteger(n) && n >= 1 && n <= 100, "must be a whole number from 1 to 100");
+      const rawPrerequisites = unwrap(values.get("prerequisites"));
+      const prerequisites = new Set<string>();
+      if (!Array.isArray(rawPrerequisites)) add(issues, `${nodePath}.prerequisites`, "must be a YAML list (use [] when there are none)");
+      else for (const prerequisite of rawPrerequisites) {
+        if (typeof prerequisite !== "string" || !prerequisite.trim()) add(issues, `${nodePath}.prerequisites`, "must contain only non-empty node IDs");
+        else if (prerequisites.has(prerequisite)) add(issues, `${nodePath}.prerequisites`, `contains duplicate prerequisite '${prerequisite}'`);
+        else prerequisites.add(prerequisite);
+      }
+      if (prerequisites.has(nodeId)) add(issues, `${nodePath}.prerequisites`, "a node cannot depend on itself");
+      nodes.set(nodeId, prerequisites);
+    }
+    for (const [nodeId, prerequisites] of nodes) for (const prerequisite of prerequisites) if (!nodes.has(prerequisite)) add(issues, `${path}.${nodeId}.prerequisites`, `references unknown node '${prerequisite}'`);
+    const visiting = new Set<string>(), visited = new Set<string>();
+    const visit = (id: string): boolean => {
+      if (visiting.has(id)) return false;
+      if (visited.has(id)) return true;
+      visiting.add(id);
+      for (const dependency of nodes.get(id) ?? []) if (nodes.has(dependency) && !visit(dependency)) return false;
+      visiting.delete(id); visited.add(id); return true;
+    };
+    for (const id of nodes.keys()) if (!visit(id)) { add(issues, path, "contains a prerequisite cycle"); break; }
+  }
+}
+
+function validateStatusEffects(issues: ValidationIssue[], roots: Array<[string, unknown]>) {
+  if (roots.length > 1) {
+    add(issues, "status-effects", "top-level section is duplicated; resolve it before editing status effects");
+    return;
+  }
+  if (!roots.length) return;
+  const root = roots[0][1];
+  if (!isMap(root)) { add(issues, "status-effects", "must be a configuration section"); return; }
+  const rootFields = entries(root);
+  const rootValues = normalizedValues(rootFields, "status-effects", issues);
+  for (const [key] of rootFields) if (!["definitions", "periodic"].includes(key.toLowerCase())) add(issues, `status-effects.${key}`, "is not a supported setting");
+  const definitions = rootValues.get("definitions");
+  const definitionIds = new Set<string>();
+  if (definitions !== undefined && !isMap(definitions)) add(issues, "status-effects.definitions", "must be a configuration section");
+  for (const [id, raw] of entries(definitions)) {
+    const path = `status-effects.definitions.${id}`;
+    if (!/^[a-z0-9][a-z0-9_.-]{0,63}$/.test(id)) add(issues, path, "effect ID must contain 1–64 lowercase letters, numbers, dots, underscores, or hyphens");
+    if (id === "stun") add(issues, path, "'stun' is built-in and cannot be overridden");
+    if (!isMap(raw)) { add(issues, path, "must be a configuration section"); continue; }
+    definitionIds.add(id);
+    const fields = entries(raw), values = normalizedValues(fields, path, issues);
+    for (const [key] of fields) if (!["category", "stacking-policy", "maximum-stacks"].includes(key.toLowerCase())) add(issues, `${path}.${key}`, "is not a supported status-effect setting");
+    for (const key of ["category", "stacking-policy"]) if (!values.has(key)) add(issues, `${path}.${key}`, "is required");
+    const category = String(unwrap(values.get("category")) ?? "").toUpperCase();
+    const policy = String(unwrap(values.get("stacking-policy")) ?? "").toUpperCase();
+    if (values.has("category") && !["BENEFICIAL", "HARMFUL", "CROWD_CONTROL"].includes(category)) add(issues, `${path}.category`, "must be BENEFICIAL, HARMFUL, or CROWD_CONTROL");
+    if (values.has("stacking-policy") && !["REFRESH_DURATION", "REPLACE_IF_STRONGER", "STACK_INTENSITY", "IGNORE"].includes(policy)) add(issues, `${path}.stacking-policy`, "must be REFRESH_DURATION, REPLACE_IF_STRONGER, STACK_INTENSITY, or IGNORE");
+    checkNumber(issues, `${path}.maximum-stacks`, values.get("maximum-stacks"), n => Number.isInteger(n) && n >= 1 && (policy === "STACK_INTENSITY" || n === 1), "must be a positive whole number; values above 1 require STACK_INTENSITY");
+  }
+  const periodic = rootValues.get("periodic");
+  if (periodic !== undefined && !isMap(periodic)) add(issues, "status-effects.periodic", "must be a configuration section");
+  for (const [id, raw] of entries(periodic)) {
+    const path = `status-effects.periodic.${id}`;
+    if (!/^[a-z0-9][a-z0-9_.-]{0,63}$/.test(id)) add(issues, path, "effect ID must contain 1–64 lowercase letters, numbers, dots, underscores, or hyphens");
+    if (!isMap(raw)) { add(issues, path, "must be a configuration section"); continue; }
+    if (!definitionIds.has(id)) add(issues, path, "must reference an ID in status-effects.definitions");
+    const fields = entries(raw), values = normalizedValues(fields, path, issues);
+    const required = ["action", "interval-ticks", "amount-per-pulse"];
+    const optional = ["potency-scale", "stack-scale", "maximum-amount-per-pulse", "damage-type"];
+    for (const key of required) if (!values.has(key)) add(issues, `${path}.${key}`, "is required");
+    for (const [key] of fields) if (![...required, ...optional].includes(key.toLowerCase())) add(issues, `${path}.${key}`, "is not a supported periodic status-effect setting");
+    const action = String(unwrap(values.get("action")) ?? "").toUpperCase();
+    if (values.has("action") && !["DAMAGE", "HEAL"].includes(action)) add(issues, `${path}.action`, "must be DAMAGE or HEAL");
+    checkNumber(issues, `${path}.interval-ticks`, values.get("interval-ticks"), n => Number.isInteger(n) && n >= 1, "must be a positive whole number of ticks");
+    checkNumber(issues, `${path}.amount-per-pulse`, values.get("amount-per-pulse"), n => n > 0, "must be a positive finite number");
+    checkNumber(issues, `${path}.potency-scale`, values.get("potency-scale"), n => n >= 0, "must be finite and non-negative");
+    checkNumber(issues, `${path}.stack-scale`, values.get("stack-scale"), n => n >= 0, "must be finite and non-negative");
+    checkNumber(issues, `${path}.maximum-amount-per-pulse`, values.get("maximum-amount-per-pulse"), n => n > 0 && n >= Number(unwrap(values.get("amount-per-pulse")) ?? 0), "must be positive and at least amount-per-pulse");
+    const damageType = String(unwrap(values.get("damage-type")) ?? "PHYSICAL").toUpperCase();
+    if (values.has("damage-type") && !["PHYSICAL", "MAGICAL", "TRUE"].includes(damageType)) add(issues, `${path}.damage-type`, "must be PHYSICAL, MAGICAL, or TRUE");
+  }
 }
