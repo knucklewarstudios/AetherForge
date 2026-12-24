@@ -50,7 +50,7 @@ export default function AchievementEditor({ file, onContentChange }: Props) {
       return;
     }
     update(["achievements", period, id], {
-      title: id.replace(/[-_]/g, " ").replace(/\\b\\w/g, (letter) => letter.toUpperCase()),
+      title: id.replace(/[-_]/g, " ").replace(/\b\w/g, (letter) => letter.toUpperCase()),
       description: "Describe the achievement objective.",
       category: "COMBAT", objective: "KILL", target: "*",
       "required-progress": 1, "currency-reward": 1, "currency-id": "gold",
