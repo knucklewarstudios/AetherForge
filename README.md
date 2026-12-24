@@ -200,3 +200,11 @@ The editor follows Aetheriam's `AccessibilitySettings`, `AccessibilityService`, 
 **Notification configuration limitation:** Aetheriam currently hard-codes notification history to 10 records per page and shows up to 3 unread records in the offline summary. The runtime does not read `notifications.history-page-size` or `notifications.offline-summary-count` from YAML. AetherForge preserves these values and reports the limitation rather than exposing controls that would have no effect.
 
 Duplicate roots or nested mappings lock the editor instead of choosing a value. Unknown settings and unrelated YAML remain preserved. AetherForge generates configuration files only; it does not apply changes to a running server.
+
+## Presentation Studio
+
+The Presentation Studio edits Aetheriam's `presentation` configuration: global enablement, combat music duration, ambient music by world, the combat track, named event tracks, regional music cuboids, and named sound/particle effects. Music tracks use namespaced sound keys, volume 0–16, and pitch 0.5–2. Regional bounds are inclusive block coordinates and must not be inverted.
+
+Validation follows Aetheriam's `PresentationService`. Combat music duration is 1–3,600 seconds. Effect particle counts are 0–10,000, animation duration is 0–1,200 ticks, and interval is 1–100 ticks. Effect offsets must be finite Java-float values. Bukkit remains authoritative for particle identifiers on the target server version. Reduced-motion player preferences suppress particle effects. Music priority is ambient, location, combat, then event; clearing a higher-priority track resumes the next active track.
+
+Duplicate presentation roots or nested mappings lock the editor rather than choosing a value. Unknown fields remain preserved because the current presentation runtime reads its supported values without rejecting additional keys. AetherForge generates configuration files only; it does not play sounds, spawn particles, or apply settings to a running server.
