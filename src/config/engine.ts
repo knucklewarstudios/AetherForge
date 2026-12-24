@@ -20,6 +20,7 @@ import { validateDungeonConfiguration } from "./dungeon-validation";
 import { validatePlayerExperienceConfiguration } from "./player-experience-validation";
 import { validateCharacterDevelopmentConfiguration } from "./character-development-validation";
 import { validatePresentationConfiguration } from "./presentation-validation";
+import { validateEngineAdministrationConfiguration } from "./engine-administration-validation";
 
 export type IssueSeverity = "error" | "warning" | "info";
 export type ValidationIssue = {
@@ -146,6 +147,7 @@ export function validateImportedFiles(files: ImportedConfigFile[]): ValidationIs
         ...validatePlayerExperienceConfiguration(file.content),
         ...validateCharacterDevelopmentConfiguration(file.content),
         ...validatePresentationConfiguration(file.content),
+        ...validateEngineAdministrationConfiguration(file.content),
       ] : []),
     ];
     return findings.map((issue) => ({
