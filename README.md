@@ -268,3 +268,12 @@ The Mob Nameplates & Display Studio is a read-only runtime review shown alongsid
 The service restores the original custom name and visibility when an entity dies, is removed, its chunk unloads, or the plugin shuts down. The current runtime exposes no mob-nameplate YAML settings, so this Studio intentionally provides no editable controls. Exploration region recommended levels remain editable in World Exploration Studio and are the source of regional nameplate levels.
 
 AetherForge reviews configuration and runtime contracts only; it does not modify loaded entities or apply changes to a running server.
+
+
+## Open-world PvP & Consent Studio
+
+The Open-world PvP & Consent Studio is a read-only runtime review displayed with the imported combat settings. It documents Aetheriam's maintained `OpenWorldPvpCommand`, `OpenWorldPvpService`, and `OpenWorldPvpPolicy` implementation.
+
+Players manage their own opt-in preference with `/pvp on`, `/pvp off`, `/pvp status`, and `/pvp toggle`. The preference is stored in each player's Minecraft persistent data container, not in YAML. Missing, malformed, or disabled values fail closed. Player-versus-player damage is allowed only when both the attacker and target have opted in. The service attributes player-fired projectile damage to its entity shooter and applies the rule only when the damaged entity and resolved attacker are both players. Its listener runs at HIGHEST priority and ignores events already cancelled by another handler.
+
+The current runtime exposes no server-wide PvP YAML settings. This Studio therefore does not invent global enablement, world restrictions, arenas, cooldowns, or PvP reward controls. It does not change player preferences, combat events, or a running server.
