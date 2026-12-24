@@ -161,3 +161,12 @@ The Mounts Studio edits Aetheriam's `mounts.definitions`, `mounts.cosmetics`, `m
 Validation follows Aetheriam's `MountConfiguration`, `MountDefinition`, `MountCosmeticDefinition`, and `MountType` implementations. Ground mounts currently require `HORSE`; flying mounts require `PHANTOM`. Speed must be greater than 0 and at most 1.25; storage must be 9–54 slots in multiples of 9; cosmetic ride thresholds are 0–100,000,000 ticks; vendor prices are 1–1,000,000,000; and combat lockout is 0–3,600 seconds. Cosmetic, quest, region, recipe, and vendor references must resolve to configured mount IDs. Bukkit validates particle enum values and whether a selected particle requires data at startup.
 
 Aetheriam automatically supplies a reserved `standard` cosmetic when at least one mount is configured. Duplicate YAML mappings lock the Studio rather than selecting an entry. Unknown fields remain preserved, while unsupported keys inside the modeled mount schema are reported because the runtime loader rejects them. AetherForge generates configuration files only; it does not spawn mounts, award unlocks, or apply restrictions to a running server.
+
+
+## NPCs & Dialogue Studio
+
+The NPCs & Dialogue Studio edits `npcs.reputation-tracks` and `npcs.definitions`. NPC definitions include display name, Bukkit entity type, spawn location, optional world-time movement schedule, and a dialogue graph with a required starting node. Dialogue choices can route to another node, require reputation or remembered facts, modify reputation, remember a fact, and launch SHOP, CRAFTING, TRAINING, QUEST, or CUSTOM services.
+
+Validation follows Aetheriam's `NpcConfiguration`, `NpcDefinition`, `NpcRules`, and `NpcService` contracts. Reputation bounds must be ordered whole numbers within -10,000 to 10,000. Schedule start ticks are 0–23,999; locations require a world and finite coordinates. Dialogue node and choice IDs use the runtime's lowercase identifier format, next-node references must resolve, and reputation references must point to configured tracks. Remembered keys and values follow the runtime's 64- and 256-character limits. Bukkit remains authoritative for entity-type availability on the target server version.
+
+Duplicate NPC mappings lock the Studio rather than selecting an entry. Unknown settings are reported and preserved in the YAML draft. The editor does not spawn NPCs, run schedules, mutate player reputation or memory, or apply configuration to a running server.
