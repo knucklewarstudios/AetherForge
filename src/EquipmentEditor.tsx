@@ -41,9 +41,9 @@ export default function EquipmentEditor({ file, onContentChange }: Props) {
   const [error, setError] = useState("");
   const content = file.content;
   const duplicate = countRoot(content, "equipment") > 1;
-  const root = object(readSafe(content, ["equipment"]));
+  const root = readMap(content, ["equipment"]);
   const items = useMemo(() => readSafeEntries(content, ["equipment", "items"]), [content]);
-  const progression = object(root.progression);
+  const progression = readMap(content, ["equipment", "progression"]);
   const enchantments = readSafeEntries(content, ["equipment", "progression", "enchantments"]);
   const costs = readSafeEntries(content, ["equipment", "progression", "upgrade-costs"]);
 
@@ -57,7 +57,7 @@ export default function EquipmentEditor({ file, onContentChange }: Props) {
   }
   function addItem() {
     const id = itemId.trim().toUpperCase();
-    if (!materialPattern.test(id) || Object.prototype.hasOwnProperty.call(object(readSafe(content, ["equipment", "items"])), id)) { setError("Enter a unique Minecraft item material ID, for example DIAMOND_HELMET."); return; }
+    if (!materialPattern.test(id) || Object.prototype.hasOwnProperty.call(readMap(content, ["equipment", "items"]), id)) { setError("Enter a unique Minecraft item material ID, for example DIAMOND_HELMET."); return; }
     try {
       let next = updateYamlValue(content, ["equipment", "items", id], { slot: "HEAD", rarity: "COMMON", "minimum-level": 1, "minimum-attributes": {}, "minimum-durability-percent": 0 });
       onContentChange(next); setItemId(""); setError("");
@@ -65,12 +65,12 @@ export default function EquipmentEditor({ file, onContentChange }: Props) {
   }
   function addDefinition(group: "prefixes" | "suffixes" | "gems") {
     const id = definitionId.trim().toLowerCase();
-    if (!idPattern.test(id) || Object.prototype.hasOwnProperty.call(object(readSafe(content, ["equipment", "progression", group])), id)) { setError("Enter a unique ID starting with a letter and containing only lowercase letters, numbers, underscores, or hyphens."); return; }
+    if (!idPattern.test(id) || Object.prototype.hasOwnProperty.call(readMap(content, ["equipment", "progression", group]), id)) { setError("Enter a unique ID starting with a letter and containing only lowercase letters, numbers, underscores, or hyphens."); return; }
     update(["equipment", "progression", group, id], { weight: 1, modifiers: {} }); setDefinitionId("");
   }
   function addEnchantment() {
     const id = enchantmentId.trim().toLowerCase();
-    if (!idPattern.test(id) || Object.prototype.hasOwnProperty.call(object(readSafe(content, ["equipment", "progression", "enchantments"])), id)) { setError("Enter a unique valid enchantment ID."); return; }
+    if (!idPattern.test(id) || Object.prototype.hasOwnProperty.call(readMap(content, ["equipment", "progression", "enchantments"]), id)) { setError("Enter a unique valid enchantment ID."); return; }
     update(["equipment", "progression", "enchantments", id], { "maximum-level": 1, "modifiers-per-level": {} }); setEnchantmentId("");
   }
   function addCost() {
@@ -131,8 +131,8 @@ export default function EquipmentEditor({ file, onContentChange }: Props) {
   </div>;
 }
 
-function readSafe(content: string, path: string[]): unknown {
-  try { return readYamlValue(content, path); } catch { return undefined; }
+function readMap(content: string, path: string[]): Record<string, unknown> {
+  try { return Object.fromEntries(readYamlMapEntries(content, path)); } catch { return {}; }
 }
 function readSafeEntries(content: string, path: string[]): Array<[string, unknown]> {
   try { return readYamlMapEntries(content, path); } catch { return []; }
