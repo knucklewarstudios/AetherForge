@@ -216,3 +216,12 @@ The Engine & Administration Studio edits Aetheriam's `engine` settings: runtime 
 The Studio also documents the existing `/aadmin` workflow without inventing configuration switches for it. The command supports domain inspection, staged get/set/delete operations, preview validation, discard, publish, rollback, and audit review. Publishing creates a backup, validates the candidate, atomically replaces the configuration when supported, and restores the prior file if post-publication validation fails. Runtime content changes require a server restart. Administrative permissions are separately declared and default to operators.
 
 The shipped `engine.strict-module-dependencies` key is retained but is not exposed as a working setting: the current `ModuleManager` always resolves dependency order and rejects missing dependencies or cycles. AetherForge does not connect to a running server, execute administration commands, grant permissions, or apply configuration changes.
+
+
+## Integration & Compatibility Studio
+
+The Integration & Compatibility Studio inspects imported `plugin.yml` descriptors in read-only mode. It displays the plugin identity, declared API version, required and optional plugin dependencies, load-order relationships, provided APIs, and Paper-managed libraries. Validation checks the descriptor's required `name`, `version`, and `main` fields; list types for `depend`, `softdepend`, `loadbefore`, `provides`, and `libraries`; and duplicate YAML mappings. The rules follow the PaperMC plugin descriptor documentation and Paper API 1.21.11 metadata.
+
+The maintained Aetheriam deployment baseline is Paper API 1.21.11, Java 21, and SQLite JDBC 3.55.0.0 bundled into the plugin JAR by the Gradle packaging task. Its packaged `plugin.yml` declares API version `1.21.11` and no required or optional external plugin dependencies. SQLite JDBC is a Java library dependency, not a Bukkit/Paper plugin dependency.
+
+This Studio does not invent or add integrations, modify plugin metadata, inspect compiled JAR contents, detect plugins installed on a live server, or claim that a declared dependency has a corresponding runtime integration. It is a descriptor and deployment-baseline review tool only. See [PaperMC's plugin.yml documentation](https://docs.papermc.io/paper/dev/plugin-yml/).
