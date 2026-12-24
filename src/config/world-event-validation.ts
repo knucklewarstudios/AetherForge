@@ -5,6 +5,7 @@ type Mapping = Record<string, unknown>;
 const idPattern = /^[a-z0-9][a-z0-9_-]{1,63}$/;
 const currencyPattern = /^[a-z0-9][a-z0-9_-]{1,31}$/;
 const triggers = new Set(["SCHEDULED", "DYNAMIC", "BOTH"]);
+const supportedEventKeys = new Set(["region", "title", "description", "trigger", "target-entity", "trigger-count", "schedule-interval-seconds", "duration-seconds", "objective-count", "experience-reward", "currency-reward", "currency-id", "aftermath-seconds", "aftermath-message"]);
 
 function mapping(value: unknown): value is Mapping {
   return value !== null && typeof value === "object" && !Array.isArray(value);
@@ -78,6 +79,7 @@ export function validateWorldEventConfiguration(content: string): ValidationIssu
       issues.push({ severity: "error", code: "world-event-shape", section: "world-events", message: path + " must be a mapping." });
       continue;
     }
+    for (const key of Object.keys(raw)) if (!supportedEventKeys.has(key)) issues.push({ severity: "error", code: "world-event-unknown-setting", section: "world-events", message: path + "." + key + " is not supported by the current Aetheriam WorldEventConfiguration loader." });
     const region = raw.region;
     if (!text(region)) issues.push({ severity: "error", code: "world-event-region", section: "world-events", message: path + ".region must reference a configured exploration region." });
     else if (!regionIds.has(region.toLowerCase())) issues.push({ severity: "error", code: "world-event-region-reference", section: "world-events", message: path + ".region references unknown exploration region " + region + "." });
