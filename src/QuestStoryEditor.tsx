@@ -70,13 +70,15 @@ export default function QuestStoryEditor({ file, onContentChange }: Props) {
     if (!idPattern.test(id) || current.some(([key]) => key === id)) { setError("Use a unique 2–64 character lowercase ID for this story entry."); return; }
     const order = nextOrder(content);
     if (kind === "chapters") {
-      const main = quests.find(([, raw]) => object(raw).category === "MAIN");
+      const linked = new Set(chapters.map(([, raw]) => String(object(raw)["quest-id"] ?? "")));
+      const main = quests.find(([questId, raw]) => object(raw).category === "MAIN" && !linked.has(questId));
       const quest = main?.[0] ?? "";
       if (!quest) { setError("Create a quest with category MAIN before adding a main-story chapter."); return; }
       update(["story", kind, id], { "quest-id": quest, "chronology-order": order, title: "New Chapter", summary: "Describe this chapter." });
       setChapterId("");
     } else if (kind === "side-stories") {
-      const side = quests.find(([, raw]) => object(raw).category === "SIDE");
+      const linked = new Set(sides.map(([, raw]) => String(object(raw)["quest-id"] ?? "")));
+      const side = quests.find(([questId, raw]) => object(raw).category === "SIDE" && !linked.has(questId));
       const quest = side?.[0] ?? "";
       if (!quest) { setError("Create a quest with category SIDE before adding a side story."); return; }
       update(["story", kind, id], { "quest-id": quest, "chronology-order": order, title: "New Side Story", summary: "Describe this side story.", "requires-quests": [] });
@@ -93,7 +95,7 @@ export default function QuestStoryEditor({ file, onContentChange }: Props) {
     <div className="quest-source-note"><Info size={15}/><span>Quest progress is persisted by Aetheriam. MAIN chapters unlock in order; side stories use prerequisite quests. Lore entries are discovered at configured world block coordinates.</span></div>
     {blocked && <div className="quest-blocked"><Info size={19}/><div><strong>Quests & Story editor locked: duplicate top-level section</strong><p>This YAML contains duplicate <code>quests:</code> or <code>story:</code> mappings. Both are preserved. Resolve the duplicate manually before editing so AetherForge does not guess which copy Aetheriam should load.</p></div></div>}
     {error && <div className="quest-error">{error}</div>}
-    {!blocked && hasQuests && <section className="quest-panel">
+    {!blocked && (hasQuests || hasStory) && <section className="quest-panel">
       <div className="quest-panel-heading"><ScrollText size={18}/><div><h3>Quest definitions</h3><p>Categories: MAIN, SIDE, DAILY, WORLD. Objectives: KILL, BREAK, COLLECT.</p></div></div>
       <div className="quest-create-row"><input value={questId} onChange={(event) => setQuestId(event.currentTarget.value)} placeholder="new-quest-id" aria-label="New quest ID"/><button className="primary-button" onClick={addQuest}><Plus size={15}/> Add quest</button></div>
       {quests.length === 0 && <p className="quest-empty">No quest definitions configured yet.</p>}
@@ -117,7 +119,7 @@ export default function QuestStoryEditor({ file, onContentChange }: Props) {
         </article>;
       })}
     </section>}
-    {!blocked && hasStory && <section className="quest-panel">
+    {!blocked && (hasQuests || hasStory) && <section className="quest-panel">
       <div className="quest-panel-heading"><BookOpen size={18}/><div><h3>Main story chapters</h3><p>Every MAIN quest must appear exactly once. Chapters unlock in chronology order after the previous quest is completed.</p></div></div>
       <div className="quest-create-row"><input value={chapterId} onChange={(event) => setChapterId(event.currentTarget.value)} placeholder="chapter-id" aria-label="New chapter ID"/><button className="primary-button" onClick={() => addStoryEntry("chapters", chapterId)}><Plus size={15}/> Add chapter</button></div>
       {chapters.map(([id, raw]) => {
