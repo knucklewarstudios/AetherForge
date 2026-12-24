@@ -121,3 +121,37 @@
 .exploration-blocked strong{font-size:12px}
 .exploration-error{padding:11px 13px;border:1px solid #75433e;background:#4a272440;border-radius:9px;color:#e7a397;font-size:11px}
 @media(max-width:760px){.exploration-field-grid,.exploration-bounds-grid{grid-template-columns:1fr}.exploration-create-row .primary-button{flex:1}}
+
+
+/* World Systems — Regional World Events Studio */
+.world-events-editor{display:flex;flex-direction:column;gap:15px;margin-top:24px}
+.world-events-heading{display:flex;gap:13px;align-items:flex-start;padding:20px 22px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(135deg,rgba(179,145,86,.13),rgba(255,255,255,.012))}
+.world-events-heading-icon{width:43px;height:43px;display:grid;place-items:center;border-radius:12px;background:#b38c4520;color:#e0bd77;flex:none}
+.world-events-heading h2{font:600 20px 'Space Grotesk',sans-serif;margin:3px 0 5px}
+.world-events-heading p{margin:0;color:var(--muted);font-size:12px;line-height:1.55}
+.world-events-source-note{display:flex;align-items:flex-start;gap:9px;color:#c9bda3;font-size:11px;line-height:1.55;padding:11px 14px;border:1px solid #51452f;border-radius:10px;background:#2c261c}
+.world-events-source-note svg{color:#e0bd77;flex:none;margin-top:1px}
+.world-events-panel{padding:19px;border:1px solid var(--line);border-radius:15px;background:var(--panel);display:flex;flex-direction:column;gap:14px}
+.world-events-panel-heading{display:flex;align-items:center;justify-content:space-between}
+.world-events-panel-heading h3{font-size:15px;color:var(--text);margin:0 0 4px}
+.world-events-panel-heading p{margin:0;color:var(--muted);font-size:11px}
+.world-events-create-row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.world-events-create-row input,.world-event-field input,.world-event-field select,.world-event-field textarea{width:100%;min-width:0;min-height:37px;border:1px solid var(--line);border-radius:8px;background:#11111b;color:var(--text);padding:8px 10px;font:inherit;font-size:12px}
+.world-events-create-row input{flex:1;min-width:180px}
+.world-event-field textarea{resize:vertical;min-height:64px;line-height:1.5}
+.world-event-field{display:flex;flex-direction:column;gap:7px;min-width:0}
+.world-event-field>span{font-size:11px;font-weight:650;color:#e0d9ca}
+.world-event-field small{display:block;font-weight:400;color:var(--muted);font-size:10px;line-height:1.4;margin-top:3px}
+.world-event-field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.world-event-card{border:1px solid #423b2d;border-radius:11px;padding:14px;background:#ffffff05;display:flex;flex-direction:column;gap:13px}
+.world-event-card-title{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.world-event-card-title strong{font-size:12px;overflow-wrap:anywhere}
+.world-event-remove{display:inline-flex;align-items:center;gap:5px;border:0;background:transparent;color:#d88b82;padding:6px;cursor:pointer;font-size:11px;white-space:nowrap}
+.world-event-runtime-note{display:flex;align-items:flex-start;gap:8px;padding:11px 12px;border:1px solid #51452f;border-radius:9px;background:#2c261c;color:#c9bda3;font-size:10px;line-height:1.5}
+.world-event-runtime-note svg{color:#e0bd77;flex:none}
+.world-events-empty{font-size:12px;color:var(--muted);margin:0}
+.world-events-blocked{display:flex;align-items:flex-start;gap:11px;padding:14px 16px;border-radius:11px;border:1px solid #755b2c;background:#4a371c40;color:#e7bd76}
+.world-events-blocked p{font-size:11px;line-height:1.55;color:#c5bda9;margin:5px 0 0}
+.world-events-blocked strong{font-size:12px}
+.world-events-error{padding:11px 13px;border:1px solid #75433e;background:#4a272440;border-radius:9px;color:#e7a397;font-size:11px}
+@media(max-width:760px){.world-event-field-grid{grid-template-columns:1fr}.world-events-create-row .primary-button{flex:1}}
