@@ -6,7 +6,6 @@ const mapping = (value: unknown): value is Mapping => value !== null && typeof v
 const issue = (code: string, message: string, severity: ValidationIssue["severity"] = "error"): ValidationIssue =>
   ({ severity, code, section: "character-development", message });
 const ID = /^[a-z0-9][a-z0-9_.-]{0,63}$/;
-const SPECIALIZATION_ID = /^[a-z0-9][a-z0-9_-]{0,47}$/;
 const CATEGORIES = ["BENEFICIAL", "HARMFUL", "CROWD_CONTROL"];
 const POLICIES = ["REFRESH_DURATION", "REPLACE_IF_STRONGER", "STACK_INTENSITY", "IGNORE"];
 const DAMAGE_TYPES = ["PHYSICAL", "MAGICAL", "TRUE"];
@@ -84,7 +83,7 @@ function validatePeriodic(periodic: unknown, definitions: unknown, issues: Valid
     const maximum = raw["maximum-amount-per-pulse"];
     if (maximum !== undefined && (!finite(maximum, Number.MIN_VALUE) || (finite(base, Number.MIN_VALUE) && maximum < base)))
       issues.push(issue("periodic-maximum", id + ".maximum-amount-per-pulse must be positive and at least amount-per-pulse."));
-    if (raw.action === "DAMAGE" && !DAMAGE_TYPES.includes(String(raw["damage-type"] ?? "PHYSICAL")))
+    if ((raw["damage-type"] !== undefined || raw.action === "DAMAGE") && !DAMAGE_TYPES.includes(String(raw["damage-type"] ?? "PHYSICAL")))
       issues.push(issue("periodic-damage-type", id + ".damage-type must be PHYSICAL, MAGICAL, or TRUE."));
   }
 }
