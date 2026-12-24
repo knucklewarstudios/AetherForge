@@ -169,7 +169,7 @@ export function validateImportedFiles(files: ImportedConfigFile[]): ValidationIs
 export async function createConfigurationArchive(files: ImportedConfigFile[]): Promise<Blob> {
   assertUniqueConfigPaths(files.map((file) => file.path));
   const archive = new JSZip();
-  for (const file of files) archive.file(file.path, file.content);
+  for (const file of files) archive.file(normalizeConfigPath(file.path), file.content);
   return archive.generateAsync({ type: "blob", compression: "DEFLATE" });
 }
 
