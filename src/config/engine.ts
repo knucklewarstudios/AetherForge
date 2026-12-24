@@ -10,6 +10,7 @@ import { validateEnvironmentalEcologyConfiguration } from "./environmental-ecolo
 import { validateDeathRecoveryConfiguration } from "./death-recovery-validation";
 import { validateCompanionConfiguration } from "./companion-validation";
 import { validateIdentityConfiguration } from "./identity-validation";
+import { validateWorldEnvironmentConfiguration } from "./world-environment-validation";
 
 export type IssueSeverity = "error" | "warning" | "info";
 export type ValidationIssue = {
@@ -126,6 +127,7 @@ export function validateImportedFiles(files: ImportedConfigFile[]): ValidationIs
         ...validateDeathRecoveryConfiguration(file.content),
         ...validateCompanionConfiguration(file.content),
         ...validateIdentityConfiguration(file.content),
+        ...validateWorldEnvironmentConfiguration(file.content),
       ] : []),
     ];
     return findings.map((issue) => ({
