@@ -21,6 +21,7 @@ import { validatePlayerExperienceConfiguration } from "./player-experience-valid
 import { validateCharacterDevelopmentConfiguration } from "./character-development-validation";
 import { validatePresentationConfiguration } from "./presentation-validation";
 import { validateEngineAdministrationConfiguration } from "./engine-administration-validation";
+import { validatePluginDescriptor } from "./integration-compatibility-validation";
 
 export type IssueSeverity = "error" | "warning" | "info";
 export type ValidationIssue = {
@@ -148,6 +149,7 @@ export function validateImportedFiles(files: ImportedConfigFile[]): ValidationIs
         ...validateCharacterDevelopmentConfiguration(file.content),
         ...validatePresentationConfiguration(file.content),
         ...validateEngineAdministrationConfiguration(file.content),
+        ...validatePluginDescriptor(file),
       ] : []),
     ];
     return findings.map((issue) => ({
