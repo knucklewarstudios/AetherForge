@@ -36,9 +36,10 @@ describe("world event configuration validation", () => {
     expect(issues.some((issue) => issue.code === "world-event-region-reference")).toBe(true);
   });
   it("validates trigger enums and minimum scheduled intervals", () => {
-    const invalid = valid.replace("trigger: BOTH", "trigger: RANDOM").replace("schedule-interval-seconds: 21600", "schedule-interval-seconds: 10");
-    const issues = validateWorldEventConfiguration(invalid);
-    expect(issues.map((issue) => issue.code)).toEqual(expect.arrayContaining(["world-event-trigger", "world-event-interval-minimum"]));
+    const invalidTrigger = validateWorldEventConfiguration(valid.replace("trigger: BOTH", "trigger: RANDOM"));
+    expect(invalidTrigger.some((issue) => issue.code === "world-event-trigger")).toBe(true);
+    const shortInterval = validateWorldEventConfiguration(valid.replace("schedule-interval-seconds: 21600", "schedule-interval-seconds: 10"));
+    expect(shortInterval.some((issue) => issue.code === "world-event-interval-minimum")).toBe(true);
   });
   it("rejects invalid counts, timing, rewards, and player targets", () => {
     const invalid = valid.replace("target-entity: WOLF", "target-entity: PLAYER")
