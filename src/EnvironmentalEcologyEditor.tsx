@@ -54,7 +54,7 @@ export default function EnvironmentalEcologyEditor({ file, onContentChange }: Pr
   }
   function addResource() {
     const id = addId(resourceId, resources, "Resource"); if (!id) return;
-    update(["environmental-ecology","resources",id], { world:"world",x:0,y:64,z:0,material:"OAK_LOG","depleted-material":"AIR","drop-material":"OAK_LOG","drop-amount":1,"recovery-seconds":3600,region:"" }); setResourceId("");
+    update(["environmental-ecology","resources",id], { world:"world",x:0,y:64,z:0,material:"OAK_LOG","depleted-material":"AIR","drop-material":"OAK_LOG","drop-amount":1,"recovery-seconds":3600 }); setResourceId("");
   }
   function addPuzzle() {
     const id = addId(puzzleId, puzzles, "Puzzle"); if (!id) return;
@@ -94,7 +94,7 @@ export default function EnvironmentalEcologyEditor({ file, onContentChange }: Pr
             <TextField label="Harvest drop material" value={f["drop-material"]} onCommit={(v)=>patch(base,f,"drop-material",v.toUpperCase())}/>
             <NumberField label="Drop amount" value={f["drop-amount"]??1} min={1} max={64} onCommit={(v)=>patch(base,f,"drop-amount",v)}/>
             <NumberField label="Recovery (seconds)" value={f["recovery-seconds"]??3600} min={1} max={31536000} onCommit={(v)=>patch(base,f,"recovery-seconds",v)}/>
-            <Field label="Linked region (optional)"><select value={String(f.region??"")} onChange={(e)=>patch(base,f,"region",e.currentTarget.value)}><option value="">None</option>{regions.map(([key,region])=><option key={key} value={key}>{String(object(region).name??key)}</option>)}</select></Field>
+            <Field label="Linked region (optional)"><select value={String(f.region??"")} onChange={(e)=>{if(e.currentTarget.value) patch(base,f,"region",e.currentTarget.value); else remove([...base,"region"]);}}><option value="">None</option>{regions.map(([key,region])=><option key={key} value={key}>{String(object(region).name??key)}</option>)}</select></Field>
           </div>
           <div className="ecology-subheading">Fixed block coordinates</div><div className="ecology-grid ecology-coordinates">
             {(["x","y","z"] as const).map((key)=><NumberField key={key} label={key.toUpperCase()} value={f[key]??0} min={-30000000} max={30000000} onCommit={(v)=>patch(base,f,key,v)}/>)}
@@ -157,9 +157,9 @@ export default function EnvironmentalEcologyEditor({ file, onContentChange }: Pr
             <NumberField label="Pressure increase per kill" value={f["pressure-per-kill"]??0.05} min={0} max={1} step={0.01} onCommit={(v)=>patch(base,f,"pressure-per-kill",v)}/>
             <NumberField label="Pressure recovery per spawn" value={f["pressure-recovery-per-spawn"]??0.02} min={0} max={1} step={0.01} onCommit={(v)=>patch(base,f,"pressure-recovery-per-spawn",v)}/>
             <NumberField label="Maximum respawn delay multiplier" value={f["maximum-respawn-delay-multiplier"]??4} min={1} max={20} step={0.1} onCommit={(v)=>patch(base,f,"maximum-respawn-delay-multiplier",v)}/>
-            <TextField label="Normal harvest drop (optional)" value={f["harvest-drop"]??""} onCommit={(v)=>patch(base,f,"harvest-drop",v.toUpperCase())}/>
+            <TextField label="Normal harvest drop (optional)" value={f["harvest-drop"]??""} onCommit={(v)=>{if(v.trim()) patch(base,f,"harvest-drop",v.toUpperCase()); else remove([...base,"harvest-drop"]);}}/>
             <NumberField label="Normal drop amount" value={f["harvest-drop-amount"]??1} min={1} max={64} onCommit={(v)=>patch(base,f,"harvest-drop-amount",v)}/>
-            <TextField label="Rare harvest drop (optional)" value={f["rare-harvest-drop"]??""} onCommit={(v)=>patch(base,f,"rare-harvest-drop",v.toUpperCase())}/>
+            <TextField label="Rare harvest drop (optional)" value={f["rare-harvest-drop"]??""} onCommit={(v)=>{if(v.trim()) patch(base,f,"rare-harvest-drop",v.toUpperCase()); else remove([...base,"rare-harvest-drop"]);}}/>
             <NumberField label="Rare drop amount" value={f["rare-harvest-drop-amount"]??1} min={1} max={64} onCommit={(v)=>patch(base,f,"rare-harvest-drop-amount",v)}/>
           </div>
           <div className="ecology-runtime-note">Rare spawns require all configured conditions (chance, minimum pressure, world-time window, weather). Harvest pressure increases on creature death and slows respawn up to the configured multiplier. Spawn attempts use loaded chunks and require a player inside the habitat.</div>
