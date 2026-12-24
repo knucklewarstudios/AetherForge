@@ -18,6 +18,7 @@ import WorldEventsEditor from "./WorldEventsEditor";
 import EnvironmentalEcologyEditor from "./EnvironmentalEcologyEditor";
 import EconomyEditor from "./EconomyEditor";
 import AchievementEditor from "./AchievementEditor";
+import DeathRecoveryEditor from "./DeathRecoveryEditor";
 
 function downloadBlob(blob: Blob, filename: string) {
   const url = URL.createObjectURL(blob);
@@ -157,7 +158,7 @@ export default function ConfigurationWorkbench({ mode }: { mode: "import" | "exp
           </div>
         </section>
 
-        {selectedFile && <><CombatEditor file={selectedFile} onContentChange={(content) => updateFileContent(selectedFile.path, content)} /><EquipmentEditor file={selectedFile} onContentChange={(content) => updateFileContent(selectedFile.path, content)} /><QuestStoryEditor file={selectedFile} onContentChange={(content) => updateFileContent(selectedFile.path, content)} /><WorldExplorationEditor file={selectedFile} onContentChange={(content) => updateFileContent(selectedFile.path, content)} /><WorldEventsEditor file={selectedFile} onContentChange={(content) => updateFileContent(selectedFile.path, content)} /><EnvironmentalEcologyEditor file={selectedFile} onContentChange={(content) => updateFileContent(selectedFile.path, content)} /><EconomyEditor file={selectedFile} onContentChange={(content) => updateFileContent(selectedFile.path, content)} /><AchievementEditor file={selectedFile} onContentChange={(content) => updateFileContent(selectedFile.path, content)} /></>}
+        {selectedFile && <><CombatEditor file={selectedFile} onContentChange={(content) => updateFileContent(selectedFile.path, content)} /><EquipmentEditor file={selectedFile} onContentChange={(content) => updateFileContent(selectedFile.path, content)} /><QuestStoryEditor file={selectedFile} onContentChange={(content) => updateFileContent(selectedFile.path, content)} /><WorldExplorationEditor file={selectedFile} onContentChange={(content) => updateFileContent(selectedFile.path, content)} /><WorldEventsEditor file={selectedFile} onContentChange={(content) => updateFileContent(selectedFile.path, content)} /><EnvironmentalEcologyEditor file={selectedFile} onContentChange={(content) => updateFileContent(selectedFile.path, content)} /><EconomyEditor file={selectedFile} onContentChange={(content) => updateFileContent(selectedFile.path, content)} /><AchievementEditor file={selectedFile} onContentChange={(content) => updateFileContent(selectedFile.path, content)} /><DeathRecoveryEditor file={selectedFile} onContentChange={(content) => updateFileContent(selectedFile.path, content)} /></>}
 
         <section className="validation-panel">
           <div className="config-browser-heading"><div><div className="eyebrow">PRE-EXPORT CHECKS</div><h2>Validation report</h2></div><div className="validation-totals"><span>{errorCount} errors</span><span>{warningCount} warnings</span></div></div>
