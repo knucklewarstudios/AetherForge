@@ -254,3 +254,9 @@ The Studio documents the maintained operational contract from Aetheriam's `Deplo
 - Aetheriam does not download or replace its own JAR. A process supervisor, hosting panel, or service manager must start the process again after shutdown.
 
 The Studio does not schedule restarts, create backups, inspect live server state, modify the database, or deploy plugin JARs. It reviews the descriptor and documents source-backed operator procedures only.
+
+## Import & Package Integrity
+
+Configuration import and ZIP export validate every YAML file path as a relative package path. Absolute paths, drive-qualified paths, empty path segments, dot segments, and parent-directory traversal are rejected. Windows separators are normalized to forward slashes before the path is retained.
+
+Import and export also reject case-insensitive path collisions. This prevents two selected files from silently replacing one another in the workspace or producing a ZIP whose entries overwrite on common case-insensitive filesystems. Existing YAML text, comments, duplicate YAML keys, and unrecognized configuration sections remain preserved; this check applies to package paths, not to YAML content.
