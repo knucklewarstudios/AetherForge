@@ -1,3 +1,16 @@
+## Six AetherForge Studios
+
+AetherForge's design surface is intentionally limited to six Studios:
+
+1. **Combat & Abilities** — damage, skills, cooldowns, attributes, and related combat effects.
+2. **Equipment** — items, rarity, upgrades, enchantments, and crafting.
+3. **Quests & Story** — objectives, journals, NPC dialogue, achievements, and rewards.
+4. **World Systems** — regions, exploration, world events, environmental ecology, dungeons, bosses, and world presentation.
+5. **Economy** — currencies, vendors, auctions, and trading.
+6. **Player Systems** — characters, progression, professions, identity, social features, companions, mounts, and player-facing settings.
+
+Supporting configuration sections are grouped into these Studios; they are not separate Studios. AetherForge remains a configuration-file editor and does not connect to or modify a running server.
+
 # AetherForge
 
 A visual configuration design hub for Aetheriam.
