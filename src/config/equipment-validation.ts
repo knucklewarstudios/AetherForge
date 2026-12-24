@@ -54,7 +54,7 @@ export function validateEquipmentConfiguration(content: string): ValidationIssue
     message: "The equipment section is duplicated. Both mappings are preserved, and the visual editor is locked to avoid editing an ambiguous configuration.",
   }];
   if (roots.length === 0) return [];
-  const root = document.getIn(["equipment"]);
+  const root = (document.toJS() as Record<string, unknown> | null)?.equipment;
   const issues: ValidationIssue[] = [];
   const equipment = section(root, "equipment", issues);
   if (!equipment) return issues;
