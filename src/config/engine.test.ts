@@ -61,7 +61,17 @@ describe("configuration import engine", () => {
   });
 
   it("includes source-backed quest and story findings in import validation", async () => {
-    const source = "quests:\\n  definitions:\\n    gather:\\n      title: Gather\\n      description: Gather logs\\n      category: SIDE\\n      objective: COLLECT\\n      target: OAK_LOG\\n      required-progress: 2\\n";
+    const source = [
+      "quests:",
+      "  definitions:",
+      "    gather:",
+      "      title: Gather",
+      "      description: Gather logs",
+      "      category: SIDE",
+      "      objective: COLLECT",
+      "      target: OAK_LOG",
+      "      required-progress: 2",
+    ].join("\n");
     const [file] = await importConfigurationFiles([yamlFile(source)]);
     const issues = validateImportedFiles([file]);
     expect(issues.some((issue) => issue.code === "quest-collect-runtime" && issue.severity === "warning")).toBe(true);
