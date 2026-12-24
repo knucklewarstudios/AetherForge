@@ -191,7 +191,7 @@ Persistent building enables world autosave and the engine's shutdown save; disab
 Duplicate YAML mappings lock the editor rather than selecting an entry. Unknown and unrelated YAML content remains preserved. The editor generates configuration files only.
 
 
-## Player Experience Studio
+## Player Experience Studio, and Character Development Studio
 
 The Player Experience Studio edits Aetheriam's `accessibility` and `hud` defaults. Accessibility supports the bundled `en-US`, `es-ES`, `fr-FR`, and `de-DE` locales plus the first-join tutorial toggle. HUD settings control the default sidebar state and refresh interval; Aetheriam enforces a minimum interval of 20 ticks.
 
